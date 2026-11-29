@@ -1,3 +1,4 @@
+
 {
   "name": "zero-to-tech",
   "version": "1.0.0",
@@ -15,15 +16,18 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/DancingPandaSa/zero-to-tech/issues"
   },
   "homepage": "https://github.com/DancingPandaSa/zero-to-tech#readme",
   "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
     "vite": "^8.4.0"
   },
   "dependencies": {
-    "animejs": "^4.5.0"
+    "animejs": "^4.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

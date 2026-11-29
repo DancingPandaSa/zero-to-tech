@@ -1,0 +1,29 @@
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: #f0f7ff;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    margin: 0;
+    color: #334155;
+}
+
+.stat-card .number {
+    font-size: 36px;
+    font-weight: bold;
+    color: #2563eb;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-card p {
+    margin: 12px 0;
+}
