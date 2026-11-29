@@ -1,24 +1,25 @@
 
+import { NavLink } from "react-router-dom";
+import { siteData } from "../data/siteData.js";
 import "../css/nav.css";
-export default function Nav({ page, setPage }) {
+
+export default function Nav() {
     return (
         <nav className="tabs" aria-label="Dashboard pages">
 
-            <button
-                className={`tab-button ${page === "bi" ? "active" : ""}`}
-                aria-pressed={page === "bi"}
-                onClick={() => setPage("bi")}
-            >
-                BI &amp; AI
-            </button>
+            {siteData.navigation.map((item) => (
 
-            <button
-                className={`tab-button ${page === "map" ? "active" : ""}`}
-                aria-pressed={page === "map"}
-                onClick={() => setPage("map")}
-            >
-                MAP
-            </button>
+                <NavLink
+                    key={item.id}
+                    to={item.path}
+                    className={({ isActive }) =>
+                        `tab-button ${isActive ? "active" : ""}`
+                    }
+                >
+                    {item.label}
+                </NavLink>
+
+            ))}
 
         </nav>
     );

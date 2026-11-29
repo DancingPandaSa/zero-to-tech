@@ -1,14 +1,15 @@
 
 import Nav from "./Nav.jsx";
+import { siteData } from "../data/siteData.js";
 import "../css/header.css";
 
-export default function Header({ page, setPage }) {
+export default function Header() {
     return (
         <header className="header">
 
-            <h1>Hospital Infection Dashboard</h1>
+            <h1>{siteData.title}</h1>
 
-            <Nav page={page} setPage={setPage} />
+            <Nav />
 
         </header>
     );
