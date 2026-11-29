@@ -1,0 +1,32 @@
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.card h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+.card p {
+    color: #475569;
+    margin-bottom: 12px;
+}
+
+.card button {
+    padding: 10px 18px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.card button:hover {
+    background-color: #1d4ed8;
+}
+

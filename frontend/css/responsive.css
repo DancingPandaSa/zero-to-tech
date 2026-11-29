@@ -1,0 +1,44 @@
+
+@media (max-width: 768px) {
+
+    main {
+        padding: 20px 16px;
+    }
+
+    .header,
+    body > header {
+        padding: 20px 16px;
+    }
+
+    .header h1,
+    body > header h1 {
+        font-size: 24px;
+    }
+
+    .tabs {
+        flex-wrap: wrap;
+    }
+
+    .card,
+    .welcome-card,
+    .ai-card {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #qa-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #question-input,
+    #qa-form button {
+        width: 100%;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+}
