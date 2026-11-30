@@ -1,0 +1,27 @@
+
+.welcome-card {
+    background-color: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+.welcome-card p,
+#msg {
+    font-size: 16px;
+    color: #475569;
+    margin-bottom: 16px;
+}
+
+.welcome-card button {
+    padding: 10px 18px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.welcome-card button:hover {
+    background-color: #1d4ed8;
+}

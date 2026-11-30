@@ -1,3 +1,4 @@
+"use client";
 import { useState } from "react";
 import { dashboardData } from "../data/pageData.js";
 import "../css/welcome.css";

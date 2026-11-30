@@ -1,0 +1,56 @@
+
+.ai-card {
+    background-color: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+.ai-card h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+#question {
+    margin-bottom: 12px;
+    color: #475569;
+}
+
+#qa-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+#question-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+}
+
+#question-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+#qa-form button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: white;
+}
+
+#qa-form button:hover {
+    background-color: #1d4ed8;
+}
+
+#answer {
+    margin-top: 16px;
+    line-height: 1.6;
+    color: #334155;
+}
