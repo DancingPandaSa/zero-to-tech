@@ -2,7 +2,7 @@
 import PageHeading from "../../components/PageHeading.jsx";
 import WelcomeCard from "../../components/WelcomeCard.jsx";
 import BIDashboard from "../../components/BIDashboard.jsx";
-import AIChat from "../../components/AIChat.jsx";
+import GermDetective from "../../components/GermDetective.jsx";
 
 import { dashboardData } from "../../data/pageData.js";
 
@@ -19,7 +19,7 @@ export default function DashboardPage() {
 
             <BIDashboard />
 
-            <AIChat />
+            <GermDetective />
 
         </section>
     );

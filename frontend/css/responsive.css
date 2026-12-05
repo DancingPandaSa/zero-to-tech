@@ -20,23 +20,12 @@
     }
 
     .card,
-    .welcome-card,
-    .ai-card {
+    .welcome-card {
         padding: 16px;
     }
 }
 
 @media (max-width: 480px) {
-
-    #qa-form {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    #question-input,
-    #qa-form button {
-        width: 100%;
-    }
 
     .stat-card {
         padding: 16px;

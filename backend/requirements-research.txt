@@ -1,0 +1,4 @@
+# Phase 3 research only (covidpred reproduction). The API does not need these.
+#   pip install -r requirements-research.txt
+lightgbm==4.7.0
+scikit-learn==1.9.1

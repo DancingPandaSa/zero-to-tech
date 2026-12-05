@@ -1,66 +1,44 @@
+"""App assembly only: middleware, error handlers and routers. No business logic here."""
+
+import logging
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
 
-app = FastAPI()
+from config import cors_origins
+from dependencies import get_analysis_service
+from errors import register_exception_handlers
+from middleware import REQUEST_ID_HEADER, request_id_middleware
+from routers import chat, infections, knowledge, symptoms
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    get_analysis_service()  # load and validate data files now, so bad data stops startup
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
 
 # 允許前端連接後端
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://localhost:3005"
-    ],
+    allow_origins=cors_origins(),
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
+    expose_headers=[REQUEST_ID_HEADER],
 )
+app.middleware("http")(request_id_middleware)
+register_exception_handlers(app)
 
+app.include_router(infections.router)
+app.include_router(chat.router)
+app.include_router(symptoms.router)
+app.include_router(knowledge.router)
 
-# ==============================
-# 1. BI Dashboard 資料
-# ==============================
-
-infection_data = [
-    {
-        "id": 1,
-        "title": "COVID-19",
-        "count": 120
-    },
-    {
-        "id": 2,
-        "title": "Influenza A",
-        "count": 85
-    },
-    {
-        "id": 3,
-        "title": "Influenza B",
-        "count": 45
-    }
-]
-
-
-# GET：取得感染統計資料
-@app.get("/api/infections")
-def get_infections():
-    return infection_data
-
-
-# ==============================
-# 2. AI Chat
-# ==============================
-
-# 定義前端提交的資料格式
-class ChatRequest(BaseModel):
-    message: str
-
-
-# POST：接收使用者的問題
-@app.post("/api/chat")
-def chat(request: ChatRequest):
-    return {
-        "answer": "Your question is: " + request.message
-    }
 
 @app.get("/")
 def root():

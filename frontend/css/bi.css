@@ -27,3 +27,61 @@
 .stat-card p {
     margin: 12px 0;
 }
+
+.date-range-filter { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; margin: 24px 0; padding: 16px; border: 1px solid #cbd5e1; border-radius: 12px; }
+.date-range-filter label { display: grid; gap: 8px; }
+.date-range-filter input, .date-range-filter button { padding: 10px; border: 1px solid #94a3b8; border-radius: 6px; background: white; color: #0f172a; font: inherit; }
+.date-range-filter button { cursor: pointer; background: #2563eb; color: white; border-color: #2563eb; }
+.date-range-filter button:hover { background: #1d4ed8; }
+.date-range-filter input:focus-visible, .date-range-filter button:focus-visible, .trend-scrubber input:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+.daily-table-container { overflow: auto; max-height: 460px; margin-top: 16px; }
+.daily-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.daily-table caption { text-align: left; padding: 12px 0; }
+.daily-table th, .daily-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dbeafe; white-space: nowrap; }
+.daily-table thead th { position: sticky; top: 0; background: #f0f7ff; }
+.daily-table th:first-child { text-align: left; }
+@media (max-width: 640px) { .statistics { grid-template-columns: 1fr; } }
+
+.infection-trends { display: grid; gap: 24px; margin: 24px 0; color: #30495b; }
+.trend-panel { border: 1px solid #dbeafe; border-radius: 18px; padding: 28px; background: #fff; box-shadow: 0 4px 20px #20374705; }
+.trend-heading { display: flex; justify-content: space-between; align-items: start; gap: 20px; flex-wrap: wrap; }
+.trend-heading h3 { font-size: 24px; margin: 0 0 8px; color: #1e3a8a; }
+.trend-heading p, .trend-footnote { color: #697d96; line-height: 1.7; }
+.trend-heading p { margin: 0; }
+.trend-legend, .trend-legend span { display: flex; align-items: center; gap: 10px; }
+.trend-legend { gap: 24px; color: #637589; }
+.legend-bar { display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: #60a5fa; }
+.trend-chart-scroll { overflow-x: auto; }
+.trend-chart { display: block; width: 100%; min-width: 600px; }
+.trend-axes { font-size: 15px; fill: #697d96; }
+.trend-axes line { stroke: #e3ebf2; stroke-dasharray: 5 5; }
+.bar-label { font-size: 13px; fill: #2563eb; }
+.trend-panel summary, .daily-details > summary { color: #2563eb; cursor: pointer; padding: 12px 0; font-weight: 600; }
+.trend-badge { background: #eff6ff; color: #1d4ed8; padding: 12px 18px; border-radius: 14px; }
+.trend-formula { font-weight: 600; margin: 24px 0; }
+.trend-toggles { display: flex; gap: 26px; flex-wrap: wrap; }
+.trend-toggles label { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 18px; }
+.trend-toggles input { width: 21px; height: 21px; accent-color: #2563eb; }
+.trend-scrubber { background: #eff6ff; padding: 20px; border-radius: 15px; }
+.trend-selected { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.trend-selected div { display: flex; gap: 20px; flex-wrap: wrap; }
+.trend-scrubber input { width: 100%; margin: 20px 0 10px; accent-color: #2563eb; cursor: pointer; }
+.trend-scrubber p { margin: 0; color: #697d96; }
+.trend-footnote { border-top: 1px solid #dbeafe; padding-top: 20px; margin-top: 24px; font-size: 14px; }
+@media (max-width: 640px) { .trend-panel { padding: 16px; } .trend-heading h3 { font-size: 21px; } }
+
+.trend-tooltip { font-size: 13px; fill: #30495b; }
+.trend-tooltip rect { filter: drop-shadow(0 2px 4px #30495b12); }
+.trend-test-selection { color: #637589; font-variant-numeric: tabular-nums; }
+.trend-selected span { font-variant-numeric: tabular-nums; }
+
+.pathogen-summaries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 24px 0; }
+.pathogen-summary { border-radius: 18px; padding: 24px; min-width: 0; }
+.pathogen-summary--covid { background: #f0fdfa; color: #0D9488; border: 1px solid #ccfbf1; }
+.pathogen-summary--flu { background: #fff7ed; color: #EA580C; border: 1px solid #ffedd5; }
+.pathogen-summary h3 { margin: 0 0 14px; font-size: 22px; }
+.card .pathogen-summary .pathogen-total { color: inherit; font-size: 40px; font-weight: 700; margin: 0 0 8px; font-variant-numeric: tabular-nums; }
+.pathogen-period { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #64748b; margin: 18px 0; }
+.pathogen-summary-footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid currentColor; }
+.pathogen-summary-footer strong { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .pathogen-summaries { grid-template-columns: 1fr; } }

@@ -17,3 +17,9 @@ venv/
 # System files and logs
 .DS_Store
 *.log
+
+# Test cache
+.pytest_cache/
+
+# Research datasets (downloaded by backend/research/download_data.py, never committed)
+backend/research/data/

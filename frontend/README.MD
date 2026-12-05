@@ -274,3 +274,27 @@ For a future map component: `import hospitalMapData from "../data/mockHospitalMa
 ---
 
 **From Zero to Tech — Building knowledge, one project at a time.**
+
+
+### BI date filters and metrics (Demo v1)
+
+The BI dashboard reads `data/mockInfections.json` locally; backend API contracts are unchanged. Default range: November 2026; choose start/end dates or 全部日期 for the full dataset. Dates are inclusive and use the source collection date (UTC+08:00), not browser time or report date.
+
+Demo definitions confirmed by the requester in this conversation:
+- Positivity is positive result items / positive and negative result items, separately for COVID-19, Influenza A and Influenza B. Repeat tests count; each panel pathogen is a separate result item. No tests displays — rather than 0%.
+- New cases count the earliest positive collection date per patient and pathogen across the entire dataset, before filtering by date. Subsequent positives are not new cases. This is first observed positivity within the synthetic dataset, not a lifetime-first diagnosis or a reinfection definition.
+- The daily table includes zero days. Totals add pathogen-specific cases and do not deduplicate patients across pathogens. Includes inpatient, outpatient and emergency visits; RSV is excluded. No hospital-acquisition classification is inferred.
+
+`lib/infectionStatistics.js` handles aggregation, `components/DateRangeFilter.jsx` handles date input, and `components/BIDashboard.jsx` renders the cards and daily table. Verify using `npm test` and `npm run build`.
+
+
+BI chart presentation: `components/InfectionTrends.jsx` renders native SVG charts without additional packages. The daily combo chart shows test-result items and positive-result items (not new unique patients). The positivity chart shows COVID-19 and pooled influenza A/B rates; influenza uses summed positive items divided by summed test items. Zero denominators break lines. Checkboxes toggle series and the keyboard-accessible date slider shows exact values. Both charts follow the date filter; the first-positive daily case table remains in a disclosure. No staff ratio controls are offered because the dataset has no staff identity field.
+
+
+### Germ Detective (symptom clues, educational only)
+
+`components/GermDetective.jsx` replaces the old AI chat card on the dashboard. Users can type symptoms in English or Chinese, or tap the symptom cards. The backend (`POST /api/symptoms/analyze`) uses rules, not an LLM, to read each symptom as present, absent, uncertain or unknown. It asks at most three follow-up questions per round. It shows CDC emergency warning signs first when one matches. Test information (`GET /api/knowledge/tests`) and prevention tips (`GET /api/knowledge/prevention`) come from `backend/data/medical_knowledge.json`, and every item there cites a CDC source.
+
+- **No probabilities:** there is no validated model, so COVID-19, Influenza A and Influenza B always show "Not available". See `docs/germ-detective/research.md`.
+- **Configuration:** set the backend URL in `.env.local`, as shown in `.env.example` (`NEXT_PUBLIC_API_URL=http://localhost:8000`). All calls go through `lib/api.js`.
+- **Code layout:** `components/germ-detective/` holds the state reducer (`state.js`, tested in `tests/germDetectiveState.test.js`), the UI pieces and the SVG mascots. Styles are in `css/germ-detective.css`. Animations use Anime.js and turn off when `prefers-reduced-motion` is set.

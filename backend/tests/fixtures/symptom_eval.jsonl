@@ -1,0 +1,120 @@
+{"id": "en-001", "text": "I have a fever, cough and headache.", "expected": {"fever": "present", "cough": "present", "headache": "present"}}
+{"id": "en-002", "text": "I have a sore throat but no fever.", "expected": {"sore_throat": "present", "fever": "absent"}}
+{"id": "en-003", "text": "I have a fever and cough for two days.", "expected": {"fever": "present", "cough": "present"}, "duration_days": 2}
+{"id": "en-004", "text": "Runny nose and sneezing since yesterday, no fever.", "expected": {"runny_nose": "present", "fever": "absent"}, "duration_days": 1}
+{"id": "en-005", "text": "I've been coughing for 3 days and feel really tired.", "expected": {"cough": "present", "fatigue": "present"}, "duration_days": 3}
+{"id": "en-006", "text": "No cough, no fever, just a headache.", "expected": {"cough": "absent", "fever": "absent", "headache": "present"}}
+{"id": "en-007", "text": "My whole body aches and I have chills.", "expected": {"muscle_pain": "present"}}
+{"id": "en-008", "text": "I feel short of breath when I walk upstairs.", "expected": {"shortness_of_breath": "present"}}
+{"id": "en-009", "text": "I denies fever but has a dry cough.", "expected": {"fever": "absent", "cough": "present"}}
+{"id": "en-010", "text": "Maybe a slight fever, not sure.", "expected": {"fever": "uncertain"}}
+{"id": "en-011", "text": "Temperature 38.9 C and sore throat.", "expected": {"fever": "present", "sore_throat": "present"}}
+{"id": "en-012", "text": "My temp was 101.5F last night.", "expected": {"fever": "present"}}
+{"id": "en-013", "text": "Temperature 37.2, mild cough.", "expected": {"cough": "present"}}
+{"id": "en-014", "text": "I have muscle aches and fatigue for a week.", "expected": {"muscle_pain": "present", "fatigue": "present"}, "duration_days": 7}
+{"id": "en-015", "text": "Without fever, but my throat hurts.", "expected": {"fever": "absent", "sore_throat": "present"}}
+{"id": "en-016", "text": "I'm having trouble breathing and chest pain.", "expected": {"trouble_breathing": "present", "chest_pain": "present"}}
+{"id": "en-017", "text": "No trouble breathing, just a runny nose.", "expected": {"trouble_breathing": "absent", "runny_nose": "present"}}
+{"id": "en-018", "text": "My lips are turning blue.", "expected": {"bluish_lips": "present"}}
+{"id": "en-019", "text": "She is confused and hard to wake.", "expected": {"confusion": "present", "hard_to_wake": "present"}}
+{"id": "en-020", "text": "I can't breathe properly.", "expected": {"trouble_breathing": "present"}}
+{"id": "en-021", "text": "Headache for four days, no other symptoms.", "expected": {"headache": "present"}, "duration_days": 4}
+{"id": "en-022", "text": "I don't have a fever, but I'm exhausted and have body aches.", "expected": {"fever": "absent", "fatigue": "present", "muscle_pain": "present"}}
+{"id": "en-023", "text": "Cough and runny nose for a couple of days.", "expected": {"cough": "present", "runny_nose": "present"}, "duration_days": 2}
+{"id": "en-024", "text": "I might have a sore throat.", "expected": {"sore_throat": "uncertain"}}
+{"id": "en-025", "text": "Feverish since this morning.", "expected": {"fever": "present"}, "duration_days": 0}
+{"id": "en-026", "text": "no fever and I have a cough", "expected": {"fever": "absent", "cough": "present"}}
+{"id": "en-027", "text": "I had a seizure an hour ago.", "expected": {"seizure": "present"}}
+{"id": "en-028", "text": "I haven't urinated all day.", "expected": {"not_urinating": "present"}}
+{"id": "en-029", "text": "The fever got better then worse again.", "expected": {"fever": "present", "symptoms_return": "present"}}
+{"id": "en-030", "text": "I feel winded and my head hurts.", "expected": {"shortness_of_breath": "present", "headache": "present"}}
+{"id": "en-031", "text": "Sore throat, runny nose, no headache, no muscle pain.", "expected": {"sore_throat": "present", "runny_nose": "present", "headache": "absent", "muscle_pain": "absent"}}
+{"id": "en-032", "text": "I have a feaver and a bad cough.", "expected": {"fever": "present", "cough": "present"}}
+{"id": "en-033", "text": "Severe muscle pain, I can barely move.", "expected": {"severe_muscle_pain": "present"}}
+{"id": "en-034", "text": "I feel unsteady and extremely weak.", "expected": {"severe_weakness": "present"}}
+{"id": "en-035", "text": "Possibly a headache, definitely a cough.", "expected": {"headache": "uncertain", "cough": "present"}}
+{"id": "en-036", "text": "I've had a sore throat for 5 days.", "expected": {"sore_throat": "present"}, "duration_days": 5}
+{"id": "en-037", "text": "Nothing serious, just sniffles.", "expected": {"runny_nose": "present"}}
+{"id": "en-038", "text": "Negative for fever, positive for cough.", "expected": {"fever": "absent", "cough": "present"}}
+{"id": "en-039", "text": "Hello, can you help me?", "expected": {}}
+{"id": "en-040", "text": "I am not tired and have no headache.", "expected": {"fatigue": "absent", "headache": "absent"}}
+{"id": "en-041", "text": "Persistent chest pressure since last night.", "expected": {"chest_pain": "present"}, "duration_days": 1}
+{"id": "en-042", "text": "Fever 39 degrees, aching muscles, tired.", "expected": {"fever": "present", "muscle_pain": "present", "fatigue": "present"}}
+{"id": "en-043", "text": "My nose is running and my throat is scratchy.", "expected": {"runny_nose": "present", "sore_throat": "present"}}
+{"id": "en-044", "text": "I'm not sure if I have a fever.", "expected": {"fever": "uncertain"}}
+{"id": "en-045", "text": "Coughing a lot but I can breathe fine.", "expected": {"cough": "present"}}
+{"id": "en-046", "text": "Ten days of cough.", "expected": {"cough": "present"}, "duration_days": 10}
+{"id": "en-047", "text": "I've got a headache and I'm worn out.", "expected": {"headache": "present", "fatigue": "present"}}
+{"id": "en-048", "text": "I feel dizzy all the time and can't stand up.", "expected": {"dizziness": "present", "severe_weakness": "present"}}
+{"id": "en-049", "text": "Mild fever yesterday, now gone.", "expected": {"fever": "present"}, "duration_days": 1}
+{"id": "en-050", "text": "Fever, sore throat and runny nose for 2 days.", "expected": {"fever": "present", "sore_throat": "present", "runny_nose": "present"}, "duration_days": 2}
+{"id": "en-051", "text": "I have stomach pain that won't go away.", "expected": {"abdominal_pain": "present"}}
+{"id": "en-052", "text": "Never had a fever, only a cough.", "expected": {"fever": "absent", "cough": "present"}}
+{"id": "en-053", "text": "I have a fever but no cough or sore throat.", "expected": {"fever": "present", "cough": "absent", "sore_throat": "absent"}}
+{"id": "en-054", "text": "Breathless and my face looks bluish.", "expected": {"shortness_of_breath": "present", "bluish_lips": "present"}}
+{"id": "en-055", "text": "I have a cold.", "expected": {}}
+{"id": "en-056", "text": "I'm achy and feverish.", "expected": {"muscle_pain": "present", "fever": "present"}}
+{"id": "en-057", "text": "Fatigue for three weeks.", "expected": {"fatigue": "present"}, "duration_days": 21}
+{"id": "en-058", "text": "Free of fever now, still coughing.", "expected": {"fever": "absent", "cough": "present"}}
+{"id": "en-059", "text": "I can't stay awake and I'm confused.", "expected": {"hard_to_wake": "present", "confusion": "present"}}
+{"id": "en-060", "text": "Head ache, sore throat, temperature 38.2.", "expected": {"headache": "present", "sore_throat": "present", "fever": "present"}}
+{"id": "zh-001", "text": "我最近兩天有發燒、咳嗽和肌肉痠痛。", "expected": {"fever": "present", "cough": "present", "muscle_pain": "present"}, "duration_days": 2}
+{"id": "zh-002", "text": "喉嚨痛，但是沒有發燒。", "expected": {"sore_throat": "present", "fever": "absent"}}
+{"id": "zh-003", "text": "我沒有發燒、咳嗽，只有頭痛。", "expected": {"fever": "absent", "cough": "absent", "headache": "present"}}
+{"id": "zh-004", "text": "昨天開始流鼻水和喉嚨痛。", "expected": {"runny_nose": "present", "sore_throat": "present"}, "duration_days": 1}
+{"id": "zh-005", "text": "咳嗽三天了，很累。", "expected": {"cough": "present", "fatigue": "present"}, "duration_days": 3}
+{"id": "zh-006", "text": "好像有點發燒，不確定。", "expected": {"fever": "uncertain"}}
+{"id": "zh-007", "text": "體溫38.6度，全身無力。", "expected": {"fever": "present", "fatigue": "present"}}
+{"id": "zh-008", "text": "我不咳嗽，可是喉嚨很痛。", "expected": {"cough": "absent", "sore_throat": "present"}}
+{"id": "zh-009", "text": "呼吸困難，胸口很悶。", "expected": {"trouble_breathing": "present", "chest_pain": "present"}}
+{"id": "zh-010", "text": "沒有呼吸困難，只是有點喘。", "expected": {"trouble_breathing": "absent", "shortness_of_breath": "present"}}
+{"id": "zh-011", "text": "嘴唇發紫。", "expected": {"bluish_lips": "present"}}
+{"id": "zh-012", "text": "阿嬤意識不清，叫不醒。", "expected": {"confusion": "present", "hard_to_wake": "present"}}
+{"id": "zh-013", "text": "頭痛一個禮拜了。", "expected": {"headache": "present"}, "duration_days": 7}
+{"id": "zh-014", "text": "我发烧咳嗽两天了。", "expected": {"fever": "present", "cough": "present"}, "duration_days": 2}
+{"id": "zh-015", "text": "全身痠痛，還有流鼻涕。", "expected": {"muscle_pain": "present", "runny_nose": "present"}}
+{"id": "zh-016", "text": "沒有流鼻水，也沒有頭痛。", "expected": {"runny_nose": "absent", "headache": "absent"}}
+{"id": "zh-017", "text": "可能有喉嚨痛吧。", "expected": {"sore_throat": "uncertain"}}
+{"id": "zh-018", "text": "我有咳嗽和疲勞，五天了。", "expected": {"cough": "present", "fatigue": "present"}, "duration_days": 5}
+{"id": "zh-019", "text": "前天開始發燒。", "expected": {"fever": "present"}, "duration_days": 2}
+{"id": "zh-020", "text": "今天早上開始頭疼。", "expected": {"headache": "present"}, "duration_days": 0}
+{"id": "zh-021", "text": "乾咳很久，大概十天。", "expected": {"cough": "present"}, "duration_days": 10}
+{"id": "zh-022", "text": "沒發燒，但是肌肉酸痛。", "expected": {"fever": "absent", "muscle_pain": "present"}}
+{"id": "zh-023", "text": "我無發燒，有咳嗽。", "expected": {"fever": "absent", "cough": "present"}}
+{"id": "zh-024", "text": "小孩抽搐了。", "expected": {"seizure": "present"}}
+{"id": "zh-025", "text": "一整天都沒有尿。", "expected": {"not_urinating": "present"}}
+{"id": "zh-026", "text": "發燒好轉後又燒起來，咳嗽也變嚴重。", "expected": {"fever": "present", "cough": "present", "symptoms_return": "present"}}
+{"id": "zh-027", "text": "一直頭暈，站不穩。", "expected": {"dizziness": "present", "severe_weakness": "present"}}
+{"id": "zh-028", "text": "肚子一直痛。", "expected": {"abdominal_pain": "present"}}
+{"id": "zh-029", "text": "你好，我想問問題。", "expected": {}}
+{"id": "zh-030", "text": "高燒39度，頭痛，喉嚨痛。", "expected": {"fever": "present", "headache": "present", "sore_throat": "present"}}
+{"id": "zh-031", "text": "有點累，也有點喘。", "expected": {"fatigue": "present", "shortness_of_breath": "present"}}
+{"id": "zh-032", "text": "我沒有咳嗽也沒有喉嚨痛。", "expected": {"cough": "absent", "sore_throat": "absent"}}
+{"id": "zh-033", "text": "似乎有點頭痛。", "expected": {"headache": "uncertain"}}
+{"id": "zh-034", "text": "鼻涕一直流，三天了。", "expected": {"runny_nose": "present"}, "duration_days": 3}
+{"id": "zh-035", "text": "肌肉痛、發熱、疲倦。", "expected": {"muscle_pain": "present", "fever": "present", "fatigue": "present"}}
+{"id": "zh-036", "text": "否認發燒，有咳痰。", "expected": {"fever": "absent", "cough": "present"}}
+{"id": "zh-037", "text": "喘不過氣，嘴唇發青。", "expected": {"trouble_breathing": "present", "bluish_lips": "present"}}
+{"id": "zh-038", "text": "我好像沒有發燒。", "expected": {"fever": "uncertain"}}
+{"id": "zh-039", "text": "咳到睡不著，已經兩個星期。", "expected": {"cough": "present"}, "duration_days": 14}
+{"id": "zh-040", "text": "我覺得很不舒服。", "expected": {}}
+{"id": "zh-041", "text": "沒有胸痛。", "expected": {"chest_pain": "absent"}}
+{"id": "zh-042", "text": "喉嚨不舒服，鼻水很多。", "expected": {"sore_throat": "present", "runny_nose": "present"}}
+{"id": "zh-043", "text": "我頭很痛，而且發燒。", "expected": {"headache": "present", "fever": "present"}}
+{"id": "zh-044", "text": "發燒四天，沒有咳嗽。", "expected": {"fever": "present", "cough": "absent"}, "duration_days": 4}
+{"id": "zh-045", "text": "全身無力，沒有胃口。", "expected": {"fatigue": "present"}}
+{"id": "zh-046", "text": "不會咳嗽，也不會喘。", "expected": {"cough": "absent", "shortness_of_breath": "absent"}}
+{"id": "zh-047", "text": "低燒加上喉嚨痛。", "expected": {"fever": "present", "sore_throat": "present"}}
+{"id": "zh-048", "text": "肌肉劇痛，幾乎不能走路。", "expected": {"severe_muscle_pain": "present"}}
+{"id": "zh-049", "text": "非常虛弱，一直想睡。", "expected": {"severe_weakness": "present"}}
+{"id": "zh-050", "text": "咳嗽好了又復發。", "expected": {"cough": "present", "symptoms_return": "present"}}
+{"id": "zh-051", "text": "我也許有發燒，有咳嗽。", "expected": {"fever": "uncertain", "cough": "present"}}
+{"id": "zh-052", "text": "沒有任何症狀。", "expected": {}}
+{"id": "zh-053", "text": "頭痛跟流鼻涕兩天。", "expected": {"headache": "present", "runny_nose": "present"}, "duration_days": 2}
+{"id": "zh-054", "text": "胸悶，呼吸急促。", "expected": {"chest_pain": "present", "shortness_of_breath": "present"}}
+{"id": "zh-055", "text": "沒有發燒，沒有咳嗽，沒有喉嚨痛。", "expected": {"fever": "absent", "cough": "absent", "sore_throat": "absent"}}
+{"id": "zh-056", "text": "一直咳，咳到肚子痛。", "expected": {"cough": "present"}}
+{"id": "zh-057", "text": "身體酸痛，可能有發燒。", "expected": {"muscle_pain": "present", "fever": "uncertain"}}
+{"id": "zh-058", "text": "今天體溫37.5，有點流鼻水。", "expected": {"runny_nose": "present"}, "duration_days": null}
+{"id": "zh-059", "text": "I have 咳嗽 and 發燒 for 2 days.", "expected": {"cough": "present", "fever": "present"}, "duration_days": 2}
+{"id": "zh-060", "text": "沒有喘，但喉嚨痛又頭痛。", "expected": {"shortness_of_breath": "absent", "sore_throat": "present", "headache": "present"}}
