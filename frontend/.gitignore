@@ -1,8 +1,1 @@
-node_modules/
-.next/
-out/
-dist/
-.env*
-!.env.example
-.DS_Store
-*.log
+# Shared ignore rules are maintained in ../.gitignore.

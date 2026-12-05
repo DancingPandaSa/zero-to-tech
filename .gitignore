@@ -1,0 +1,19 @@
+# Frontend build output and dependencies
+node_modules/
+.next/
+out/
+dist/
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local environment variables (keep the example)
+.env*
+!.env.example
+
+# System files and logs
+.DS_Store
+*.log

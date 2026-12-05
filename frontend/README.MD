@@ -222,6 +222,47 @@ It does not contain real patient records or personally identifiable information.
 
 Any future integration with healthcare systems must comply with applicable data protection, information security, and institutional privacy requirements.
 
+### Mock Infection Data
+
+`data/mockInfections.json` holds **synthetic** respiratory-infection lab results for 2026-06-01 to 2026-11-30. It contains no real patients, staff, campuses or order numbers; every identifier starts with `MOCK-`.
+
+| Command | Purpose |
+|---|---|
+| `npm run mock:infections` | Regenerate the file (fixed seed, so output is identical every run) |
+| `npm test` | Validate the data and check the file matches the generator |
+
+To change the data, edit `CONFIG` or the seasonal curves in `scripts/generate-mock-infections.js`, then regenerate.
+
+**Grain:** one row in `labResults` = one result item of one lab order (a combined Flu A/B test produces two rows).
+
+| Field | Example | Notes |
+|---|---|---|
+| `resultId` / `orderId` / `patientId` | `MOCK-R000001` | Synthetic identifiers |
+| `age`, `sex` | `76`, `M` | `sex`: `M` or `F` |
+| `visitType` | `inpatient` | `inpatient` / `emergency` / `outpatient` |
+| `campusId`, `departmentId` | `MAIN`, `MED` | See `campuses`, `departments` |
+| `wardId`, `admissionDate` | `6A`, `2026-08-01` | Inpatients only; `null` otherwise |
+| `testCode`, `method` | `MOCK-FLUAG`, `rapid` | See `labTests`; `rapid` or `pcr` |
+| `pathogenId` | `FLU_A` | `COVID19` / `FLU_A` / `FLU_B` / `RSV` |
+| `result` | `Positive` | `Positive` or `Negative` |
+| `collectedAt`, `reportedAt` | `2026-08-03T09:15:00+08:00` | ISO 8601, Taiwan time |
+
+Other arrays: `campuses`, `departments`, `wards` (with `departmentId` / `campusId`, the basis for ward- and department-level data scopes), `visitTypes`, `pathogens`, `testMethods`, `labTests`, and `severeCases` (severe COVID-19 / influenza A cases with report status).
+
+Seasonal patterns (summer COVID-19 wave, autumn RSV, early-winter influenza) are illustrative only and are not epidemiological estimates.
+
+### Mock Hospital Map Data
+
+`data/mockHospitalMap.json` is a separate dataset for the MAP tab. It contains six fictional inpatient wards, 18 distinct synthetic patient cases (10 COVID-19 and 8 influenza), two manually assigned suspected clusters, and ward summaries for 2026-11-24 through 2026-11-30, using Melbourne local time.
+
+- `wards`: fictional ward names, floors, bed capacities, and `mapRect` coordinates on a 1000 × 650 schematic canvas. These are not real hospital locations.
+- `cases`: one row per distinct synthetic patient, including ward, pathogen, admission, symptom onset, detection time, symptoms, and optional `clusterId`.
+- `clusters`: manually authored suspected-cluster scenarios with member case IDs; not an automated or clinical classification.
+- `wardSummaries`: case counts over the fixed demo period, including wards with zero cases. These are new cases detected during the period, not current bed occupancy or active infections.
+- `meta`: date range, counting definition, coordinate system, and simulation labels. Hospital acquisition is explicitly assigned for the demo, not inferred from admission timing.
+
+For a future map component: `import hospitalMapData from "../data/mockHospitalMap.json";` then use `hospitalMapData.wards` for regions and join `wardSummaries` by `wardId`. The MAP component remains a placeholder so it can be built incrementally. This dataset does not modify `mockInfections.json` or the BI dashboard.
+
 ## 11. References
 
 - [Anime.js](https://animejs.com/)

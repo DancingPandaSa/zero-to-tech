@@ -1,0 +1,479 @@
+{
+  "meta": {
+    "description": "医院内部感染地图分页专用模拟数据；以皇家墨尔本医院为主题灵感，所有病区、布局、病例及群聚均为虚构，不代表该院实际资料。",
+    "isSynthetic": true,
+    "periodStart": "2026-11-24",
+    "periodEnd": "2026-11-30",
+    "timeZone": "Australia/Melbourne",
+    "countingRule": "按 detectedAt 落在指定期间的病例计数；每条病例代表一名不同的模拟住院病人，仅统计 COVID-19 和流感。",
+    "acquisitionNote": "院内感染为人工指定的演示标签，未以住院天数或检验结果推断。",
+    "layout": {
+      "type": "schematic",
+      "width": 1000,
+      "height": 650,
+      "coordinateUnit": "arbitrary",
+      "note": "各楼层病区并列在同一张示意画布，非真实楼层平面或地理坐标。"
+    }
+  },
+  "pathogens": [
+    {
+      "id": "COVID19",
+      "name": "COVID-19"
+    },
+    {
+      "id": "FLU_A",
+      "name": "Influenza A",
+      "group": "Influenza"
+    }
+  ],
+  "wards": [
+    {
+      "id": "MOCK-W1",
+      "name": "内科病区",
+      "floor": 1,
+      "beds": 32,
+      "mapRect": {
+        "x": 80,
+        "y": 60,
+        "width": 320,
+        "height": 140
+      }
+    },
+    {
+      "id": "MOCK-W2",
+      "name": "呼吸内科病区",
+      "floor": 1,
+      "beds": 28,
+      "mapRect": {
+        "x": 530,
+        "y": 60,
+        "width": 320,
+        "height": 140
+      }
+    },
+    {
+      "id": "MOCK-W3",
+      "name": "一般外科病区",
+      "floor": 2,
+      "beds": 30,
+      "mapRect": {
+        "x": 80,
+        "y": 260,
+        "width": 320,
+        "height": 140
+      }
+    },
+    {
+      "id": "MOCK-W4",
+      "name": "骨科病区",
+      "floor": 2,
+      "beds": 24,
+      "mapRect": {
+        "x": 530,
+        "y": 260,
+        "width": 320,
+        "height": 140
+      }
+    },
+    {
+      "id": "MOCK-W5",
+      "name": "老年医学病区",
+      "floor": 3,
+      "beds": 28,
+      "mapRect": {
+        "x": 80,
+        "y": 460,
+        "width": 320,
+        "height": 140
+      }
+    },
+    {
+      "id": "MOCK-W6",
+      "name": "加护病区",
+      "floor": 3,
+      "beds": 12,
+      "mapRect": {
+        "x": 530,
+        "y": 460,
+        "width": 320,
+        "height": 140
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "MOCK-MAP-C001",
+      "patientId": "MOCK-MAP-P001",
+      "wardId": "MOCK-W1",
+      "pathogenId": "COVID19",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-25",
+      "detectedAt": "2026-11-26T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "咳嗽"
+      ],
+      "clusterId": "MOCK-CL1"
+    },
+    {
+      "id": "MOCK-MAP-C002",
+      "patientId": "MOCK-MAP-P002",
+      "wardId": "MOCK-W1",
+      "pathogenId": "COVID19",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-26",
+      "detectedAt": "2026-11-27T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "咳嗽"
+      ],
+      "clusterId": "MOCK-CL1"
+    },
+    {
+      "id": "MOCK-MAP-C003",
+      "patientId": "MOCK-MAP-P003",
+      "wardId": "MOCK-W1",
+      "pathogenId": "COVID19",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-27",
+      "detectedAt": "2026-11-28T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "咳嗽"
+      ],
+      "clusterId": "MOCK-CL1"
+    },
+    {
+      "id": "MOCK-MAP-C004",
+      "patientId": "MOCK-MAP-P004",
+      "wardId": "MOCK-W1",
+      "pathogenId": "COVID19",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-25",
+      "detectedAt": "2026-11-26T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "咳嗽"
+      ],
+      "clusterId": "MOCK-CL1"
+    },
+    {
+      "id": "MOCK-MAP-C005",
+      "patientId": "MOCK-MAP-P005",
+      "wardId": "MOCK-W1",
+      "pathogenId": "COVID19",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-26",
+      "detectedAt": "2026-11-27T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "咳嗽"
+      ],
+      "clusterId": "MOCK-CL1"
+    },
+    {
+      "id": "MOCK-MAP-C006",
+      "patientId": "MOCK-MAP-P006",
+      "wardId": "MOCK-W1",
+      "pathogenId": "FLU_A",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-29",
+      "detectedAt": "2026-11-30T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "喉咙痛",
+        "肌肉酸痛"
+      ],
+      "clusterId": null
+    },
+    {
+      "id": "MOCK-MAP-C007",
+      "patientId": "MOCK-MAP-P007",
+      "wardId": "MOCK-W2",
+      "pathogenId": "COVID19",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-23",
+      "detectedAt": "2026-11-24T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "咳嗽"
+      ],
+      "clusterId": null
+    },
+    {
+      "id": "MOCK-MAP-C008",
+      "patientId": "MOCK-MAP-P008",
+      "wardId": "MOCK-W2",
+      "pathogenId": "COVID19",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-24",
+      "detectedAt": "2026-11-25T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "咳嗽"
+      ],
+      "clusterId": null
+    },
+    {
+      "id": "MOCK-MAP-C009",
+      "patientId": "MOCK-MAP-P009",
+      "wardId": "MOCK-W2",
+      "pathogenId": "FLU_A",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-25",
+      "detectedAt": "2026-11-26T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "喉咙痛",
+        "肌肉酸痛"
+      ],
+      "clusterId": "MOCK-CL2"
+    },
+    {
+      "id": "MOCK-MAP-C010",
+      "patientId": "MOCK-MAP-P010",
+      "wardId": "MOCK-W2",
+      "pathogenId": "FLU_A",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-26",
+      "detectedAt": "2026-11-27T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "喉咙痛",
+        "肌肉酸痛"
+      ],
+      "clusterId": "MOCK-CL2"
+    },
+    {
+      "id": "MOCK-MAP-C011",
+      "patientId": "MOCK-MAP-P011",
+      "wardId": "MOCK-W2",
+      "pathogenId": "FLU_A",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-27",
+      "detectedAt": "2026-11-28T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "喉咙痛",
+        "肌肉酸痛"
+      ],
+      "clusterId": "MOCK-CL2"
+    },
+    {
+      "id": "MOCK-MAP-C012",
+      "patientId": "MOCK-MAP-P012",
+      "wardId": "MOCK-W2",
+      "pathogenId": "FLU_A",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-25",
+      "detectedAt": "2026-11-26T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "喉咙痛",
+        "肌肉酸痛"
+      ],
+      "clusterId": "MOCK-CL2"
+    },
+    {
+      "id": "MOCK-MAP-C013",
+      "patientId": "MOCK-MAP-P013",
+      "wardId": "MOCK-W2",
+      "pathogenId": "FLU_A",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-26",
+      "detectedAt": "2026-11-27T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "喉咙痛",
+        "肌肉酸痛"
+      ],
+      "clusterId": "MOCK-CL2"
+    },
+    {
+      "id": "MOCK-MAP-C014",
+      "patientId": "MOCK-MAP-P014",
+      "wardId": "MOCK-W3",
+      "pathogenId": "COVID19",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-23",
+      "detectedAt": "2026-11-24T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "咳嗽"
+      ],
+      "clusterId": null
+    },
+    {
+      "id": "MOCK-MAP-C015",
+      "patientId": "MOCK-MAP-P015",
+      "wardId": "MOCK-W3",
+      "pathogenId": "FLU_A",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-24",
+      "detectedAt": "2026-11-25T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "喉咙痛",
+        "肌肉酸痛"
+      ],
+      "clusterId": null
+    },
+    {
+      "id": "MOCK-MAP-C016",
+      "patientId": "MOCK-MAP-P016",
+      "wardId": "MOCK-W4",
+      "pathogenId": "FLU_A",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-25",
+      "detectedAt": "2026-11-26T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "喉咙痛",
+        "肌肉酸痛"
+      ],
+      "clusterId": null
+    },
+    {
+      "id": "MOCK-MAP-C017",
+      "patientId": "MOCK-MAP-P017",
+      "wardId": "MOCK-W5",
+      "pathogenId": "COVID19",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-26",
+      "detectedAt": "2026-11-27T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "咳嗽"
+      ],
+      "clusterId": null
+    },
+    {
+      "id": "MOCK-MAP-C018",
+      "patientId": "MOCK-MAP-P018",
+      "wardId": "MOCK-W5",
+      "pathogenId": "COVID19",
+      "visitType": "inpatient",
+      "acquisition": "simulated_hospital_acquired",
+      "admissionDate": "2026-11-15",
+      "symptomOnsetDate": "2026-11-27",
+      "detectedAt": "2026-11-28T10:00:00+11:00",
+      "symptoms": [
+        "发烧",
+        "咳嗽"
+      ],
+      "clusterId": null
+    }
+  ],
+  "clusters": [
+    {
+      "id": "MOCK-CL1",
+      "wardId": "MOCK-W1",
+      "pathogenId": "COVID19",
+      "status": "suspected",
+      "caseIds": [
+        "MOCK-MAP-C001",
+        "MOCK-MAP-C002",
+        "MOCK-MAP-C003",
+        "MOCK-MAP-C004",
+        "MOCK-MAP-C005"
+      ],
+      "firstDetectedDate": "2026-11-26",
+      "lastDetectedDate": "2026-11-28",
+      "note": "手动预设的疑似群聚演示场景，不是临床判定或自动侦测结果。"
+    },
+    {
+      "id": "MOCK-CL2",
+      "wardId": "MOCK-W2",
+      "pathogenId": "FLU_A",
+      "status": "suspected",
+      "caseIds": [
+        "MOCK-MAP-C009",
+        "MOCK-MAP-C010",
+        "MOCK-MAP-C011",
+        "MOCK-MAP-C012",
+        "MOCK-MAP-C013"
+      ],
+      "firstDetectedDate": "2026-11-26",
+      "lastDetectedDate": "2026-11-28",
+      "note": "手动预设的疑似群聚演示场景，不是临床判定或自动侦测结果。"
+    }
+  ],
+  "wardSummaries": [
+    {
+      "wardId": "MOCK-W1",
+      "covidCount": 5,
+      "influenzaCount": 1,
+      "totalCases": 6,
+      "suspectedClusterCount": 1
+    },
+    {
+      "wardId": "MOCK-W2",
+      "covidCount": 2,
+      "influenzaCount": 5,
+      "totalCases": 7,
+      "suspectedClusterCount": 1
+    },
+    {
+      "wardId": "MOCK-W3",
+      "covidCount": 1,
+      "influenzaCount": 1,
+      "totalCases": 2,
+      "suspectedClusterCount": 0
+    },
+    {
+      "wardId": "MOCK-W4",
+      "covidCount": 0,
+      "influenzaCount": 1,
+      "totalCases": 1,
+      "suspectedClusterCount": 0
+    },
+    {
+      "wardId": "MOCK-W5",
+      "covidCount": 2,
+      "influenzaCount": 0,
+      "totalCases": 2,
+      "suspectedClusterCount": 0
+    },
+    {
+      "wardId": "MOCK-W6",
+      "covidCount": 0,
+      "influenzaCount": 0,
+      "totalCases": 0,
+      "suspectedClusterCount": 0
+    }
+  ]
+}
