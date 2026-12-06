@@ -10,7 +10,7 @@ from config import cors_origins
 from dependencies import get_analysis_service
 from errors import register_exception_handlers
 from middleware import REQUEST_ID_HEADER, request_id_middleware
-from routers import chat, infections, knowledge, symptoms
+from routers import chat, infections, knowledge, research, symptoms
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 
@@ -23,7 +23,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
-# 允許前端連接後端
+# Allow the frontend origin(s) from config to call the API.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=cors_origins(),
@@ -38,6 +38,7 @@ app.include_router(infections.router)
 app.include_router(chat.router)
 app.include_router(symptoms.router)
 app.include_router(knowledge.router)
+app.include_router(research.router)
 
 
 @app.get("/")

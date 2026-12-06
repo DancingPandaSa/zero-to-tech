@@ -1,4 +1,4 @@
-// Original Germ Lab characters drawn from simple shapes. Decorative only: every
+// Original GERM LAB! characters drawn from simple shapes, shared by every page. Decorative only: every
 // mascot is aria-hidden, and anything it "says" is also written as text nearby.
 
 const INK = "#292722";
@@ -133,4 +133,22 @@ export function Fluffy({ variant = "A", size = 96, className }) {
 export function VirusMascot({ mascot, size }) {
     if (mascot === "covy") return <Covy size={size} />;
     return <Fluffy variant={mascot === "fluffyB" ? "B" : "A"} size={size} />;
+}
+
+// Flasky: the GERM LAB! logo — a round-bottom flask with a bubbling butter-yellow potion.
+export function Flasky({ size = 64, className }) {
+    return (
+        <svg {...svgProps(`lab-flasky ${className ?? ""}`, size)}>
+            <circle cx="44" cy="18" r="5" fill={CREAM} stroke={INK} strokeWidth="3" />
+            <circle cx="72" cy="10" r="4" fill={CREAM} stroke={INK} strokeWidth="3" />
+            <path d="M48 26 h24 v24 l22 34 a20 20 0 0 1 -17 30 h-34 a20 20 0 0 1 -17 -30 l22 -34 z"
+                fill={CREAM} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+            <path d="M33 84 q14 -8 27 0 q13 8 27 0 l5 8 a16 16 0 0 1 -14 22 h-36 a16 16 0 0 1 -14 -22 z"
+                fill="#FFDA78" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+            <path d="M44 26 h32" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+            <PieEye x={52} y={96} />
+            <PieEye x={68} y={96} />
+            <path d="M55 106 q5 4 10 0" stroke={INK} strokeWidth="3" fill="none" strokeLinecap="round" />
+        </svg>
+    );
 }

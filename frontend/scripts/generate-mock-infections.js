@@ -38,34 +38,34 @@ export const CONFIG = {
 // ---------------------------------------------------------------------------
 
 export const CAMPUSES = [
-    { id: "MAIN", name: "總院區" },
-    { id: "BRANCH", name: "分院區" }
+    { id: "MAIN", name: "Main Campus" },
+    { id: "BRANCH", name: "Branch Campus" }
 ];
 
 export const DEPARTMENTS = [
-    { id: "MED", name: "內科部" },
-    { id: "SURG", name: "外科部" },
-    { id: "PED", name: "兒科部" },
-    { id: "ER", name: "急診部" }
+    { id: "MED", name: "Internal Medicine" },
+    { id: "SURG", name: "Surgery" },
+    { id: "PED", name: "Pediatrics" },
+    { id: "ER", name: "Emergency Department" }
 ];
 
 // admissionWeight: relative share of tested inpatients (respiratory wards test more).
 export const WARDS = [
-    { id: "5A", name: "5A 內科病房", departmentId: "MED", campusId: "MAIN", beds: 40, admissionWeight: 14 },
-    { id: "5B", name: "5B 內科病房", departmentId: "MED", campusId: "MAIN", beds: 40, admissionWeight: 12 },
-    { id: "6A", name: "6A 胸腔內科病房", departmentId: "MED", campusId: "MAIN", beds: 36, admissionWeight: 18 },
-    { id: "MICU", name: "內科加護病房", departmentId: "MED", campusId: "MAIN", beds: 16, admissionWeight: 10 },
-    { id: "7A", name: "7A 一般外科病房", departmentId: "SURG", campusId: "MAIN", beds: 40, admissionWeight: 7 },
-    { id: "7B", name: "7B 骨科病房", departmentId: "SURG", campusId: "MAIN", beds: 36, admissionWeight: 5 },
-    { id: "3A", name: "3A 兒科病房", departmentId: "PED", campusId: "MAIN", beds: 30, admissionWeight: 14 },
-    { id: "B2", name: "分院 2F 綜合內科病房", departmentId: "MED", campusId: "BRANCH", beds: 30, admissionWeight: 8 },
-    { id: "B3", name: "分院 3F 綜合外科病房", departmentId: "SURG", campusId: "BRANCH", beds: 30, admissionWeight: 4 }
+    { id: "5A", name: "5A Internal Medicine Ward", departmentId: "MED", campusId: "MAIN", beds: 40, admissionWeight: 14 },
+    { id: "5B", name: "5B Internal Medicine Ward", departmentId: "MED", campusId: "MAIN", beds: 40, admissionWeight: 12 },
+    { id: "6A", name: "6A Respiratory Medicine Ward", departmentId: "MED", campusId: "MAIN", beds: 36, admissionWeight: 18 },
+    { id: "MICU", name: "Medical ICU", departmentId: "MED", campusId: "MAIN", beds: 16, admissionWeight: 10 },
+    { id: "7A", name: "7A General Surgery Ward", departmentId: "SURG", campusId: "MAIN", beds: 40, admissionWeight: 7 },
+    { id: "7B", name: "7B Orthopedic Ward", departmentId: "SURG", campusId: "MAIN", beds: 36, admissionWeight: 5 },
+    { id: "3A", name: "3A Pediatric Ward", departmentId: "PED", campusId: "MAIN", beds: 30, admissionWeight: 14 },
+    { id: "B2", name: "Branch 2F General Medicine Ward", departmentId: "MED", campusId: "BRANCH", beds: 30, admissionWeight: 8 },
+    { id: "B3", name: "Branch 3F General Surgery Ward", departmentId: "SURG", campusId: "BRANCH", beds: 30, admissionWeight: 4 }
 ];
 
 export const VISIT_TYPES = [
-    { id: "inpatient", name: "住院" },
-    { id: "emergency", name: "急診" },
-    { id: "outpatient", name: "門診" }
+    { id: "inpatient", name: "Inpatient" },
+    { id: "emergency", name: "Emergency" },
+    { id: "outpatient", name: "Outpatient" }
 ];
 
 export const PATHOGENS = [
@@ -76,13 +76,13 @@ export const PATHOGENS = [
 ];
 
 export const TEST_METHODS = [
-    { id: "rapid", name: "快篩" },
+    { id: "rapid", name: "Rapid antigen" },
     { id: "pcr", name: "PCR" }
 ];
 
 export const LAB_TESTS = [
-    { code: "MOCK-FLUAG", name: "流感 A/B 型抗原快篩", method: "rapid", pathogenIds: ["FLU_A", "FLU_B"], turnaroundMinutes: [15, 60] },
-    { code: "MOCK-COVAG", name: "SARS-CoV-2 抗原快篩", method: "rapid", pathogenIds: ["COVID19"], turnaroundMinutes: [15, 45] },
+    { code: "MOCK-FLUAG", name: "Influenza A/B rapid antigen test", method: "rapid", pathogenIds: ["FLU_A", "FLU_B"], turnaroundMinutes: [15, 60] },
+    { code: "MOCK-COVAG", name: "SARS-CoV-2 rapid antigen test", method: "rapid", pathogenIds: ["COVID19"], turnaroundMinutes: [15, 45] },
     { code: "MOCK-RESPPCR", name: "Influenza A/B + RSV PCR", method: "pcr", pathogenIds: ["FLU_A", "FLU_B", "RSV"], turnaroundMinutes: [240, 1440] },
     { code: "MOCK-COVPCR", name: "SARS-CoV-2 RNA PCR", method: "pcr", pathogenIds: ["COVID19"], turnaroundMinutes: [180, 1440] }
 ];

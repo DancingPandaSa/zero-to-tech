@@ -1,5 +1,7 @@
 # Germ Lab — Research
 
+> **Historical (GERM LAB! redesign proposals, 2026-12-05, written in Chinese; content kept as written).** The redesign is implemented and the project is now English-only; current docs: [../germ-detective/README.md](../germ-detective/README.md).
+
 > 狀態：第一輪研究（2026-12-05）。尚未修改任何正式程式碼。
 > 本專案為個人學習作品，不是臨床診斷工具，也不代表任何醫療機構。
 

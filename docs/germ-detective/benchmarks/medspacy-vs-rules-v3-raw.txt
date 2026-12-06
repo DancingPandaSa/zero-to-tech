@@ -1,0 +1,72 @@
+# medspaCy vs rules v3 (frozen) — raw output, 2026-12-06. Adds the blind set (tuned on by neither) and FAMILY/HISTORICAL scoring.
+# command: ../.venv-research/bin/python -m scripts.compare_medspacy
+medspaCy 1.3.1, 176 English target rules from symptom_lexicon.py
+
+| set / system | sentences (statuses) correct | present precision | present recall | present F1 | absent acc. | uncertain acc. | red-flag recall | experiencer | temporality |
+|---|---|---|---|---|---|---|---|---|---|
+| development (EN) · rules | 59/60 | 1.000 | 0.988 | 0.994 | 1.000 (18/18) | 1.000 (4/4) | 1.000 (18/18) | — | — |
+| development (EN) · medspaCy | 42/60 | 0.956 | 0.812 | 0.878 | 1.000 (18/18) | 0.000 (0/4) | 0.667 (12/18) | — | — |
+| challenge (EN) · rules | 28/30 | 1.000 | 0.919 | 0.958 | 1.000 (7/7) | 1.000 (2/2) | 1.000 (10/10) | — | — |
+| challenge (EN) · medspaCy | 18/30 | 0.903 | 0.757 | 0.824 | 0.714 (5/7) | 0.000 (0/2) | 0.800 (8/10) | — | — |
+| blind v1 (EN) · rules | 32/50 | 0.907 | 0.750 | 0.821 | 0.583 (7/12) | 0.667 (4/6) | 0.400 (6/15) | 0.981 · non-default 10/14 | 0.926 · non-default 4/10 |
+| blind v1 (EN) · medspaCy | 25/50 | 0.892 | 0.635 | 0.742 | 0.750 (9/12) | 0.167 (1/6) | 0.333 (5/15) | 0.887 · non-default 5/14 | 0.849 · non-default 0/10 |
+
+## development (EN): wrong only with medspaCy (18)
+  en-006 headache: expected present, got absent | No cough, no fever, just a headache.
+  en-010 fever: expected uncertain, got present | Maybe a slight fever, not sure.
+  en-011 fever: expected present, got unknown | Temperature 38.9 C and sore throat.
+  en-012 fever: expected present, got unknown | My temp was 101.5F last night.
+  en-017 runny_nose: expected present, got absent | No trouble breathing, just a runny nose.
+  en-020 trouble_breathing: expected present, got absent | I can't breathe properly.
+  en-024 sore_throat: expected uncertain, got present | I might have a sore throat.
+  en-026 cough: expected present, got absent | no fever and I have a cough
+  en-028 not_urinating: expected present, got absent | I haven't urinated all day.
+  en-035 headache: expected uncertain, got present | Possibly a headache, definitely a cough.
+  en-038 cough: expected present, got absent | Negative for fever, positive for cough.
+  en-044 fever: expected uncertain, got absent | I'm not sure if I have a fever.
+  en-048 severe_weakness: expected present, got absent | I feel dizzy all the time and can't stand up.
+  en-051 abdominal_pain: expected present, got absent | I have stomach pain that won't go away.
+  en-052 cough: expected present, got absent | Never had a fever, only a cough.
+  en-059 confusion: expected present, got absent | I can't stay awake and I'm confused.
+  en-059 hard_to_wake: expected present, got absent | I can't stay awake and I'm confused.
+  en-060 fever: expected present, got unknown | Head ache, sore throat, temperature 38.2.
+
+## development (EN): wrong only with our rules (0)
+
+## challenge (EN): wrong only with medspaCy (10)
+  ch-en-001 fever: expected present, got unknown | My son has had a temp of 38.9 since Tuesday and keeps coughing.
+  ch-en-002 runny_nose: expected present, got absent | Throat is killing me, nose won't stop running.
+  ch-en-004 headache: expected present, got absent | no fever no cough just a headache
+  ch-en-005 fever: expected uncertain, got absent | I don't think I have a fever but my whole body aches.
+  ch-en-007 fever: expected absent, got present | Neither fever nor chills, only a stuffy nose.
+  ch-en-010 not_urinating: expected present, got absent | He hasn't peed all day.
+  ch-en-017 fever: expected absent, got present | Headache yes, fever no.
+  ch-en-019 fatigue: expected uncertain, got present | Slight sniffle, maybe a bit tired.
+  ch-en-022 abdominal_pain: expected present, got absent | The pain in my stomach won't go away.
+  ch-en-023 fatigue: expected present, got absent | I can't keep my eyes open, so exhausted.
+
+## challenge (EN): wrong only with our rules (0)
+
+## blind v1 (EN): wrong only with medspaCy (18)
+  bl-en-003 fever: expected present, got unknown | Achy all over, chills, and a temperature of 38.4.
+  bl-en-012 runny_nose: expected present, got absent | I don't have a fever, just a runny nose.
+  bl-en-015 cough: expected present, got absent | There's no chest pain at all, only some coughing.
+  bl-en-017 fatigue: expected present, got absent | Not dizzy, not short of breath, just tired.
+  bl-en-020 cough: expected uncertain, got absent | Not sure if this is a cough or just clearing my throat.
+  bl-en-021 muscle_pain: expected uncertain, got present | Possibly some muscle aches, hard to tell.
+  bl-en-023 shortness_of_breath: expected uncertain, got present | Perhaps a little short of breath, I'm not certain.
+  bl-en-026 runny_nose experiencer: expected family, got self | Our toddler keeps tugging his ear and has a runny nose.
+  bl-en-027 cough: expected present, got absent | My husband can't stop coughing.
+  bl-en-028 hard_to_wake: expected present, got absent | My mother is very confused and won't wake up properly.
+  bl-en-030 bluish_lips experiencer: expected family, got self | Grandpa's lips look blue and he's breathing really fast.
+  bl-en-031 sore_throat experiencer: expected other, got self | My roommate has a terrible sore throat.
+  bl-en-032 cough experiencer: expected other, got self | A colleague was coughing all day next to me.
+  bl-en-034 seizure experiencer: expected other, got self | My friend had a seizure at the party and I'm worried.
+  bl-en-035 fever temporality: expected past, got current | I had pneumonia with a high fever two years ago, now I just have a cough.
+  bl-en-037 cough temporality: expected past, got current | Last winter I lost my sense of smell and had a cough.
+  bl-en-040 fever temporality: expected resolved, got current | The fever broke this morning but I'm still exhausted.
+  bl-en-041 sore_throat temporality: expected resolved, got current | My sore throat finally went away.
+
+## blind v1 (EN): wrong only with our rules (2)
+  bl-en-016 sore_throat: expected absent, got present | I wouldn't call it a sore throat, more of a tickle.
+  bl-en-018 sore_throat: expected absent, got present | It isn't my throat that hurts, it's my head.

@@ -2,21 +2,21 @@
 
 import { useId, useRef } from "react";
 import { squash } from "../../lib/motion.js";
-import { SYMPTOM_CARDS, symptomLabel } from "./copy.js";
+import { SYMPTOM_CARDS } from "./copy.js";
 
-function SymptomPicker({ t, locale, answers, onCycle, disabled }) {
+function SymptomPicker({ t, answers, onCycle, disabled }) {
     return (
         <div className="gd-picker">
             <p className="gd-picker__label">{t.cardsLabel}</p>
             <ul className="gd-picker__grid">
                 {SYMPTOM_CARDS.map((card) => {
                     const answer = answers[card.id] ?? "unset";
-                    const label = symptomLabel(card, locale);
+                    const { label } = card;
                     return (
                         <li key={card.id}>
                             <button type="button" className={`gd-symptom-card gd-symptom-card--${answer}`}
                                 onClick={() => onCycle(card.id)} disabled={disabled}
-                                aria-label={`${label}: ${t.cardState[answer]}`}>
+                                aria-label={`${label}: ${answer === "unset" ? t.cardUnsetSpoken : t.cardState[answer]}`}>
                                 <span className="gd-symptom-card__icon" aria-hidden="true">{card.icon}</span>
                                 <span className="gd-symptom-card__name">{label}</span>
                                 <span className="gd-symptom-card__state" aria-hidden="true">{t.cardState[answer]}</span>
@@ -29,7 +29,7 @@ function SymptomPicker({ t, locale, answers, onCycle, disabled }) {
     );
 }
 
-export default function SymptomInput({ t, locale, message, answers, busy, canSubmit, onMessage, onCycle, onSubmit }) {
+export default function SymptomInput({ t, message, answers, busy, canSubmit, onMessage, onCycle, onSubmit }) {
     const inputId = useId();
     const buttonRef = useRef(null);
 
@@ -54,7 +54,7 @@ export default function SymptomInput({ t, locale, message, answers, busy, canSub
                         onClick={() => onMessage(example)}>{example}</button>
                 ))}
             </div>
-            <SymptomPicker t={t} locale={locale} answers={answers} onCycle={onCycle} disabled={busy} />
+            <SymptomPicker t={t} answers={answers} onCycle={onCycle} disabled={busy} />
             <button ref={buttonRef} type="submit" className="gd-button gd-button--primary" disabled={!canSubmit}>
                 🔍 {busy ? t.investigating : t.investigate}
             </button>

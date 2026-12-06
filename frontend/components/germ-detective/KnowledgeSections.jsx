@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { flipIn } from "../../lib/motion.js";
 import SourceList from "./SourceList.jsx";
 import { PREVENTION_ICONS, TEST_ICONS } from "./copy.js";
 
@@ -13,7 +14,13 @@ function Status({ t, state }) {
 // Each test card flips open (a disclosure button, so it works with keyboard and screen readers).
 function TestCard({ t, test }) {
     const [open, setOpen] = useState(false);
+    const panelRef = useRef(null);
     const panelId = `gd-test-${test.id}`;
+    useEffect(() => {
+        if (!open) return undefined;
+        const animation = flipIn(panelRef.current);
+        return () => animation?.revert();
+    }, [open]);
     return (
         <li className={`gd-test-card ${open ? "is-open" : ""}`}>
             <button type="button" className="gd-test-card__front" aria-expanded={open} aria-controls={panelId}
@@ -22,7 +29,7 @@ function TestCard({ t, test }) {
                 <span className="gd-test-card__title">{test.title}</span>
                 <span className="gd-test-card__purpose">{test.purpose}</span>
             </button>
-            <div id={panelId} className="gd-test-card__back" hidden={!open}>
+            <div id={panelId} ref={panelRef} className="gd-test-card__back" hidden={!open}>
                 <dl>
                     <dt>{t.timing}</dt><dd>{test.timing}</dd>
                     <dt>{t.limitations}</dt><dd>{test.limitations}</dd>

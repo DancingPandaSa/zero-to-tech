@@ -1,16 +1,33 @@
-
 main {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 32px 24px;
+    padding: 28px 24px 16px;
 }
 
-.tab-content {
+.page {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 28px;
 }
 
-.tab-content > section {
-    margin-bottom: 8px;
+.site-footer {
+    max-width: 1200px;
+    margin: 0 auto 32px;
+    padding: 0 24px;
 }
+.site-footer p {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--color-surface);
+    border: var(--border-thin);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.skip-link {
+    position: absolute; left: 16px; top: -60px; z-index: 10;
+    padding: 8px 14px; background: var(--color-accent); color: var(--color-ink);
+    border: var(--border); border-radius: 12px; font-weight: 800;
+}
+.skip-link:focus { top: 12px; }

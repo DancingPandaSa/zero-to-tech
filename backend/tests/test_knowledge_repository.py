@@ -42,11 +42,13 @@ def test_http_source_is_rejected(tmp_path):
         load_knowledge(write(tmp_path, data))
 
 
-def test_missing_translation_is_rejected(tmp_path):
-    data = copy.deepcopy(RAW)
-    del data["redFlags"][0]["label"]["zh-TW"]
-    with pytest.raises(ValidationError):
-        load_knowledge(write(tmp_path, data))
+def test_missing_or_empty_english_text_is_rejected(tmp_path):
+    # Replaces the missing-translation test: English is now the only text, and extra keys are refused.
+    for broken in ({}, {"en": ""}, {"en": "Trouble breathing", "zh-TW": "x"}):
+        data = copy.deepcopy(RAW)
+        data["redFlags"][0]["label"] = broken
+        with pytest.raises(ValidationError):
+            load_knowledge(write(tmp_path, data))
 
 
 def test_red_flag_outside_lexicon_is_rejected(tmp_path):

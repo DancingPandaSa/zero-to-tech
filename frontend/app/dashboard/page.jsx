@@ -1,26 +1,14 @@
-
 import PageHeading from "../../components/PageHeading.jsx";
-import WelcomeCard from "../../components/WelcomeCard.jsx";
 import BIDashboard from "../../components/BIDashboard.jsx";
-import GermDetective from "../../components/GermDetective.jsx";
-
+import { Covy, Fluffy } from "../../components/Mascots.jsx";
 import { dashboardData } from "../../data/pageData.js";
 
-export default function DashboardPage() {
+export default function VirusTrackerPage() {
     return (
-        <section id="bi-page" className="tab-content active">
-
-            <PageHeading
-                title={dashboardData.title}
-                subtitle={dashboardData.subtitle}
-            />
-
-            <WelcomeCard />
-
+        <div className="page">
+            <PageHeading eyebrow={dashboardData.eyebrow} title={dashboardData.title} subtitle={dashboardData.subtitle}
+                tone="matcha" mascots={<><Covy size={96} /><Fluffy size={96} /></>} />
             <BIDashboard />
-
-            <GermDetective />
-
-        </section>
+        </div>
     );
 }

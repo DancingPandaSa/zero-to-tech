@@ -1,18 +1,25 @@
 "use client";
 
-import { SYMPTOM_CARDS, symptomLabel } from "./copy.js";
+import { SYMPTOM_CARDS } from "./copy.js";
 
 const STATUS_MARK = { present: "✔", absent: "✘", uncertain: "?", unknown: "·" };
 
-// Core symptoms use the card names; red flags carry a localized label from the backend.
-function labelFor(id, finding, locale) {
+// Who has it and when, as read from the text (v3). The defaults ("self", "current") are not shown.
+function contextTags(finding, t) {
+    return [finding.experiencer, finding.temporality]
+        .filter((value) => value && value !== "self" && value !== "current")
+        .map((value) => t.context[value]);
+}
+
+// Core symptoms use the card names; red flags carry a label from the backend.
+function labelFor(id, finding) {
     const card = SYMPTOM_CARDS.find((item) => item.id === id);
-    if (card) return symptomLabel(card, locale);
+    if (card) return card.label;
     return finding.label ?? id.replaceAll("_", " ");
 }
 
 // Shows what the detective read. Mentioned symptoms come first; tapping one flips it.
-export default function DetectedSymptoms({ t, locale, result, corrected, onCorrect, onUpdate }) {
+export default function DetectedSymptoms({ t, result, corrected, onCorrect, onUpdate }) {
     const entries = Object.entries(result.symptoms)
         .sort(([, a], [, b]) => (a.status === "unknown") - (b.status === "unknown"));
     const hasClues = entries.some(([, finding]) => finding.status !== "unknown");
@@ -24,17 +31,21 @@ export default function DetectedSymptoms({ t, locale, result, corrected, onCorre
             <p className="gd-hint">{t.cluesHint}</p>
             <ul className="gd-clue-grid">
                 {entries.map(([id, finding]) => {
-                    const label = labelFor(id, finding, locale);
+                    const label = labelFor(id, finding);
                     const where = finding.source === "text" ? `${t.readFrom} “${finding.evidence}”`
                         : finding.source === "answer" ? t.fromAnswer : "";
+                    const tags = contextTags(finding, t);
                     return (
                         <li key={id} data-pop>
                             <button type="button" className={`gd-clue gd-clue--${finding.status}`}
                                 onClick={() => onCorrect(id, finding.status)}
-                                aria-label={`${label}: ${t.status[finding.status]}${where ? `, ${where}` : ""}`}>
+                                aria-label={`${label}: ${t.status[finding.status]}${tags.length ? ` (${tags.join(", ")})` : ""}${where ? `, ${where}` : ""}`}>
                                 <span className="gd-clue__mark" aria-hidden="true">{STATUS_MARK[finding.status]}</span>
                                 <span className="gd-clue__name">{label}</span>
                                 <span className="gd-clue__status" aria-hidden="true">{t.status[finding.status]}</span>
+                                {tags.length > 0 && <span className="gd-clue__tags" aria-hidden="true">
+                                    {tags.map((tag) => <span key={tag} className="gd-clue__tag">{tag}</span>)}
+                                </span>}
                                 {where && <span className="gd-clue__where" aria-hidden="true">{where}</span>}
                             </button>
                         </li>

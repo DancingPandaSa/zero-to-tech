@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { Detective } from "./mascots.jsx";
+import { Detective } from "../Mascots.jsx";
 
 function YesNoQuestion({ t, question, value, onAnswer }) {
     const name = useId();

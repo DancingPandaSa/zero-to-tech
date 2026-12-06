@@ -1,5 +1,7 @@
 # Germ Detective — Research
 
+> **Historical (v1–v3, written in Chinese; content kept as written).** The project is now English-only; current docs: [README.md](README.md).
+
 > 狀態：第一輪研究（2026-12-05）。沒有修改程式碼，也沒有安裝套件。
 > Germ Detective 是個人學習專案中的教育功能，不是臨床診斷工具。
 
@@ -20,9 +22,9 @@
 | 檔案 | 現況 | 對本功能的意義 |
 |---|---|---|
 | [backend/main.py](../../backend/main.py) `POST /api/chat` | `ChatRequest(message: str)` → `{"answer": "Your question is: " + message}` | 沒有業務邏輯，可以安全保留或標示為 deprecated |
-| [frontend/components/AIChat.jsx](../../frontend/components/AIChat.jsx) | 在前端直接 echo，**沒有呼叫後端** | 整個元件要重寫 |
+| `frontend/components/AIChat.jsx` (deleted later) | 在前端直接 echo，**沒有呼叫後端** | 整個元件要重寫 |
 | [frontend/lib/api.js](../../frontend/lib/api.js) | 有 `sendChatMessage()`，但沒有被任何元件 import；`API_URL` 未設定時會變成字串 `"undefined"` | 新增 `analyzeSymptoms()`，抽出共用 `request()` |
-| [frontend/css/ai.css](../../frontend/css/ai.css) | 56 行，傳統表單樣式 | 改寫成 Germ Detective 樣式 |
+| `frontend/css/ai.css` (deleted later) | 56 行，傳統表單樣式 | 改寫成 Germ Detective 樣式 |
 | [frontend/app/dashboard/page.jsx](../../frontend/app/dashboard/page.jsx) | 唯一 import `AIChat` 的地方 | 改名時只需要改這一個 import |
 | `frontend/.env.local` | 0 bytes | 需要 `.env.example` |
 | `.venv` | Python 3.14.2 | 見 §4 相容性 |
@@ -197,7 +199,7 @@ CDC 的 RIDT 頁面寫給醫療人員看，所以 UI 文字要改寫成一般人
 | # | 問題 | 下一步 |
 |---|---|---|
 | R1 | data.gov.il COVID 資料的使用條款 | ✅ 大致確認，見 §7.1；資料集專屬的 DISCLAIMER.PDF 需要 Google 登入，未讀 |
-| R2 | LightGBM 4.x 能否載入 v3 格式的模型檔 | 部分完成，見 §7.1：已用自寫解析器讀取；用 LightGBM 4.x 實測要等安裝套件 |
+| R2 | LightGBM 4.x 能否載入 v3 格式的模型檔 | ✅ 可以，見 §7.1：LightGBM 4.7.0 直接載入，輸出與自寫解析器完全相同（256 種組合差 0.0） |
 | R3 | FluScore 各季節的分層數字 | 從原文 PDF 表格逐一抄錄並核對 |
 | R4 | Xiang 2026 的 top-1 accuracy：摘要整理寫 0.83，全文寫 0.45 / 0.49 | 引用前核對全文（0.83 看起來是 top-3） |
 | R5 | CDC COVID testing、台灣疾管署中文衛教的確切 URL | Phase 2 撰寫知識檔時確認 |
@@ -218,14 +220,14 @@ CDC 的 RIDT 頁面寫給醫療人員看，所以 UI 文字要改寫成一般人
 - `ver_006`（論文使用的版本）：278,848 筆，2020-03-11 到 2020-04-30。
 - `ver_0083`：2,742,596 筆，到 2020-11-12。
 - 欄位只有：檢驗日期、5 個症狀（0/1）、檢驗結果、是否 60 歲以上、性別、受檢原因。沒有姓名、ID 或地點。
-- 在 `ver_006` 中，「是否 60 歲以上」有 46% 是空值；陽性或陰性結果中，陽性占 5.36%（本檔 §2.1 寫的「約 9%」需要再對照論文）。
+- 在 `ver_006` 中，「是否 60 歲以上」有 46% 是空值；陽性或陰性結果中，陽性占 5.36%。論文只用 3 月 22 日到 4 月 7 日的資料：訓練加驗證集 9.2%、測試集 7.65%，所以 §2.1 的「約 9%」指的是訓練加驗證集。
 - 症狀只有 0/1，沒有「未知」：0 可能代表「沒有」，也可能代表「沒問到」。這正是論文所說的回報偏差。
 
 **R2：模型檔。** 兩個檔案都是 `version=v3` 的純文字 LightGBM 模型。原作者使用 LightGBM 2.3.1，用 4.x 實測要等安裝套件後再做。我在暫存資料夾寫了一個小解析器，不安裝 LightGBM 就能計算輸出，有以下發現：
 - `all_features` 模型**只有 4 棵樹**；超參數寫 603 輪，加上 early stopping 5，實際只訓練了 4 輪。`balanced_features` 有 21 棵樹。
 - `all_features` 對 256 種 0/1 組合的輸出只落在 **0.136–0.320**；「全部都沒有」得到 0.136，但資料中「5 個症狀都是 0」的實際陽性比例是 **2.3%**（n=225,931）。
 - 資料中「與確診者接觸」的人實際陽性比例是 69.8%，但模型的最高輸出只有 0.32。
-- **結論：** 這些輸出可以用來排序，但**不能當成機率**，校準嚴重偏差，論文也沒有報告校準。這支持「分數只放在 Research Mode，而且不以百分比顯示」的設計。這個解析器還沒有和 LightGBM 對照，正式數字要在 Step 2 用 LightGBM 重算。
+- **結論：** 這些輸出可以用來排序，但**不能當成機率**，校準嚴重偏差，論文也沒有報告校準。這支持「分數只放在 Research Mode，而且不以百分比顯示」的設計。後來已用 LightGBM 4.7.0 對照，兩者輸出完全相同。完整的重現與校準結果見 [`backend/models/covidpred-repro-v1/model-card.md`](../../backend/models/covidpred-repro-v1/model-card.md)。
 
 ---
 

@@ -24,7 +24,7 @@ _NEEDS_A_SYMPTOM = {"trouble_breathing", DURATION_ID}
 
 
 def next_questions(statuses: dict[str, str], duration_days: int | None,
-                   triage_level: str, locale: str) -> list[FollowUpQuestion]:
+                   triage_level: str) -> list[FollowUpQuestion]:
     if triage_level == "emergency":
         return []  # the user should seek care, not answer more questions
     has_symptom = any(status == "present" for status in statuses.values())
@@ -40,7 +40,7 @@ def next_questions(statuses: dict[str, str], duration_days: int | None,
         questions.append(FollowUpQuestion(
             id=item_id,
             kind="number" if is_number else "yes_no_unsure",
-            text=ui_text.localized(ui_text.QUESTIONS[item_id], locale),
+            text=ui_text.QUESTIONS[item_id],
             options=[] if is_number else ["yes", "no", "not_sure"],
             reason=reason,
         ))

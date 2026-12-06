@@ -1,0 +1,20 @@
+/* Loading / empty / error panels (StatePanel). Values from css/tokens.css. */
+
+.state-panel {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px;
+    border: var(--border);
+    border-style: dashed;
+    border-radius: var(--border-radius);
+    background: var(--color-surface);
+    font-weight: 700;
+}
+.state-panel--error { background: #FBE3DD; border-style: solid; }
+.state-panel--empty { background: var(--color-cream); }
+.state-panel--loading { background: var(--color-surface); }
+.state-panel__title { font-family: var(--font-heading); font-size: 18px; }
+.state-panel__text { font-weight: 600; color: var(--color-ink-muted); }
+
+@media (max-width: 640px) {
+    .state-panel { flex-direction: column; align-items: flex-start; }
+}

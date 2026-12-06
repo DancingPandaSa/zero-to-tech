@@ -1,4 +1,4 @@
-"""Turn knowledge-file entries into localized, sourced API items.
+"""Turn knowledge-file entries into sourced API items (English text).
 
 Test information is general and shown in a fixed order. Choosing tests for a
 particular person would be a clinical rule; none is defined, so none is applied.
@@ -14,21 +14,21 @@ def _wording_and_sources(knowledge: MedicalKnowledge, entry):
     return wording, sources
 
 
-def list_tests(knowledge: MedicalKnowledge, locale: str) -> list[DiagnosticTestInfo]:
+def list_tests(knowledge: MedicalKnowledge) -> list[DiagnosticTestInfo]:
     items = []
     for entry in knowledge.tests:
         wording, sources = _wording_and_sources(knowledge, entry)
         items.append(DiagnosticTestInfo(
-            id=entry.id, icon=entry.icon, title=entry.title.get(locale), purpose=entry.purpose.get(locale),
-            timing=entry.timing.get(locale), limitations=entry.limitations.get(locale),
+            id=entry.id, icon=entry.icon, title=entry.title.en, purpose=entry.purpose.en,
+            timing=entry.timing.en, limitations=entry.limitations.en,
             source_wording=wording, sources=sources))
     return items
 
 
-def list_prevention(knowledge: MedicalKnowledge, locale: str) -> list[PreventionTip]:
+def list_prevention(knowledge: MedicalKnowledge) -> list[PreventionTip]:
     items = []
     for entry in knowledge.prevention:
         wording, sources = _wording_and_sources(knowledge, entry)
-        items.append(PreventionTip(id=entry.id, icon=entry.icon, title=entry.title.get(locale),
-                                   text=entry.text.get(locale), source_wording=wording, sources=sources))
+        items.append(PreventionTip(id=entry.id, icon=entry.icon, title=entry.title.en,
+                                   text=entry.text.en, source_wording=wording, sources=sources))
     return items

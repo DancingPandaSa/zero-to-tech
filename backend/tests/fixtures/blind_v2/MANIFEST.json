@@ -1,0 +1,30 @@
+{
+  "status": "Independent Validation Pending",
+  "status_reason": "No independent author is available yet. The same agent that wrote the v4 rules and development data must not write this set (docs/germ-detective/blind-v2-protocol.md).",
+  "file": null,
+  "sha256": null,
+  "rules_frozen_before_writing": {
+    "rules_version": "v4",
+    "frozen_at": "2026-12-06T10:23:50+08:00",
+    "services/symptom_extractor.py": "371df74805e82b04620362c859c0d2adccb8c36724f1a4d0a06d6c3985270b1e",
+    "services/symptom_lexicon.py": "66eb1d8d1909fedda863319c00f87c46efef78d71c76cf9ce0ef74e3b4a71216",
+    "services/nlp/__init__.py": "ee443de66e8c1eccd692bbcef5d22f8e4db10c9a9c5b1351d9a01b7cc6342166",
+    "services/nlp/text.py": "1c4a47f97fd853cf1d389805ef2a8eda44ea62870f6f86b67f3dc6a3a8336f5e",
+    "services/nlp/status.py": "7a0696a0c9e60d88f50f3e2f156fc14b7c9673d32feaef0903528076cddeea03",
+    "services/nlp/context.py": "dce64422c83df511ad6aa16e06ea883f95823f46ae9665e5ed37401f3edbb5c8",
+    "services/nlp/measurements.py": "8cedd3c95f54f411f43d5b0c5cef455374550ecee268af8a58a889481b42f7d9"
+  },
+  "development_data_at_freeze": {
+    "tests/fixtures/symptom_dev_v4_en.jsonl": "ffbcb8b8ee78b56d78b9f45744e916b39cda46f821617bb739c66f09de97fcf2"
+  },
+  "annotation_guidelines": "docs/germ-detective/annotation-guidelines-v4.md",
+  "annotation_guidelines_sha256": "b79cd70a09c8c9eedee8061ebe2dd6c304fb74fd6f40f711f10578562ea45610",
+  "policy": "Write the set only after the rules above are frozen, by an author who has not seen the rules, the lexicon or any development data. Record the author and date here, commit the file, then run once and keep the raw output. Never change rules because of a failure seen here; if that happens, rename the set to development data and write blind v3.",
+  "freeze_history": [
+    {
+      "frozen_at": "2026-12-06T10:14:00+08:00",
+      "services/symptom_lexicon.py": "9aafce329a5b061baf62a3a2721aa41f5348797f96482680919b2b323f2b6110",
+      "replaced_because": "Before any blind v2 data existed, the clean-runtime smoke test showed 'My son can't catch his breath' was missed (terms hard-coded 'my'). Possessive-neutral terms were added (lexicon only). No other file changed."
+    }
+  ]
+}

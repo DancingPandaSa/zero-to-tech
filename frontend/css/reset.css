@@ -3,16 +3,13 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
 }
 
 body {
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #f1f5f9;
-    color: #1e293b;
-    line-height: 1.6;
+    line-height: 1.6;   /* fonts and colours: css/tokens.css + css/cartoon.css */
 }
 
 h1, h2, h3, p {

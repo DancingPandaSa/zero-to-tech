@@ -9,6 +9,7 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+.venv-research/
 
 # Local environment variables (keep the example)
 .env*

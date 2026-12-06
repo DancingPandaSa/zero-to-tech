@@ -1,7 +1,7 @@
 """Load and validate data/medical_knowledge.json.
 
 Every medical statement must point to a source. The file is validated when it is
-loaded, and the app refuses to start if any entry is unsourced or untranslated.
+loaded, and the app refuses to start if any entry is unsourced or has empty text.
 """
 
 import json
@@ -17,13 +17,11 @@ logger = logging.getLogger("germ_detective.knowledge")
 
 
 class LocalizedText(BaseModel):
-    model_config = ConfigDict(populate_by_name=True, extra="forbid")
+    """Text shown to the user. English only; the {"en": ...} shape of the data file is kept
+    so the file format did not change when the Chinese text was removed."""
+    model_config = ConfigDict(extra="forbid")
 
     en: str = Field(min_length=1)
-    zh_tw: str = Field(alias="zh-TW", min_length=1)
-
-    def get(self, locale: str) -> str:
-        return self.zh_tw if locale == "zh-TW" else self.en
 
 
 class SourceEntry(BaseModel):

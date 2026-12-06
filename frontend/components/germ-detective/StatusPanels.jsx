@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { animate } from "animejs";
 import { prefersReducedMotion } from "../../lib/motion.js";
-import { Detective } from "./mascots.jsx";
+import { Detective } from "../Mascots.jsx";
 
 // The detective paces back and forth with the magnifying glass while the backend works.
 export function DetectiveLoading({ t }) {

@@ -4,7 +4,10 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+# The API is English only. "locale" is still accepted (and "zh-TW" still validates) so existing
+# clients keep working, but it no longer changes any text.
 Locale = Literal["en", "zh-TW"]
+LOCALE_DEPRECATION = "Deprecated and ignored: every response is in English."
 
 
 class SourceRef(BaseModel):

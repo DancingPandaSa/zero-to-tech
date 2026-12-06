@@ -1,23 +1,24 @@
 /* Germ Detective — playful neo-brutalism with rubber-hose characters.
-   Everything is scoped to .germ-detective so the rest of the dashboard is unaffected.
+   Everything is scoped to .germ-detective; colours and lines come from css/tokens.css.
    Contrast (WCAG): ink on cream 13.8:1; ink on every pastel ≥ 7.3:1. Pastels are
    used only as fills behind ink text, never as text or line colours on cream. */
 
 .germ-detective {
-    --gd-cream: #FFF5DF;
-    --gd-paper: #FFFDF7;
-    --gd-ink: #292722;
-    --gd-ink-muted: #6B6458;
-    --gd-butter: #FFDA78;
-    --gd-matcha: #B7D9A1;
-    --gd-peach: #FFC28C;
-    --gd-lavender: #DCD0F5;
-    --gd-coral: #F4A090;
-    --gd-alert: #B3261E;
-    --gd-border: 3px solid var(--gd-ink);
-    --gd-radius: 16px;
-    --gd-shadow: 6px 6px 0 var(--gd-ink);
-    --gd-shadow-small: 4px 4px 0 var(--gd-ink);
+    /* Local aliases of the site-wide tokens in css/tokens.css (one palette for the whole site). */
+    --gd-cream: var(--color-cream);
+    --gd-paper: var(--color-paper);
+    --gd-ink: var(--color-ink);
+    --gd-ink-muted: var(--color-ink-muted);
+    --gd-butter: var(--color-butter);
+    --gd-matcha: var(--color-matcha);
+    --gd-peach: var(--color-peach);
+    --gd-lavender: var(--color-lavender);
+    --gd-coral: var(--color-coral);
+    --gd-alert: var(--color-alert);
+    --gd-border: var(--border);
+    --gd-radius: var(--border-radius);
+    --gd-shadow: var(--shadow-cartoon);
+    --gd-shadow-small: var(--shadow-cartoon-small);
 
     background: var(--gd-cream);
     color: var(--gd-ink);
@@ -64,7 +65,7 @@
 
 .gd-header {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto 1fr;
     align-items: center;
     gap: 16px;
 }
@@ -95,24 +96,6 @@
     font-size: 14px;
     font-weight: 700;
 }
-
-.gd-lang {
-    display: flex;
-    border: var(--gd-border);
-    border-radius: 999px;
-    overflow: hidden;
-    align-self: start;
-}
-
-.gd-lang button {
-    border: 0;
-    padding: 8px 14px;
-    background: var(--gd-paper);
-    color: var(--gd-ink);
-    font-weight: 700;
-}
-
-.gd-lang button[aria-pressed="true"] { background: var(--gd-ink); color: var(--gd-paper); }
 
 /* ----- shared pieces ----- */
 
@@ -304,6 +287,9 @@
 .gd-clue__name { font-weight: 800; }
 .gd-clue__status { font-size: 14px; font-weight: 700; }
 .gd-clue__where { font-size: 12px; color: var(--gd-ink-muted); overflow-wrap: anywhere; }
+/* Who / when tags: a lavender pill with ink text, so the meaning is in the words, not the colour. */
+.gd-clue__tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.gd-clue__tag { padding: 1px 8px; background: var(--color-lavender); border: var(--border-thin); border-radius: 999px; font-size: 12px; font-weight: 800; }
 .gd-clue--present { background: var(--gd-matcha); }
 .gd-clue--absent { border-style: dashed; }
 .gd-clue--uncertain { background: var(--gd-lavender); }
@@ -419,7 +405,11 @@
     box-shadow: var(--gd-shadow-small);
     background: var(--gd-paper);
     overflow: hidden;
+    /* Grid rows stretch every card to the tallest one; a closed card's front fills that height. */
+    display: flex;
+    flex-direction: column;
 }
+.gd-test-card:not(.is-open) .gd-test-card__front { flex: 1; border-bottom: 0; align-content: start; }
 
 .gd-test-card__front {
     width: 100%;
@@ -440,7 +430,8 @@
 .gd-test-card__title { font-weight: 900; font-size: 17px; }
 .gd-test-card__front::after { content: "▾"; justify-self: end; font-weight: 900; transition: transform 0.2s; }
 .gd-test-card.is-open .gd-test-card__front::after { transform: rotate(180deg); }
-.gd-test-card__back { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.gd-test-card__back { padding: 16px; display: flex; flex-direction: column; gap: 10px; transform-origin: top center; }
+.gd-test-card { perspective: 800px; }
 .gd-test-card__back[hidden] { display: none; }
 .gd-test-card__back dt { font-weight: 800; }
 .gd-test-card__back dd { margin: 0 0 8px; }
@@ -463,6 +454,7 @@
 .gd-tip__icon { font-size: 28px; }
 
 .gd-sources { font-size: 13px; }
+.gd-sources summary, .gd-note-card summary, .gd-table-view summary { padding-block: 5px; }   /* touch target; keeps the ▸ marker */
 .gd-sources summary { cursor: pointer; font-weight: 700; }
 .gd-sources ul { list-style: disc; padding-left: 18px; margin-top: 6px; }
 .gd-sources a { color: var(--gd-ink); text-decoration: underline; text-underline-offset: 2px; }
@@ -481,8 +473,25 @@
 .gd-error { flex-direction: row; align-items: center; background: #FBE3DD; }
 .gd-error__meta { font-size: 13px; margin: 6px 0 12px !important; }
 .gd-footer { display: flex; flex-direction: column; gap: 10px; }
-.gd-footer summary { font-weight: 800; cursor: pointer; }
-.gd-footer ul { list-style: disc; padding-left: 22px; margin-top: 6px; }
+
+/* Safety notice: always open, never a tooltip (medical-safety.md §2). */
+.gd-safety {
+    padding: 16px 20px;
+    background: var(--gd-butter);
+    border: var(--gd-border);
+    border-left-width: 10px;
+    border-radius: 14px;
+}
+.gd-safety h3 { font-size: 19px; margin-bottom: 6px; }
+.gd-safety ul { list-style: disc; padding-left: 22px; display: grid; gap: 4px; font-weight: 600; }
+
+.gd-input-notice {
+    padding: 12px 16px;
+    background: var(--gd-peach);
+    border: var(--gd-border);
+    border-radius: 14px;
+    font-weight: 700;
+}
 
 /* ----- mascots ----- */
 
@@ -496,6 +505,75 @@
 .gd-fluffy--A { animation-duration: 1.6s; }
 .gd-fluffy--B { animation-duration: 3.2s; }
 
+/* ⑦ Research notes. Chart colours: one blue hue, two shades, validated on --gd-paper
+   (dataviz validator: lightness, chroma, CVD and normal-vision separation pass; the light
+   shade is below 3:1 contrast, so every value is also in direct labels and the table view). */
+.gd-research {
+    --gd-viz-score: #5a9be6;
+    --gd-viz-observed: #1d4f91;
+    --gd-viz-grid: #e8e1d2;
+}
+.gd-research > details > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+.gd-research > details > summary::-webkit-details-marker { display: none; }
+.gd-research > details > summary::after { content: "▾" / ""; font-weight: 800; margin-left: auto; transition: transform 0.2s; }
+.gd-research > details[open] > summary::after { transform: rotate(180deg); }
+.gd-research > details > summary h3 { margin: 0; }
+.gd-research__body { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+.gd-research__body h4 { margin: 10px 0 0; font-size: 1.05rem; }
+
+.gd-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gd-stat { background: var(--gd-paper); border: 2px solid var(--gd-ink); border-radius: 12px; padding: 12px;
+    box-shadow: var(--gd-shadow-small); }
+.gd-stat__label { font-size: 0.85rem; color: var(--gd-ink-muted) !important; }
+.gd-stat__value { font-size: 2rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.gd-stat__ci { font-size: 0.75rem; color: var(--gd-ink-muted) !important; font-variant-numeric: tabular-nums; }
+
+.gd-calibration, .gd-seeds { margin: 0; background: var(--gd-paper); border: 2px solid var(--gd-ink);
+    border-radius: 12px; padding: 14px 18px; }
+.gd-legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 10px; padding: 0; list-style: none; font-size: 0.85rem; }
+.gd-legend li { display: flex; align-items: center; gap: 6px; }
+.gd-legend__dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.gd-legend__dot--score, .gd-dumbbell__dot--score, .gd-tooltip__key--score { background: var(--gd-viz-score); }
+.gd-legend__dot--observed, .gd-dumbbell__dot--observed, .gd-tooltip__key--observed { background: var(--gd-viz-observed); }
+
+.gd-calibration__rows { display: flex; flex-direction: column; }
+.gd-dumbbell { position: relative; display: grid; grid-template-columns: 9rem 1fr; align-items: center;
+    gap: 12px; padding: 6px 4px; border-radius: 8px; }
+.gd-dumbbell.is-active { background: var(--gd-cream); }
+.gd-dumbbell__label { font-size: 0.85rem; display: flex; flex-direction: column; }
+.gd-dumbbell__label span { color: var(--gd-ink-muted); font-size: 0.75rem; }
+.gd-dumbbell__track { position: relative; height: 34px; }
+.gd-dumbbell__grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--gd-viz-grid); }
+.gd-dumbbell__bar { position: absolute; top: 50%; height: 2px; background: var(--gd-ink-muted); transform: translateY(-50%); }
+.gd-dumbbell__dot { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%;
+    transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--gd-paper); }
+.gd-dumbbell__value { position: absolute; top: -4px; transform: translateX(-50%); font-size: 0.75rem; font-weight: 800;
+    font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gd-tooltip { position: absolute; right: 8px; top: -6px; z-index: 2; transform: translateY(-100%);
+    background: var(--gd-paper); border: 2px solid var(--gd-ink); border-radius: 8px; padding: 6px 10px;
+    font-size: 0.8rem; box-shadow: var(--gd-shadow-small); pointer-events: none; }
+.gd-tooltip p { display: flex; align-items: center; gap: 6px; }
+.gd-tooltip__key { display: inline-block; width: 12px; height: 2px; }
+
+.gd-axis { position: relative; height: 18px; margin-left: calc(9rem + 16px); font-size: 0.7rem;
+    color: var(--gd-ink-muted); font-variant-numeric: tabular-nums; }
+.gd-axis span { position: absolute; transform: translateX(-50%); }
+.gd-seeds .gd-axis { margin-left: 0; }
+.gd-seeds__track { position: relative; border-bottom: 1px solid var(--gd-viz-grid); }
+.gd-seeds__dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--gd-viz-observed);
+    transform: translateX(-50%); box-shadow: 0 0 0 2px var(--gd-paper); }
+.gd-seeds__paper { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--gd-ink); padding-left: 4px;
+    font-size: 0.7rem; font-weight: 800; }
+
+.gd-table-view { margin-top: 10px; font-size: 0.85rem; }
+.gd-table-view summary { cursor: pointer; font-weight: 700; }
+.gd-table-view table { border-collapse: collapse; margin-top: 8px; width: 100%; font-variant-numeric: tabular-nums; }
+.gd-table-view th, .gd-table-view td { border-bottom: 1px solid var(--gd-viz-grid); padding: 4px 6px; text-align: right; }
+.gd-table-view th[scope="row"], .gd-table-view thead th:first-child { text-align: left; }
+/* Source links: at least 24px tall so they are easy to tap (WCAG 2.5.8). */
+.gd-sources a { display: inline-block; padding-block: 4px; }
+.gd-takeaways { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 6px; }
+
 @media (prefers-reduced-motion: reduce) {
     .germ-detective *,
     .germ-detective *::after { animation: none !important; transition: none !important; }
@@ -506,13 +584,15 @@
 /* ----- responsive ----- */
 
 @media (max-width: 760px) {
-    .gd-header { grid-template-columns: auto 1fr; }
-    .gd-lang { grid-column: 1 / -1; justify-self: start; }
     .gd-suspect-row { grid-template-columns: 1fr; }
     .gd-error { flex-direction: column; text-align: center; }
 }
 
 @media (max-width: 420px) {
+    .gd-stats { grid-template-columns: 1fr; }
+    .gd-dumbbell { grid-template-columns: 1fr; gap: 2px; }
+    .gd-calibration .gd-axis { margin-left: 0; }
+    .gd-seeds__dot { width: 8px; height: 8px; }
     .gd-header { grid-template-columns: 1fr; justify-items: start; }
     .gd-header__mascot { width: 84px; height: 84px; }
     .gd-picker__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

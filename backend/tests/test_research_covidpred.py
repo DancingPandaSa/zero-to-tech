@@ -2,9 +2,10 @@
 
 import math
 
-import numpy as np
 import pytest
 
+# Research dependencies are optional (requirements-research.txt): skip, don't fail, without them.
+np = pytest.importorskip("numpy", reason="research dependencies: pip install -r requirements-research.txt")
 pytest.importorskip("sklearn", reason="research dependencies: pip install -r requirements-research.txt")
 
 from research import covidpred_data as data  # noqa: E402

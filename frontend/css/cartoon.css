@@ -1,0 +1,88 @@
+/* GERM LAB! shared building blocks: page base, cards, buttons, inputs, headings,
+   section headings. All values come from css/tokens.css.
+   Component-specific styles (hero, status panel) sit next to their component. */
+
+/* ----- page base ----- */
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-background);
+    background-image: var(--texture-dots);
+    background-size: var(--texture-size);
+    color: var(--color-ink);
+}
+
+h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--color-ink); letter-spacing: -0.01em; }
+
+:focus-visible {
+    outline: 4px solid var(--color-accent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px var(--color-ink);
+}
+
+.visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ----- card ----- */
+
+.cartoon-card {
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--border-radius-large);
+    box-shadow: var(--shadow-cartoon);
+    padding: clamp(16px, 3vw, 28px);
+}
+.cartoon-card > h2 { font-size: clamp(22px, 3vw, 28px); margin-bottom: 6px; }
+
+.cartoon-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px;
+    background: var(--color-surface);
+    border: var(--border-thin);
+    border-radius: 999px;
+    font-size: 13px; font-weight: 700;
+}
+
+/* ----- button ----- */
+
+.cartoon-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 18px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-cartoon-small);
+    font: inherit; font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.cartoon-button:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-cartoon); }
+.cartoon-button:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--color-ink); }
+.cartoon-button--primary { background: var(--color-accent); }
+
+/* ----- input ----- */
+
+.cartoon-field { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+.cartoon-input {
+    padding: 10px 12px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: var(--border);
+    border-radius: 12px;
+    font: inherit; font-weight: 600;
+    min-height: 44px;
+}
+.cartoon-input[aria-invalid="true"] { border-color: var(--color-alert); background: #FBE3DD; }
+
+/* ----- section heading ----- */
+
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.section-heading h2, .section-heading h3 { margin: 0; }
+.section-heading p { color: var(--color-ink-muted); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+    .cartoon-button, .cartoon-button:hover, .cartoon-button:active { transition: none; transform: none; }
+}

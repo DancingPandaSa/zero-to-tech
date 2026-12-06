@@ -1,33 +1,5 @@
-
+/* Site-wide breakpoints. Component-specific rules live with each component's CSS. */
 @media (max-width: 768px) {
-
-    main {
-        padding: 20px 16px;
-    }
-
-    .header,
-    body > header {
-        padding: 20px 16px;
-    }
-
-    .header h1,
-    body > header h1 {
-        font-size: 24px;
-    }
-
-    .tabs {
-        flex-wrap: wrap;
-    }
-
-    .card,
-    .welcome-card {
-        padding: 16px;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .stat-card {
-        padding: 16px;
-    }
+    main { padding: 20px 16px 12px; }
+    .site-footer { padding: 0 16px; }
 }

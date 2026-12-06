@@ -1,0 +1,40 @@
+{"id": "ctx-en-001", "text": "My son has a fever and a cough.", "expected": {"fever": "present", "cough": "present"}, "experiencer": {"fever": "family", "cough": "family"}, "temporality": {}}
+{"id": "ctx-en-002", "text": "My daughter has a runny nose and I have a sore throat.", "expected": {"runny_nose": "present", "sore_throat": "present"}, "experiencer": {"runny_nose": "family"}, "temporality": {}}
+{"id": "ctx-en-003", "text": "My coworker had the flu with a high fever.", "expected": {"fever": "present"}, "experiencer": {"fever": "other"}, "temporality": {}}
+{"id": "ctx-en-004", "text": "My wife is sick. She has a headache and feels tired.", "expected": {"headache": "present", "fatigue": "present"}, "experiencer": {"headache": "family", "fatigue": "family"}, "temporality": {}}
+{"id": "ctx-en-005", "text": "He has been coughing all night.", "expected": {"cough": "present"}, "experiencer": {"cough": "other"}, "temporality": {}}
+{"id": "ctx-en-006", "text": "My baby doesn't have a fever.", "expected": {"fever": "absent"}, "experiencer": {"fever": "family"}, "temporality": {}}
+{"id": "ctx-en-007", "text": "I had a fever last month, now I have a cough.", "expected": {"fever": "present", "cough": "present"}, "experiencer": {}, "temporality": {"fever": "past"}}
+{"id": "ctx-en-008", "text": "As a kid I used to get bad headaches.", "expected": {"headache": "present"}, "experiencer": {}, "temporality": {"headache": "past"}}
+{"id": "ctx-en-009", "text": "The fever went away yesterday.", "expected": {"fever": "present"}, "experiencer": {}, "temporality": {"fever": "resolved"}}
+{"id": "ctx-en-010", "text": "I no longer have a sore throat.", "expected": {"sore_throat": "absent"}, "experiencer": {}, "temporality": {"sore_throat": "resolved"}}
+{"id": "ctx-en-011", "text": "My cough has cleared up, but I'm still tired.", "expected": {"cough": "present", "fatigue": "present"}, "experiencer": {}, "temporality": {"cough": "resolved"}}
+{"id": "ctx-en-012", "text": "Coughing since last week.", "expected": {"cough": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "ctx-en-013", "text": "The headache started two weeks ago and is still there.", "expected": {"headache": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "ctx-en-014", "text": "I had chest pain years ago, today I just have a runny nose.", "expected": {"chest_pain": "present", "runny_nose": "present"}, "experiencer": {}, "temporality": {"chest_pain": "past"}}
+{"id": "ctx-en-015", "text": "My dad might have a fever.", "expected": {"fever": "uncertain"}, "experiencer": {"fever": "family"}, "temporality": {}}
+{"id": "ctx-en-016", "text": "Fever is gone now, cough is still bad.", "expected": {"fever": "present", "cough": "present"}, "experiencer": {}, "temporality": {"fever": "resolved"}}
+{"id": "ctx-en-017", "text": "My friend's lips turned blue.", "expected": {"bluish_lips": "present"}, "experiencer": {"bluish_lips": "other"}, "temporality": {}}
+{"id": "ctx-en-018", "text": "The kids both have sore throats.", "expected": {"sore_throat": "present"}, "experiencer": {"sore_throat": "family"}, "temporality": {}}
+{"id": "ctx-en-019", "text": "My mom had a seizure; I have a headache.", "expected": {"seizure": "present", "headache": "present"}, "experiencer": {"seizure": "family"}, "temporality": {}}
+{"id": "ctx-en-020", "text": "Last year I had pneumonia, this week only a mild cough.", "expected": {"cough": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "ctx-zh-001", "text": "我兒子發燒又咳嗽。", "expected": {"fever": "present", "cough": "present"}, "experiencer": {"fever": "family", "cough": "family"}, "temporality": {}}
+{"id": "ctx-zh-002", "text": "女兒流鼻水，我自己喉嚨痛。", "expected": {"runny_nose": "present", "sore_throat": "present"}, "experiencer": {"runny_nose": "family"}, "temporality": {}}
+{"id": "ctx-zh-003", "text": "同事上週發高燒。", "expected": {"fever": "present"}, "experiencer": {"fever": "other"}, "temporality": {"fever": "past"}}
+{"id": "ctx-zh-004", "text": "我媽媽頭痛，而且很累。", "expected": {"headache": "present", "fatigue": "present"}, "experiencer": {"headache": "family", "fatigue": "family"}, "temporality": {}}
+{"id": "ctx-zh-005", "text": "他一直在咳嗽。", "expected": {"cough": "present"}, "experiencer": {"cough": "other"}, "temporality": {}}
+{"id": "ctx-zh-006", "text": "寶寶沒有發燒。", "expected": {"fever": "absent"}, "experiencer": {"fever": "family"}, "temporality": {}}
+{"id": "ctx-zh-007", "text": "上個月發燒過，現在是咳嗽。", "expected": {"fever": "present", "cough": "present"}, "experiencer": {}, "temporality": {"fever": "past"}}
+{"id": "ctx-zh-008", "text": "我小時候常常頭痛。", "expected": {"headache": "present"}, "experiencer": {}, "temporality": {"headache": "past"}}
+{"id": "ctx-zh-009", "text": "發燒兩天，昨天退燒了。", "expected": {"fever": "present"}, "experiencer": {}, "temporality": {"fever": "resolved"}}
+{"id": "ctx-zh-010", "text": "喉嚨已經不痛了。", "expected": {"sore_throat": "absent"}, "experiencer": {}, "temporality": {"sore_throat": "resolved"}}
+{"id": "ctx-zh-011", "text": "咳嗽好了，但還是很累。", "expected": {"cough": "present", "fatigue": "present"}, "experiencer": {}, "temporality": {"cough": "resolved"}}
+{"id": "ctx-zh-012", "text": "從上禮拜開始咳嗽。", "expected": {"cough": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "ctx-zh-013", "text": "頭痛兩個星期了，現在還在痛。", "expected": {"headache": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "ctx-zh-014", "text": "我以前有胸痛，今天只有流鼻水。", "expected": {"chest_pain": "present", "runny_nose": "present"}, "experiencer": {}, "temporality": {"chest_pain": "past"}}
+{"id": "ctx-zh-015", "text": "我爸可能發燒了。", "expected": {"fever": "uncertain"}, "experiencer": {"fever": "family"}, "temporality": {}}
+{"id": "ctx-zh-016", "text": "燒退了，咳嗽還是很嚴重。", "expected": {"cough": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "ctx-zh-017", "text": "朋友說他嘴唇發紫。", "expected": {"bluish_lips": "present"}, "experiencer": {"bluish_lips": "other"}, "temporality": {}}
+{"id": "ctx-zh-018", "text": "兩個小孩都喉嚨痛。", "expected": {"sore_throat": "present"}, "experiencer": {"sore_throat": "family"}, "temporality": {}}
+{"id": "ctx-zh-019", "text": "我媽抽搐了，我自己頭痛。", "expected": {"seizure": "present", "headache": "present"}, "experiencer": {"seizure": "family"}, "temporality": {}}
+{"id": "ctx-zh-020", "text": "沒有其他症狀，只有一點咳嗽。", "expected": {"cough": "present"}, "experiencer": {}, "temporality": {}}

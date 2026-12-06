@@ -2,12 +2,12 @@
 
 import AnimatedNumber from "../AnimatedNumber.jsx";
 import { VIRUSES } from "./copy.js";
-import { VirusMascot } from "./mascots.jsx";
+import { VirusMascot } from "../Mascots.jsx";
 
 // A value is drawn only when the backend returns one from an approved model.
 // null never becomes an empty bar, because an empty bar reads as "0%".
-function SuspectCard({ t, locale, virus, prediction }) {
-    const name = locale === "zh-TW" ? virus.zh : virus.en;
+function SuspectCard({ t, virus, prediction }) {
+    const name = virus.label;
     const hasValue = prediction.status === "ok" && typeof prediction.value === "number";
     return (
         <li className={`gd-suspect gd-suspect--${virus.mascot}`} data-pop>
@@ -35,13 +35,13 @@ function SuspectCard({ t, locale, virus, prediction }) {
     );
 }
 
-export default function PredictionResults({ t, locale, predictions }) {
+export default function PredictionResults({ t, predictions }) {
     return (
         <section className="gd-panel gd-suspects" aria-labelledby="gd-suspects-heading">
             <h3 id="gd-suspects-heading">④ {t.suspectsHeading}</h3>
             <ul className="gd-suspect-row">
                 {VIRUSES.map((virus) => (
-                    <SuspectCard key={virus.id} t={t} locale={locale} virus={virus} prediction={predictions[virus.id]} />
+                    <SuspectCard key={virus.id} t={t} virus={virus} prediction={predictions[virus.id]} />
                 ))}
             </ul>
             <details className="gd-note-card">

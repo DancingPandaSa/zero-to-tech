@@ -20,11 +20,13 @@ def test_prevention_endpoint_has_sources(client):
 
 
 @pytest.mark.parametrize("path", ["/api/knowledge/tests", "/api/knowledge/prevention"])
-def test_locale_switches_language(client, path):
-    english = client.get(path).json()["items"][0]["title"]
-    chinese = client.get(path, params={"locale": "zh-TW"}).json()["items"][0]["title"]
-    assert english != chinese
-    assert any("一" <= ch <= "鿿" for ch in chinese)
+def test_locale_is_accepted_but_text_is_always_english(client, path):
+    # Replaces the old language-switch test: "locale" is kept for API compatibility and ignored.
+    english = client.get(path).json()
+    legacy = client.get(path, params={"locale": "zh-TW"})
+    assert legacy.status_code == 200
+    assert legacy.json() == english
+    assert not any(ch > "\u024f" and ch.isalpha() for ch in str(english))
 
 
 def test_invalid_locale_uses_new_error_format(client):

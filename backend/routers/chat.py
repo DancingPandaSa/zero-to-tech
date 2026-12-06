@@ -4,12 +4,12 @@ from pydantic import BaseModel
 router = APIRouter(tags=["chat"])
 
 
-# 定義前端提交的資料格式
+# Request body sent by the frontend.
 class ChatRequest(BaseModel):
     message: str
 
 
-# POST：接收使用者的問題
+# POST: receive the user's question.
 @router.post("/api/chat")
 def chat(request: ChatRequest):
     """Deprecated: Germ Detective uses POST /api/symptoms/analyze.

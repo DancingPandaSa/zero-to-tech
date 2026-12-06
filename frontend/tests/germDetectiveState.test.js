@@ -30,13 +30,11 @@ test("an emergency always goes straight to the result", () => {
     assert.equal(state.phase, "result");
 });
 
-test("skipping questions shows the result; reset keeps the language", () => {
-    const asked = run([{ type: "SET_LOCALE", locale: "zh-TW" },
-        { type: "SUCCESS", result: result([{ id: "fever" }]) }]);
+test("skipping questions shows the result; reset starts over", () => {
+    const asked = run([{ type: "SUCCESS", result: result([{ id: "fever" }]) }]);
     assert.equal(reducer(asked, { type: "SKIP_QUESTIONS" }).phase, "result");
     const reset = reducer(asked, { type: "RESET" });
     assert.equal(reset.phase, "idle");
-    assert.equal(reset.locale, "zh-TW");
     assert.equal(reset.result, null);
 });
 
@@ -66,7 +64,7 @@ test("request body matches the backend contract", () => {
     const state = run([{ type: "SET_MESSAGE", message: " I have a cough " },
         { type: "ANSWER", id: "fever", value: "not_sure" }, { type: "SET_DURATION", value: "2" }]);
     assert.deepEqual(buildRequest(state), {
-        message: "I have a cough", locale: "en",
+        message: "I have a cough",
         answers: { fever: "not_sure" }, context: { duration_days: 2 }
     });
 });

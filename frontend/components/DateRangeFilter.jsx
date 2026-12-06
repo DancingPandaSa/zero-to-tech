@@ -4,10 +4,11 @@ export default function DateRangeFilter({ startDate, endDate, minDate, maxDate, 
     return (
         <fieldset className="date-range-filter">
             <legend>Date range (inclusive)</legend>
-            <label>
+            <label className="cartoon-field">
                 Start date
                 <input
                     type="date"
+                    className="cartoon-input"
                     value={startDate}
                     min={minDate}
                     max={maxDate}
@@ -15,10 +16,11 @@ export default function DateRangeFilter({ startDate, endDate, minDate, maxDate, 
                     aria-invalid={invalidRange}
                 />
             </label>
-            <label>
+            <label className="cartoon-field">
                 End date
                 <input
                     type="date"
+                    className="cartoon-input"
                     value={endDate}
                     min={minDate}
                     max={maxDate}
@@ -26,10 +28,10 @@ export default function DateRangeFilter({ startDate, endDate, minDate, maxDate, 
                     aria-invalid={invalidRange}
                 />
             </label>
-            <button type="button" onClick={() => onChange({ startDate: minDate, endDate: maxDate })}>
+            <button type="button" className="cartoon-button cartoon-button--primary" onClick={() => onChange({ startDate: minDate, endDate: maxDate })}>
                 All dates
             </button>
-            {invalidRange && <p role="alert">The start date must not be later than the end date.</p>}
+            {invalidRange && <p role="alert" className="date-range-filter__error">The start date must not be later than the end date.</p>}
         </fieldset>
     );
 }

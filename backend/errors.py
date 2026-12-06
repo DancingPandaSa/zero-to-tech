@@ -1,6 +1,6 @@
 """Error responses.
 
-New endpoints under /api/symptoms and /api/knowledge use the {"error": {...}} format. Existing
+New endpoints under /api/symptoms, /api/knowledge and /api/research use the {"error": {...}} format. Existing
 endpoints keep FastAPI's default format so their contract does not change.
 """
 
@@ -16,7 +16,15 @@ from schemas.common import ErrorBody, ErrorResponse, FieldError
 
 logger = logging.getLogger("germ_detective.errors")
 
-NEW_ERROR_FORMAT_PREFIXES = ("/api/symptoms", "/api/knowledge")
+NEW_ERROR_FORMAT_PREFIXES = ("/api/symptoms", "/api/knowledge", "/api/research")
+
+
+class ApiError(Exception):
+    """An expected failure with a stable code, e.g. optional research results that were never generated."""
+
+    def __init__(self, status: int, code: str, message: str):
+        super().__init__(message)
+        self.status, self.code, self.message = status, code, message
 
 
 def _request_id(request: Request) -> str:
@@ -44,6 +52,12 @@ async def validation_error_handler(request: Request, exc: RequestValidationError
     return _error_response(422, body)
 
 
+async def api_error_handler(request: Request, exc: ApiError):
+    body = ErrorBody(code=exc.code, message=exc.message, stage=_stage(request), request_id=_request_id(request))
+    logger.warning("stage=%s status=%s code=%s request_id=%s", body.stage, exc.status, exc.code, body.request_id)
+    return _error_response(exc.status, body)
+
+
 async def unexpected_error_handler(request: Request, exc: Exception):
     body = ErrorBody(code="INTERNAL_ERROR", message="Something went wrong on the server.",
                      stage=_stage(request), request_id=_request_id(request))
@@ -53,4 +67,5 @@ async def unexpected_error_handler(request: Request, exc: Exception):
 
 def register_exception_handlers(app: FastAPI) -> None:
     app.add_exception_handler(RequestValidationError, validation_error_handler)
+    app.add_exception_handler(ApiError, api_error_handler)
     app.add_exception_handler(Exception, unexpected_error_handler)

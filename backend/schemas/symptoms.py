@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from schemas.common import Locale, SourceRef
+from schemas.common import LOCALE_DEPRECATION, Locale, SourceRef
 
 MAX_MESSAGE_LENGTH = 1000
 MAX_DURATION_DAYS = 365
@@ -34,7 +34,7 @@ class AnalyzeRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     message: str = Field("", max_length=MAX_MESSAGE_LENGTH)
-    locale: Locale = "en"
+    locale: Locale = Field("en", deprecated=True, description=LOCALE_DEPRECATION)
     answers: dict[SymptomId, AnswerValue] = {}
     context: AnalyzeContext = AnalyzeContext()
     include_research_mode: bool = False
@@ -44,7 +44,11 @@ class SymptomFinding(BaseModel):
     status: SymptomStatus
     source: Literal["text", "answer"] | None = None
     evidence: str | None = None
-    label: str | None = None  # set for red flags, from the knowledge file, in the request locale
+    label: str | None = None  # set for red flags, from the knowledge file
+    # Read from the text only (v3); null for answers and unknown symptoms. Added fields, so older
+    # clients that ignore them keep working. Triage does not use them yet (see annotation-guidelines §2).
+    experiencer: Literal["self", "family", "other"] | None = None
+    temporality: Literal["current", "past", "resolved"] | None = None
 
 
 class FollowUpQuestion(BaseModel):
@@ -125,3 +129,6 @@ class AnalyzeResponse(BaseModel):
     limitations: list[str]
     sources: list[SourceRef]
     disclaimer: str
+    # Added in v4 (optional, so older clients are unaffected): set when part of the message is not
+    # English and therefore was not read. Never a statement about the user's health.
+    input_notice: str | None = None

@@ -1,5 +1,7 @@
 import logging
 
+import pytest
+
 from fastapi.testclient import TestClient
 
 from dependencies import get_analysis_service
@@ -20,7 +22,8 @@ def test_response_contract(client):
         "request_id", "symptoms", "duration_days", "follow_up_questions", "predictions",
         "test_information", "prevention_information", "triage", "model_status", "model_version",
         "limitations", "sources", "disclaimer"}
-    assert data["symptoms"]["fever"] == {"status": "present", "source": "text", "evidence": "fever", "label": None}
+    assert data["symptoms"]["fever"] == {"status": "present", "source": "text", "evidence": "fever", "label": None,
+                                        "experiencer": "self", "temporality": "current"}
     assert data["symptoms"]["headache"]["status"] == "unknown"
     assert data["duration_days"] == 2
 
@@ -36,7 +39,8 @@ def test_predictions_are_never_invented(client):
 
 def test_answers_override_text(client):
     data = analyze(client, message="I have a fever", answers={"fever": "no", "cough": "not_sure"})
-    assert data["symptoms"]["fever"] == {"status": "absent", "source": "answer", "evidence": None, "label": None}
+    assert data["symptoms"]["fever"] == {"status": "absent", "source": "answer", "evidence": None, "label": None,
+                                        "experiencer": None, "temporality": None}
     assert data["symptoms"]["cough"]["status"] == "uncertain"
     assert "cough" not in [q["id"] for q in data["follow_up_questions"]]
 
@@ -58,21 +62,21 @@ def test_follow_up_round_trip_ends(client):
 
 
 def test_emergency_sign(client):
-    data = analyze(client, message="我呼吸困難，嘴唇發紫", locale="zh-TW")
+    data = analyze(client, message="I can't catch my breath and my lips are turning blue")
     assert data["triage"]["level"] == "emergency"
     assert {s["id"] for s in data["triage"]["matched_signs"]} == {"trouble_breathing", "bluish_lips"}
     assert data["follow_up_questions"] == []
     assert data["symptoms"]["bluish_lips"]["status"] == "present"   # red flags appear once mentioned
 
 
-def test_red_flags_carry_a_localized_label(client):
+def test_red_flags_carry_a_label(client):
     # A negated or answered red flag is shown in the clue list but not in triage, so it needs its own name.
     data = analyze(client, message="I have a cough", answers={"trouble_breathing": "no"})
     assert data["symptoms"]["trouble_breathing"]["label"] == "Trouble breathing"
     assert data["symptoms"]["cough"]["label"] is None
-    zh = analyze(client, message="沒有呼吸困難", locale="zh-TW")
-    assert zh["symptoms"]["trouble_breathing"]["status"] == "absent"
-    assert zh["symptoms"]["trouble_breathing"]["label"] == "呼吸困難"
+    negated = analyze(client, message="No trouble breathing")
+    assert negated["symptoms"]["trouble_breathing"]["status"] == "absent"
+    assert negated["symptoms"]["trouble_breathing"]["label"] == "Trouble breathing"
 
 
 def test_message_without_symptoms(client):
@@ -81,10 +85,36 @@ def test_message_without_symptoms(client):
     assert [q["id"] for q in data["follow_up_questions"]] == ["fever", "cough", "sore_throat"]
 
 
-def test_locale_changes_text(client):
-    data = analyze(client, message="咳嗽", locale="zh-TW")
-    assert data["disclaimer"].startswith("教育用途")
-    assert data["follow_up_questions"][0]["text"] == "你現在有呼吸困難的情況嗎？"
+def test_legacy_locale_is_accepted_and_ignored(client):
+    # Replaces the zh-TW text test: "locale" stays in the contract but every response is English.
+    english = analyze(client, message="cough")
+    legacy = analyze(client, message="cough", locale="zh-TW")
+    for key in ("disclaimer", "limitations", "follow_up_questions", "triage"):
+        assert legacy[key] == english[key]
+    assert english["disclaimer"].startswith("Educational project")
+
+
+def test_non_english_text_gets_an_english_notice(client):
+    data = analyze(client, message="\u6211\u547c\u5438\u56f0\u96e3")   # Chinese for "I have trouble breathing"
+    assert data["input_notice"].startswith("Germ Detective reads English only")
+    # Not read, so no symptom is claimed either way; the safety text is still returned.
+    assert all(finding["status"] == "unknown" for finding in data["symptoms"].values())
+    assert data["triage"]["general_advice"]
+    assert any("can miss important symptoms" in item for item in data["limitations"])
+
+
+def test_english_text_has_no_notice(client):
+    assert analyze(client, message="I have a fever")["input_notice"] is None
+
+
+def test_safety_notice_is_always_returned(client):
+    # medical-safety.md §2: these four statements come with every result, emergency or not.
+    for message in ("hello", "I have a cough", "I can't breathe"):
+        text = " ".join(analyze(client, message=message)["limitations"])
+        assert "can miss important symptoms" in text
+        assert "cannot reliably tell how urgent" in text
+        assert "does not rule out a serious condition" in text
+        assert "education and research only" in text
 
 
 def test_validation_error_format(client):
@@ -135,3 +165,39 @@ def test_unexpected_error_returns_request_id():
     assert response.status_code == 500
     assert response.json()["error"]["code"] == "INTERNAL_ERROR"
     assert response.json()["error"]["request_id"]
+
+
+def test_context_fields_are_added_for_text_findings(client):
+    data = analyze(client, message="My son has a cough. I had a fever last month.")
+    assert data["symptoms"]["cough"]["experiencer"] == "family"
+    assert data["symptoms"]["fever"]["temporality"] == "past"
+    assert data["symptoms"]["headache"]["experiencer"] is None   # unknown symptoms carry no context
+
+
+def test_family_red_flag_still_triggers_emergency(client):
+    # Someone else may need care right away; triage ignores experiencer and temporality for now.
+    data = analyze(client, message="My daughter's lips are turning blue.")
+    assert data["symptoms"]["bluish_lips"]["experiencer"] == "family"
+    assert data["triage"]["level"] == "emergency"
+
+
+# Pending medical rules (docs/germ-detective/medical-safety.md §4). These tests pin TODAY's
+# conservative behaviour so it cannot change by accident; they are not a medical judgement.
+# Changing any of them needs clinician review first.
+@pytest.mark.parametrize("message, symptom, experiencer, temporality", [
+    ("A coworker has chest pain.", "chest_pain", "other", "current"),                  # PMR-1 other person
+    ("I had seizures when I was a teenager.", "seizure", "self", "past"),              # PMR-2 past
+    ("I was confused yesterday but it's gone now.", "confusion", "self", "resolved"),  # PMR-3 resolved
+    ("My dad had chest pain last year.", "chest_pain", "family", "past"),              # PMR-1 + PMR-2
+])
+def test_pending_rule_red_flags_still_trigger(client, message, symptom, experiencer, temporality):
+    data = analyze(client, message=message)
+    finding = data["symptoms"][symptom]
+    assert (finding["status"], finding["experiencer"], finding["temporality"]) == ("present", experiencer, temporality)
+    assert data["triage"]["level"] == "emergency"
+
+
+def test_uncertain_and_hypothetical_red_flags_trigger(client):
+    # PMR-4: "might" / "what if" are uncertain, and uncertain warning signs trigger (never "absent").
+    for message in ("I might have some chest pain.", "What should I do if my lips turn blue?"):
+        assert analyze(client, message=message)["triage"]["level"] == "emergency"

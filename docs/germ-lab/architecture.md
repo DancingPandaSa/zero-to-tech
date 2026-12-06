@@ -1,5 +1,7 @@
 # Germ Lab — Architecture
 
+> **Historical (GERM LAB! redesign proposals, 2026-12-05, written in Chinese; content kept as written).** The redesign is implemented and the project is now English-only; current architecture: [../germ-detective/architecture-v4.md](../germ-detective/architecture-v4.md).
+
 > 狀態：提案。原則是**漸進式調整，不強制重構**：既有的 `/dashboard`、`/map`、`GET /api/infections`、`POST /api/chat` 全部保留。
 
 ---

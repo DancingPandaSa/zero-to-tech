@@ -10,10 +10,9 @@ export const PHASES = ["idle", "investigating", "follow_up", "result", "error"];
 // Symptom cards cycle through these answers. undefined = not chosen.
 const CARD_CYCLE = [undefined, "yes", "no", "not_sure"];
 
-export function initialState(locale = "en") {
+export function initialState() {
     return {
         phase: "idle",
-        locale,
         message: "",
         answers: {},
         durationDays: null,
@@ -33,8 +32,6 @@ export function reducer(state, action) {
     switch (action.type) {
         case "SET_MESSAGE":
             return { ...state, message: action.message };
-        case "SET_LOCALE":
-            return { ...state, locale: action.locale };
         case "CYCLE_CARD": {
             const index = CARD_CYCLE.indexOf(state.answers[action.id]);
             return { ...state, answers: withAnswer(state.answers, action.id, CARD_CYCLE[(index + 1) % CARD_CYCLE.length]) };
@@ -62,7 +59,7 @@ export function reducer(state, action) {
         case "FAILURE":
             return { ...state, phase: "error", error: action.error };
         case "RESET":
-            return initialState(state.locale);
+            return initialState();
         default:
             throw new Error(`Unknown Germ Detective action: ${action.type}`);
     }
@@ -77,7 +74,6 @@ export function canInvestigate(state) {
 export function buildRequest(state) {
     return {
         message: state.message.trim(),
-        locale: state.locale,
         answers: state.answers,
         context: { duration_days: state.durationDays }
     };

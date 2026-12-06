@@ -1,5 +1,7 @@
 # Germ Lab — Design System
 
+> **Historical (GERM LAB! redesign proposals, 2026-12-05, written in Chinese; content kept as written).** The redesign is implemented and the project is now English-only; the design tokens in use are in `frontend/css/tokens.css`; see [frontend/README.MD](../../frontend/README.MD).
+
 > **Little Germs, Big Data.**
 > 狀態：提案，等待你選擇設計方向（§3）。
 

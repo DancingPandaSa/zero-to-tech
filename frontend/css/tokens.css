@@ -1,0 +1,52 @@
+/* GERM LAB! design tokens — the single source for colours, lines, shadows and type.
+   Every page and component reads these; nothing else should define its own palette.
+
+   Contrast (WCAG, on --color-surface #FFFDF7):
+   - ink 14.6:1, ink-muted 5.6:1 → body text and labels.
+   - pastels (butter, matcha, peach, lavender, coral, sky) are FILLS behind ink text, never text.
+   - chart series (covid / flu) were checked with the dataviz palette validator:
+     CVD separation 15.2, normal vision 29.6. The flu orange is below 3:1 on the surface,
+     so charts always pair it with a legend swatch + ink text, a dashed line, and a table view. */
+
+:root {
+    /* Palette */
+    --color-cream: #FFF5DF;
+    --color-paper: #FFFDF7;
+    --color-ink: #292722;
+    --color-ink-muted: #6B6458;
+    --color-butter: #FFDA78;
+    --color-matcha: #B7D9A1;
+    --color-peach: #FFC28C;
+    --color-lavender: #DCD0F5;
+    --color-coral: #F4A090;
+    --color-sky: #B6DCEB;
+    --color-alert: #B3261E;
+    --color-grid: #E8E1D2;
+
+    /* Roles */
+    --color-background: var(--color-cream);
+    --color-surface: var(--color-paper);
+    --color-accent: var(--color-butter);
+    --color-covid: var(--color-matcha);        /* COVID-19 fill */
+    --color-influenza: var(--color-peach);     /* Influenza fill */
+    --color-covid-line: #2b6e3f;               /* COVID-19 chart marks */
+    --color-influenza-line: #e8833a;           /* Influenza chart marks (see note above) */
+    --color-tests: var(--color-sky);           /* "tests" bars */
+
+    /* Lines, corners, shadows */
+    --border-width: 3px;
+    --border: var(--border-width) solid var(--color-ink);
+    --border-thin: 2px solid var(--color-ink);
+    --border-radius: 16px;
+    --border-radius-large: 24px;
+    --shadow-cartoon: 6px 6px 0 var(--color-ink);
+    --shadow-cartoon-small: 4px 4px 0 var(--color-ink);
+
+    /* Type: system fonts only (no downloads, works with static export). */
+    --font-body: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    --font-heading: "Arial Rounded MT Bold", "Avenir Next Rounded", "Trebuchet MS", var(--font-body);
+
+    /* Background texture: the lab-notebook dot grid. */
+    --texture-dots: radial-gradient(rgba(41, 39, 34, 0.07) 1px, transparent 1px);
+    --texture-size: 18px 18px;
+}

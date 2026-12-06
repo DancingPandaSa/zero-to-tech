@@ -1,4 +1,18 @@
-# Phase 3 research only (covidpred reproduction). The API does not need these.
-#   pip install -r requirements-research.txt
+# Offline research only. The API never imports these (checked 2026-12-06): they are used by
+# research/ (covidpred reproduction) and scripts/compare_medspacy.py.
+#
+# Main environment, Python 3.14 (.venv):
+#   pip install -r requirements-research.txt          → lightgbm, scikit-learn, numpy (medspacy is skipped)
+#
+# medspaCy environment, Python 3.12 (separate .venv-research, not in git):
+#   medspaCy's compiled dependencies (PyRuSH, quicksectx, pysimstring) have no Python 3.14 wheels,
+#   and building them needs a working C++ toolchain.
+#   uv venv --python 3.12 ../.venv-research
+#   uv pip install --python ../.venv-research/bin/python -r requirements-research.txt
+#   Exact versions of that environment: ../docs/germ-detective/benchmarks/medspacy-env-py312.txt
 lightgbm==4.7.0
 scikit-learn==1.9.1
+numpy==2.5.5
+# Only 3.12 is verified (2026-12-06). Package metadata alone would allow >=3.8, but spaCy 3.8 needs >=3.10
+# and quicksectx publishes wheels only up to cp312, so 3.13 would need a C++ build. Widen only after testing.
+medspacy==1.3.1 ; python_version == "3.12"

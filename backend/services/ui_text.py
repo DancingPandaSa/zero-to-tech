@@ -1,40 +1,43 @@
-"""User-facing text in English and Traditional Chinese.
+"""User-facing interface text (English only).
 
 Medical statements live in data/medical_knowledge.json with their sources;
-this module holds only interface wording.
+this module holds only interface wording. Safety rules: docs/germ-detective/medical-safety.md.
+Never add wording that reassures ("you are safe", "no emergency"): docs/germ-detective/forbidden-copy.json.
 """
 
 QUESTIONS = {
-    "trouble_breathing": {"en": "Are you having any trouble breathing?",
-                          "zh-TW": "你現在有呼吸困難的情況嗎？"},
-    "fever": {"en": "Do you have a fever?", "zh-TW": "你有發燒嗎？"},
-    "cough": {"en": "Do you have a cough?", "zh-TW": "你有咳嗽嗎？"},
-    "sore_throat": {"en": "Do you have a sore throat?", "zh-TW": "你有喉嚨痛嗎？"},
-    "duration_days": {"en": "How many days have you had these symptoms?",
-                      "zh-TW": "這些症狀持續幾天了？"},
+    "trouble_breathing": "Are you having any trouble breathing?",
+    "fever": "Do you have a fever?",
+    "cough": "Do you have a cough?",
+    "sore_throat": "Do you have a sore throat?",
+    "duration_days": "How many days have you had these symptoms?",
 }
 
-LIMITATIONS = {
-    "en": [
-        "Germ Detective is an educational project. It does not diagnose illness or replace a medical provider.",
-        "Symptoms are read by simple word rules, which can make mistakes. Check the clues and correct them if needed.",
-        "Symptoms alone cannot reliably tell COVID-19 and influenza apart.",
-        "No model in this project has been validated well enough to estimate your chance of infection, "
-        "so no percentages are shown.",
-    ],
-    "zh-TW": [
-        "Germ Detective 是教育用途的專案，不能診斷疾病，也不能取代醫療人員。",
-        "症狀是用簡單的文字規則判讀，可能會出錯。請檢查擷取到的線索，必要時更正。",
-        "光靠症狀無法可靠地區分 COVID-19 和流感。",
-        "本專案目前沒有任何模型經過足夠的驗證，可以估計你的感染機率，所以不顯示百分比。",
-    ],
-}
+# The first four are the safety notice: always shown, never collapsed (medical-safety.md §2).
+# frontend/components/germ-detective/copy.js holds the same four lines for the page
+# before the first analysis; tests on both sides check the key phrases.
+SAFETY_NOTICE = [
+    "This tool can miss important symptoms, including emergency warning signs.",
+    "It cannot reliably tell how urgent your situation is.",
+    "Seeing no warning here does not rule out a serious condition. "
+    "If you feel very unwell or are worried, contact a medical provider.",
+    "It is for education and research only. It does not diagnose illness or replace a medical provider.",
+]
 
-DISCLAIMER = {
-    "en": "Educational project. Not a diagnosis and not medical advice.",
-    "zh-TW": "教育用途專案，不是診斷，也不是醫療建議。",
-}
+LIMITATIONS = SAFETY_NOTICE + [
+    "Symptoms are read by simple English word rules, which can make mistakes. "
+    "Check the clues and correct them if needed.",
+    "Symptoms alone cannot reliably tell COVID-19 and influenza apart.",
+    "No model in this project has been validated well enough to estimate your chance of infection, "
+    "so no percentages are shown.",
+]
 
+DISCLAIMER = "Educational project. Not a diagnosis and not medical advice."
 
-def localized(table: dict[str, str], locale: str) -> str:
-    return table.get(locale, table["en"])
+# Shown when the message contains letters from another writing system (for example Chinese).
+# The extractor reads English only, so those words were not checked for warning signs.
+UNSUPPORTED_LANGUAGE_NOTICE = (
+    "Germ Detective reads English only. Part of your message is in another language, so it was "
+    "not checked for symptoms or warning signs. Please describe your symptoms in English, "
+    "or use the symptom cards."
+)

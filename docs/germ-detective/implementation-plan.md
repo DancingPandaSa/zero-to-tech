@@ -1,5 +1,7 @@
 # Germ Detective — Implementation Plan
 
+> **Historical (v1–v3, written in Chinese; content kept as written).** The project is now English-only; current state: [README.md](README.md).
+
 > 狀態：提案，等你確認。每個 Phase 開始前會先確認範圍；不自動 commit 或 push；安裝任何套件前都會先詢問。
 
 相關文件：[research.md](research.md) · [architecture.md](architecture.md)
@@ -94,6 +96,22 @@
 
 ## Phase 3 — Research Mode：重現 covidpred（約 1–2 週，選做）
 
+**進度（2026-12-05）：完成。Step 5–6 依使用者決定改為「只展示研究結果」。**
+- Step 0：見 research §7.1。
+- Step 1：只安裝 `lightgbm==4.7.0`、`scikit-learn==1.9.1`，沒有安裝 pandas，寫在 `backend/requirements-research.txt`。libomp 原本就已安裝。
+- Step 2–3：`backend/research/`，結果在 `backend/models/covidpred-repro-v1/`，研究程式有 16 個測試。資料不進 repo（`.gitignore`）。
+- Step 4：`model-card.md`。
+- 主要發現：
+  1. 原始模型檔重新評分後，AUROC 和兩個操作點都和論文一致。
+  2. 重新訓練的結果很依賴 seed：20 個 seed 的 AUROC 介於 0.758 和 0.902 之間，中位數 0.892。
+  3. 校準嚴重偏差：低分高估約 3 倍，高分低估約 3–4.5 倍。
+  4. 2020 年 5–11 月的資料上 AUROC 降到約 0.80。
+- Step 5（改）：不做 covidpred adapter，也不計算個人分數。新增 `GET /api/research/covidpred`，只回傳整體研究結果、不接受任何輸入，由 `routers/research.py`、`services/research_summary.py`、`repositories/research_repository.py` 處理。如果沒有 metrics.json，就回傳 404 `RESEARCH_NOT_AVAILABLE`。
+- Step 6（改）：`components/germ-detective/ResearchNotes.jsx`「⑦ 研究筆記：為什麼沒有百分比？」，預設收合，第一次打開時才載入。內容包括：AUROC 對照、校準 dumbbell 圖（附表格）、20 個 seed 的分布、結論。圖表顏色用 dataviz validator 檢查過。
+- 原因：重現後發現分數校準嚴重偏差，而需求寫明「不使用未經驗證的模型提供個人化臨床判斷」。
+- 驗證：`pytest` 134 passed、`npm test` 27 passed、`npm run build` 成功；以 headless Chrome 檢查英文、中文、375px、滑鼠與鍵盤 tooltip、404 狀態，並確認打開前不發出請求。
+- 待辦：使用者提供 data.gov.il 的 `COVID-19.PDF`、`DISCLAIMER.PDF` 後補讀。
+
 **目標：** 展示「重現一篇已發表的模型，並補上校準評估」的研究能力。**結果只放在 Research Mode，不放進 `predictions`。**
 
 | 步驟 | 內容 | 完成標準 |
@@ -112,10 +130,16 @@
 
 ## Phase 4 — 打磨（持續進行）
 
-- 擴充評估集，記錄錯誤案例
-- 選做：英文部分用 medspaCy ConText 做對照（需要 Python ≤ 3.13）
-- 視覺打磨：偵探的動作、卡片翻面、空狀態
-- 無障礙檢查：螢幕閱讀器、200% 縮放、色覺模擬
+- ✅ 擴充評估集並記錄錯誤案例（2026-12-06）：新增 60 句挑戰集，先寫好並固定，之後才執行。v1 成績是 35/60，緊急警訊 recall 0.60；修正後 57/60、recall 1.00，詳見 [error-analysis.md](error-analysis.md)。
+- ⏸ 選做：英文部分用 medspaCy ConText 做對照。需要 Python ≤ 3.13 的另一個 venv 並安裝套件，**等使用者決定**。
+- ✅ 視覺打磨：檢驗卡打開時會翻面（Anime.js，reduced motion 時不播放）。空狀態和錯誤狀態原本就有。
+- ✅ 無障礙檢查（headless Chrome）：
+  - 文字對比、按鈕與欄位名稱、heading 順序、SVG 標籤都沒有問題。
+  - 四種色覺模擬下，狀態都能從符號、文字和虛線框分辨，不只靠顏色。
+  - 320px 和 640px（相當於 200% 縮放）寬度下，Germ Detective 本身沒有橫向捲動。
+  - 修正：未選擇的症狀卡原本讀作「—」，改為讀「not chosen／未選擇」；研究筆記標題不再讀出「▾」；來源連結的點擊高度加大到 24px 以上。
+  - 發現但**沒有修改**：dashboard 上 BI 區塊的 `.trend-panel` 寬 634px、`.daily-table` 寬 488px，在 640px 以下會造成整頁橫向捲動。這和 Germ Detective 無關，留給使用者決定。
+- ✅ 文案規則自動檢查：[`forbidden-copy.json`](forbidden-copy.json) 列出禁止的說法，例如「X% chance」、「你可能得了流感」、「建議你做 PCR」。前端 `tests/copyRules.test.js` 和後端 `tests/test_copy_rules.py` 都會讀取這份清單並掃描文案。
 
 ---
 

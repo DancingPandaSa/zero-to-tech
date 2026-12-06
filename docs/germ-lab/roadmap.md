@@ -1,5 +1,7 @@
 # Germ Lab — Roadmap
 
+> **Historical (GERM LAB! redesign proposals, 2026-12-05, written in Chinese; content kept as written).** The redesign is implemented and the project is now English-only; current docs: [../germ-detective/README.md](../germ-detective/README.md).
+
 > 狀態：提案。每個 Phase 結束時都要能 demo、測試都通過，並更新 README。
 > 每個 Phase 開始前，先和你確認範圍；不自動 commit 或 push。
 

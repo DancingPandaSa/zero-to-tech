@@ -1,8 +1,9 @@
 import AnimatedNumber from "./AnimatedNumber.jsx";
+import { Covy, Fluffy } from "./Mascots.jsx";
 
 const groups = [
-    { id: "covid", label: "COVID-19", pathogens: ["COVID19"] },
-    { id: "flu", label: "Influenza", pathogens: ["FLU_A", "FLU_B"] }
+    { id: "covid", label: "COVID-19", pathogens: ["COVID19"], Mascot: Covy },
+    { id: "flu", label: "Influenza", pathogens: ["FLU_A", "FLU_B"], Mascot: Fluffy }
 ];
 
 export default function PathogenSummary({ daily }) {
@@ -16,7 +17,10 @@ export default function PathogenSummary({ daily }) {
             const total = days.reduce((sum, day) => sum + day.tests, 0);
             const positives = days.reduce((sum, day) => sum + day.positives, 0);
             return <section key={group.id} className={`pathogen-summary pathogen-summary--${group.id}`}>
-                <h3>{group.label}</h3>
+                <div className="pathogen-summary__head">
+                    <h3>{group.label}</h3>
+                    <span className="pathogen-summary__mascot" aria-hidden="true"><group.Mascot size={56} /></span>
+                </div>
                 <p className="pathogen-total"><AnimatedNumber value={total} /></p>
                 <p>Total test result items</p>
                 <div className="pathogen-period"><span>{days[0].date}</span><span>{days.at(-1).date}</span></div>

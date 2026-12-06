@@ -1,21 +1,28 @@
-"""Rule-based extraction of symptoms, negation, duration and temperature.
+"""Rule-based extraction of symptoms from English text. The only public entry point.
 
-Input:   free text in English and/or Chinese.
+Input:   free text (English).
 Process: normalise → split into clauses → match vocabulary (longest term first)
-         → decide present / absent / uncertain from cues before the term.
+         → status of each mention (services/nlp/status.py)
+         → who and when (services/nlp/context.py)
+         → duration and temperature (services/nlp/measurements.py)
+         → merge repeated mentions of one symptom.
 Output:  ExtractionResult. Symptoms that are never mentioned are not included;
          callers treat them as "unknown", never as "absent".
+
+The attributes are independent, as in medspaCy ConText: status is what the sentence says
+("present" even for a past fever); experiencer and temporality say whose and when.
+Annotation rules: docs/germ-detective/annotation-guidelines-v4.md.
+Earlier versions (bilingual v2, v3) are archived in research/extractor_versions/.
 """
 
-import re
-import unicodedata
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from services import symptom_lexicon as lex
+from services.nlp import context, measurements, status, text
+from services.nlp.measurements import FEVER_THRESHOLD_C  # noqa: F401  (part of the public API)
 
-FEVER_THRESHOLD_C = 38.0          # WHO ILI case definition uses measured fever ≥ 38 °C
-PLAUSIBLE_TEMP_C = (34.0, 43.0)   # outside this range the number is not a body temperature
-MAX_DURATION_DAYS = 365
+# Bump when rules or vocabulary change; benchmark reports record it with file hashes.
+RULES_VERSION = "v4"
 
 # Priority when one symptom is mentioned more than once with different statuses.
 _STATUS_PRIORITY = {"present": 3, "uncertain": 2, "absent": 1}
@@ -23,8 +30,20 @@ _STATUS_PRIORITY = {"present": 3, "uncertain": 2, "absent": 1}
 
 @dataclass(frozen=True)
 class Finding:
-    status: str      # "present" | "absent" | "uncertain"
-    evidence: str    # the matched words, so the UI can show why
+    status: str                   # "present" | "absent" | "uncertain"
+    evidence: str                 # the matched words, so the UI can show why
+    experiencer: str = "self"     # "self" | "family" | "other"
+    temporality: str = "current"  # "current" | "past" | "resolved"
+
+
+@dataclass(frozen=True)
+class _Mention:
+    symptom: str
+    status: str
+    evidence: str
+    position: int    # offset in the normalised text
+    end: int         # offset just after the matched words
+    clause: int      # index into the clause spans
 
 
 @dataclass
@@ -32,178 +51,81 @@ class ExtractionResult:
     findings: dict[str, Finding] = field(default_factory=dict)
     duration_days: int | None = None
     measured_temp_c: float | None = None
+    unsupported_text: bool = False   # letters from another writing system were not read
 
 
-def normalize(text: str) -> str:
-    """NFKC turns full-width characters into ASCII; curly apostrophes become straight."""
-    text = unicodedata.normalize("NFKC", text).lower()
-    return text.replace("’", "'").replace("‘", "'")
+def _priority(finding: Finding) -> tuple[int, bool, bool]:
+    """Status first; with equal status, the user's own current symptom is the most useful one."""
+    return _STATUS_PRIORITY[finding.status], finding.experiencer == "self", finding.temporality == "current"
 
 
-def _has_cjk(term: str) -> bool:
-    return any("一" <= ch <= "鿿" for ch in term)
-
-
-_EN_GAP = r"(?:\W+[\w']+){0,3}?\W+"   # up to 3 words between the two parts
-_ZH_GAP = r".{0,2}?"                   # up to 2 characters between the two parts
-
-
-def _term_pattern(term: str) -> re.Pattern:
-    # English terms need word boundaries ("no" must not match "nose");
-    # Chinese has no spaces, so a plain substring is the only option.
-    is_cjk = _has_cjk(term)
-    parts = [re.escape(part.strip()) for part in term.split(lex.GAP.strip())]
-    gap = _ZH_GAP if is_cjk else _EN_GAP
-    body = parts[0] + "".join(f"(?P<gap{i}>{gap}){part}" for i, part in enumerate(parts[1:]))
-    return re.compile(body if is_cjk else rf"(?<![a-z']){body}(?![a-z])")
-
-
-def _compile_terms() -> list[tuple[re.Pattern, str]]:
+def _compile_terms():
     pairs = [(term, symptom) for symptom, terms in lex.SYMPTOM_TERMS.items() for term in terms]
     pairs.sort(key=lambda pair: len(pair[0]), reverse=True)  # longest first: "chest pain" before "pain"
-    return [(_term_pattern(term), symptom) for term, symptom in pairs]
+    return [(text.term_pattern(term), symptom) for term, symptom in pairs]
 
 
-def _compile_cues(cues: dict[str, list[str]]) -> list[re.Pattern]:
-    return [_term_pattern(cue) for language in cues.values() for cue in language]
+_TERMS = _compile_terms()
+_NOT_SYMPTOMS = text.compile_cues(lex.NOT_SYMPTOMS)
 
 
-_TERM_PATTERNS = _compile_terms()
-_NEGATION_PATTERNS = _compile_cues(lex.NEGATION_CUES)
-_UNCERTAINTY_PATTERNS = _compile_cues(lex.UNCERTAINTY_CUES)
-_RESET_PATTERNS = _compile_cues(lex.SCOPE_RESET_CUES)
-_CLAUSE_SPLIT = re.compile(lex.CLAUSE_SEPARATORS)
+def _find_mentions(normalized: str, spans: list[tuple[int, int]]) -> list[_Mention]:
+    mentions: list[_Mention] = []
+    for index, (clause_start, clause_end) in enumerate(spans):
+        clause = normalized[clause_start:clause_end]
+        searchable = text.mask(clause, _NOT_SYMPTOMS)   # "temperature of 37.2" is not "a temperature"
+        consumed: list[tuple[int, int]] = []
+        for pattern, symptom in _TERMS:
+            for match in pattern.finditer(searchable):
+                start, end = match.span()
+                anchors = text.anchor_spans(match)
+                if any(a_start < used_end and a_end > used_start
+                       for a_start, a_end in anchors for used_start, used_end in consumed):
+                    continue  # part of a longer term already matched
+                # Only the term's own words are used up: a symptom inside a gap still counts.
+                consumed.extend(anchors)
+                mention_status = status.status_for(clause[:start], text.gap_text(match), clause[end:])
+                mentions.append(_Mention(symptom, mention_status, clause[start:end],
+                                         clause_start + start, clause_start + end, index))
+    return sorted(mentions, key=lambda mention: mention.position)
 
 
-def _is_negated(prefix: str) -> bool:
-    if prefix.rstrip().endswith(lex.ADJACENT_ONLY_NEGATION_ZH):
-        return True
-    cue_ends = [m.end() for pattern in _NEGATION_PATTERNS for m in pattern.finditer(prefix)]
-    if not cue_ends:
-        return False
-    last_cue_end = max(cue_ends)
-    reset_after_cue = any(m.start() >= last_cue_end
-                          for pattern in _RESET_PATTERNS for m in pattern.finditer(prefix))
-    return not reset_after_cue
-
-
-def _is_negated_gap(gap: str) -> bool:
-    """A negation between the parts of a gapped term: "lips are not blue", "喉嚨不痛"."""
-    return bool(gap) and (lex.ADJACENT_ONLY_NEGATION_ZH in gap
-                          or any(pattern.search(gap) for pattern in _NEGATION_PATTERNS))
-
-
-def _status_for(prefix: str, gap: str = "") -> str:
-    if any(pattern.search(prefix) or pattern.search(gap) for pattern in _UNCERTAINTY_PATTERNS):
-        return "uncertain"
-    return "absent" if _is_negated(prefix) or _is_negated_gap(gap) else "present"
+def _apply_answers(normalized: str, spans: list[tuple[int, int]], mentions: list[_Mention]) -> list[_Mention]:
+    """A clause that is only "nah" after a question, or only "maybe", changes the clause before it."""
+    changes: dict[int, str] = {}
+    for i in range(1, len(spans)):
+        separator = normalized[spans[i - 1][1]:spans[i][0]]
+        answer = status.answer_status(normalized[spans[i][0]:spans[i][1]], "?" in separator)
+        if answer:
+            changes[i - 1] = answer
+    return [replace(m, status=changes[m.clause]) if m.clause in changes and m.status == "present" else m
+            for m in mentions]
 
 
 def _merge(findings: dict[str, Finding], symptom: str, finding: Finding) -> None:
     current = findings.get(symptom)
-    if current is None or _STATUS_PRIORITY[finding.status] > _STATUS_PRIORITY[current.status]:
+    if current is None or _priority(finding) > _priority(current):
         findings[symptom] = finding
 
 
-def _extract_findings(text: str) -> dict[str, Finding]:
-    findings: dict[str, Finding] = {}
-    for clause in _CLAUSE_SPLIT.split(text):
-        consumed: list[tuple[int, int]] = []
-        for pattern, symptom in _TERM_PATTERNS:
-            for match in pattern.finditer(clause):
-                start, end = match.span()
-                if any(start < used_end and end > used_start for used_start, used_end in consumed):
-                    continue  # part of a longer term already matched
-                consumed.append((start, end))
-                gap = "".join(text for text in match.groupdict().values() if text)
-                _merge(findings, symptom, Finding(_status_for(clause[:start], gap), match.group()))
-    return findings
-
-
-# ----- duration -------------------------------------------------------------
-
-_EN_NUMBER = "|".join(sorted((re.escape(word) for word in lex.NUMBER_WORDS_EN), key=len, reverse=True))
-_EN_DURATION = re.compile(rf"(?<![a-z])(\d+|{_EN_NUMBER})\s+(day|days|week|weeks)(?![a-z])")
-_ZH_DURATION = re.compile(r"(\d+|[一二兩两三四五六七八九十]+)\s*(?:天|日|個?星期|个?星期|個?禮拜|个?礼拜|週|周)")
-_ZH_WEEK_UNITS = ("星期", "禮拜", "礼拜", "週", "周")
-# Relative days count only with an onset word ("since", "started", 開始):
-# in "今天體溫37.5", 今天 dates the measurement, not the start of the illness.
-_RELATIVE_DAYS = [
-    (re.compile(r"(?:since|started|began) (?:the day before yesterday)"), 2),
-    (re.compile(r"(?:since|started|began) (?:yesterday|last night)"), 1),
-    (re.compile(r"(?:since|started|began) (?:this morning|today|tonight)"), 0),
-    (re.compile(r"前天(?:開始|开始|起)"), 2),
-    (re.compile(r"(?:昨天|昨晚)(?:開始|开始|起)"), 1),
-    (re.compile(r"(?:今天早上|今天|今早)(?:開始|开始|起)"), 0),
-]
-
-
-def _zh_number(token: str) -> int | None:
-    if token.isdigit():
-        return int(token)
-    if token == "十":
-        return 10
-    if token.startswith("十"):                       # 十四 → 14
-        return 10 + lex.NUMBER_CHARS_ZH.get(token[1:], 0)
-    if len(token) == 1:
-        return lex.NUMBER_CHARS_ZH.get(token)
-    if len(token) == 2 and token.endswith("十"):     # 二十 → 20
-        return lex.NUMBER_CHARS_ZH[token[0]] * 10
-    return None
-
-
-def _extract_duration(text: str) -> int | None:
-    candidates: list[int] = []
-    for match in _EN_DURATION.finditer(text):
-        token, unit = match.groups()
-        number = int(token) if token.isdigit() else lex.NUMBER_WORDS_EN[token]
-        candidates.append(number * (7 if unit.startswith("week") else 1))
-    for match in _ZH_DURATION.finditer(text):
-        number = _zh_number(match.group(1))
-        if number is not None:
-            is_week = any(unit in match.group(0) for unit in _ZH_WEEK_UNITS)
-            candidates.append(number * (7 if is_week else 1))
-    if not candidates:
-        for pattern, days in _RELATIVE_DAYS:
-            if pattern.search(text):
-                candidates.append(days)
-                break
-    valid = [days for days in candidates if 0 <= days <= MAX_DURATION_DAYS]
-    return max(valid) if valid else None  # the longest span is closest to symptom onset
-
-
-# ----- temperature ----------------------------------------------------------
-
-_TEMPERATURE = re.compile(r"(\d{2,3}(?:\.\d{1,2})?)\s*(°\s*[cf]|℃|℉|degrees?\s*[cf]?|度)")
-_TEMPERATURE_AFTER_LABEL = re.compile(r"(?:temperature|temp|體溫|体温)\D{0,12}?(\d{2,3}(?:\.\d{1,2})?)")
-
-
-def _to_celsius(value: float, unit: str) -> float:
-    if "f" in unit or "℉" in unit:
-        is_fahrenheit = True
-    elif "c" in unit or "℃" in unit or "度" in unit:
-        is_fahrenheit = False
-    else:                       # "101 degrees" or a bare number after "temperature"
-        is_fahrenheit = value > 50
-    return round((value - 32) * 5 / 9, 1) if is_fahrenheit else value
-
-
-def _extract_temperature(text: str) -> tuple[float | None, str | None]:
-    readings = [(_to_celsius(float(m.group(1)), m.group(2)), m.group(0)) for m in _TEMPERATURE.finditer(text)]
-    readings += [(_to_celsius(float(m.group(1)), ""), m.group(0))
-                 for m in _TEMPERATURE_AFTER_LABEL.finditer(text)]
-    plausible = [r for r in readings if PLAUSIBLE_TEMP_C[0] <= r[0] <= PLAUSIBLE_TEMP_C[1]]
-    return max(plausible) if plausible else (None, None)
-
-
-# ----- public API -----------------------------------------------------------
-
-def extract(text: str) -> ExtractionResult:
-    normalized = normalize(text)
-    findings = _extract_findings(normalized)
-    temperature, evidence = _extract_temperature(normalized)
+def extract(raw_text: str) -> ExtractionResult:
+    normalized = text.normalize(raw_text)
+    spans = text.clause_spans(normalized)
+    mentions = _apply_answers(normalized, spans, _find_mentions(normalized, spans))
+    temperature, evidence, position = measurements.extract_temperature(normalized)
     # A measured temperature at or above the WHO threshold is fever even if the word is absent.
     # A lower reading does not prove "no fever", so it never sets "absent".
+    # It is merged after the words, so the word stays the evidence when both are there.
     if temperature is not None and temperature >= FEVER_THRESHOLD_C:
-        _merge(findings, "fever", Finding("present", evidence))
-    return ExtractionResult(findings, _extract_duration(normalized), temperature)
+        mentions.append(_Mention("fever", "present", evidence, position, position + len(evidence),
+                                 text.clause_of(spans, position)))
+
+    times = context.clause_times(normalized, spans, [(m.clause, m.symptom) for m in mentions])
+    timeline = context.experiencer_timeline(normalized)
+    findings: dict[str, Finding] = {}
+    for mention in mentions:
+        _merge(findings, mention.symptom, Finding(mention.status, mention.evidence,
+                                                  context.experiencer_at(timeline, mention.end),
+                                                  times[mention.clause]))
+    return ExtractionResult(findings, measurements.extract_duration(normalized), temperature,
+                            text.has_unsupported_letters(normalized))

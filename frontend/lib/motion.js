@@ -37,6 +37,17 @@ export function popIn(container) {
     });
 }
 
+// A card's back face flips into view (rotates from edge-on to flat).
+export function flipIn(element) {
+    if (!element || prefersReducedMotion()) return null;
+    return animate(element, {
+        rotateX: { from: -80 },
+        opacity: { from: 0 },
+        duration: 420,
+        ease: "outBack"
+    });
+}
+
 // Squash and stretch for a pressed button.
 export function squash(element) {
     if (!element || prefersReducedMotion()) return null;

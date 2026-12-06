@@ -75,7 +75,7 @@ All numbers below come from [`metrics.json`](metrics.json). To regenerate them, 
     - sensitivity 0.8576 with specificity 0.7918 (paper: 0.8576 / 0.7918).
   - The small AUPRC gap (0.650 against 0.66) probably comes from a different AUPRC formula. Here AUPRC is scikit-learn's average precision.
 - **A single training run is unstable.**
-  - Training stops after 6–16 rounds, and feature fraction 0.2 lets each tree see only one or two features.
+  - With seed 42, training stops after 6 rounds (all features) and 16 rounds (balanced), and feature fraction 0.2 lets each tree see only one or two features.
   - Over 20 fixed seeds (0–19), test AUROC ranged as follows (paper's single values in brackets):
 
     | Model | Min | Median | Max |
@@ -99,7 +99,7 @@ Calibration means a score of 0.25 should correspond to about 25% of those people
 | | 0.3–0.4 | 105 | 0.310 | 97.1% |
 
 - Low scores overstate risk about threefold.
-- Higher scores understate it by a factor of 3–4.
+- Higher scores understate it by a factor of about 3 to 4.5.
 - The original all-features file has only 4 trees and never scores below 0.136, even though people with no symptoms tested positive about 2% of the time in the paper's data file.
 - The original balanced file is not even monotonic in the 0.4–0.6 range. Scores of 0.4–0.5 were positive 66% of the time, but scores of 0.5–0.6 only 33%.
 
@@ -114,13 +114,13 @@ On May–November 2020 data from the same source, discrimination drops: AUROC is
 - The symptom recording bias reported by the authors is built into the labels.
 - There is no loss of smell or taste, no symptom duration and no vaccination status.
 - Only PCR-tested people are included. Who got tested depended on the policy of the time.
-- Age is only "60 or over", and about half of all rows in the paper's file have no age.
+- Age is only "60 or over". In the paper's whole file 46% of rows have no age, although none are missing in the dates used here.
 - The validation split for early stopping is not stated in the paper. This reproduction assumes a stratified random split.
 - Not yet read: the dataset's own `COVID-19.PDF` and `DISCLAIMER.PDF` on data.gov.il. They need a sign-in, and the user will provide them.
 
 ## Licence and attribution
 
 - **Data:** Israeli Ministry of Health, data.gov.il; reuse must cite the source.
-- **Paper:** Zoabi et al. 2021, CC BY 4.0 article.
+- **Paper:** Zoabi et al. 2021, open access on PubMed Central.
 - **Code:** the covidpred repository has no licence, so none of its code or model files are included here. The two original model files were read from a folder outside this repository only to re-score them.
 - **Models:** the models in this folder were trained from the data by this project.

@@ -1,5 +1,7 @@
 # Germ Detective — Architecture
 
+> **Historical (v1–v3, written in Chinese; content kept as written).** The project is now English-only; current architecture: [architecture-v4.md](architecture-v4.md).
+
 > **Every symptom is a clue!**
 > 狀態：提案。不新增頁面；Germ Detective 取代 `/dashboard` 中的 AI Question & Answer 區塊。
 

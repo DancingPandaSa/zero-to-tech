@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "reviewedAt": "2026-12-05",
-  "translationNote": "Chinese (zh-TW) text is this project's own translation, not an official CDC translation. sourceWording is quoted verbatim from the source page.",
+  "translationNote": "English only. Interface text is this project's own wording; sourceWording is quoted verbatim from the source page.",
   "sources": {
     "cdc_covid_symptoms": {
       "org": "US CDC",
@@ -76,12 +76,10 @@
   },
   "triage": {
     "emergencyMessage": {
-      "en": "You described one or more emergency warning signs listed by the US CDC. Please get medical care right away: call your local emergency number (for example 119 in Taiwan, 911 in the US, 000 in Australia) or go to the nearest emergency department. Germ Detective cannot assess emergencies.",
-      "zh-TW": "你描述的狀況包含美國 CDC 列出的緊急警訊。請立即就醫：撥打當地緊急電話（例如台灣 119、美國 911、澳洲 000），或前往最近的急診。Germ Detective 無法評估緊急狀況。"
+      "en": "You described one or more emergency warning signs listed by the US CDC. Please get medical care right away: call your local emergency number (for example 119 in Taiwan, 911 in the US, 000 in Australia) or go to the nearest emergency department. Germ Detective cannot assess emergencies."
     },
     "generalAdvice": {
-      "en": "Emergency warning signs include trouble breathing, persistent chest pain or pressure, new confusion, and being unable to wake or stay awake. This list does not include all possible symptoms: contact a medical provider for any symptom that is severe or concerning to you.",
-      "zh-TW": "緊急警訊包括：呼吸困難、持續胸痛或胸悶、新出現的意識混亂，以及叫不醒或無法保持清醒。這份清單沒有包含所有可能的症狀：任何嚴重或令你擔心的症狀，都請聯絡醫療人員。"
+      "en": "Emergency warning signs include trouble breathing, persistent chest pain or pressure, new confusion, and being unable to wake or stay awake. This list does not include all possible symptoms: contact a medical provider for any symptom that is severe or concerning to you."
     },
     "sourceIds": [
       "cdc_covid_symptoms",
@@ -93,8 +91,7 @@
     {
       "id": "trouble_breathing",
       "label": {
-        "en": "Trouble breathing",
-        "zh-TW": "呼吸困難"
+        "en": "Trouble breathing"
       },
       "sourceWording": [
         {
@@ -110,8 +107,7 @@
     {
       "id": "shortness_of_breath",
       "label": {
-        "en": "Shortness of breath",
-        "zh-TW": "呼吸急促"
+        "en": "Shortness of breath"
       },
       "sourceWording": [
         {
@@ -123,8 +119,7 @@
     {
       "id": "chest_pain",
       "label": {
-        "en": "Chest pain or pressure",
-        "zh-TW": "胸痛或胸悶"
+        "en": "Chest pain or pressure"
       },
       "sourceWording": [
         {
@@ -140,8 +135,7 @@
     {
       "id": "abdominal_pain",
       "label": {
-        "en": "Persistent abdominal pain",
-        "zh-TW": "持續腹痛"
+        "en": "Persistent abdominal pain"
       },
       "sourceWording": [
         {
@@ -153,8 +147,7 @@
     {
       "id": "confusion",
       "label": {
-        "en": "Confusion",
-        "zh-TW": "意識混亂"
+        "en": "Confusion"
       },
       "sourceWording": [
         {
@@ -170,8 +163,7 @@
     {
       "id": "dizziness",
       "label": {
-        "en": "Persistent dizziness",
-        "zh-TW": "持續頭暈"
+        "en": "Persistent dizziness"
       },
       "sourceWording": [
         {
@@ -183,8 +175,7 @@
     {
       "id": "hard_to_wake",
       "label": {
-        "en": "Unable to wake or stay awake",
-        "zh-TW": "叫不醒或無法保持清醒"
+        "en": "Unable to wake or stay awake"
       },
       "sourceWording": [
         {
@@ -200,8 +191,7 @@
     {
       "id": "bluish_lips",
       "label": {
-        "en": "Pale, gray or blue lips, nail beds or skin",
-        "zh-TW": "嘴唇、指甲床或皮膚發白、發灰或發紫"
+        "en": "Pale, gray or blue lips, nail beds or skin"
       },
       "sourceWording": [
         {
@@ -213,8 +203,7 @@
     {
       "id": "seizure",
       "label": {
-        "en": "Seizures",
-        "zh-TW": "抽搐或癲癇發作"
+        "en": "Seizures"
       },
       "sourceWording": [
         {
@@ -226,8 +215,7 @@
     {
       "id": "not_urinating",
       "label": {
-        "en": "Not urinating",
-        "zh-TW": "無法排尿"
+        "en": "Not urinating"
       },
       "sourceWording": [
         {
@@ -239,8 +227,7 @@
     {
       "id": "severe_muscle_pain",
       "label": {
-        "en": "Severe muscle pain",
-        "zh-TW": "嚴重肌肉痠痛"
+        "en": "Severe muscle pain"
       },
       "sourceWording": [
         {
@@ -252,8 +239,7 @@
     {
       "id": "severe_weakness",
       "label": {
-        "en": "Severe weakness or unsteadiness",
-        "zh-TW": "嚴重虛弱或站不穩"
+        "en": "Severe weakness or unsteadiness"
       },
       "sourceWording": [
         {
@@ -265,8 +251,7 @@
     {
       "id": "symptoms_return",
       "label": {
-        "en": "Fever or cough that improved but then returned or worsened",
-        "zh-TW": "發燒或咳嗽好轉後又復發或惡化"
+        "en": "Fever or cough that improved but then returned or worsened"
       },
       "sourceWording": [
         {
@@ -281,20 +266,16 @@
       "id": "covid_antigen",
       "icon": "antigen",
       "title": {
-        "en": "COVID-19 antigen test",
-        "zh-TW": "COVID-19 抗原快篩"
+        "en": "COVID-19 antigen test"
       },
       "purpose": {
-        "en": "Looks for proteins from the COVID-19 virus. Results usually come in 15–30 minutes.",
-        "zh-TW": "檢測 COVID-19 病毒的蛋白質，通常 15–30 分鐘就有結果。"
+        "en": "Looks for proteins from the COVID-19 virus. Results usually come in 15–30 minutes."
       },
       "timing": {
-        "en": "A quick test that can be used at home or in a clinic.",
-        "zh-TW": "快速檢測，可以在家裡或診所使用。"
+        "en": "A quick test that can be used at home or in a clinic."
       },
       "limitations": {
-        "en": "A single negative test cannot rule out infection. For people with symptoms, FDA recommends 2 negative antigen tests taken 48 hours apart.",
-        "zh-TW": "一次陰性不能排除感染。有症狀的人，FDA 建議間隔 48 小時做 2 次抗原檢測，兩次都是陰性。"
+        "en": "A single negative test cannot rule out infection. For people with symptoms, FDA recommends 2 negative antigen tests taken 48 hours apart."
       },
       "sourceWording": [
         {
@@ -315,20 +296,16 @@
       "id": "flu_rapid",
       "icon": "rapid",
       "title": {
-        "en": "Rapid influenza test (RIDT)",
-        "zh-TW": "流感快速檢驗（RIDT）"
+        "en": "Rapid influenza test (RIDT)"
       },
       "purpose": {
-        "en": "Looks for influenza A and B proteins. Results in about 15 minutes.",
-        "zh-TW": "檢測 A 型和 B 型流感病毒的蛋白質，大約 15 分鐘出結果。"
+        "en": "Looks for influenza A and B proteins. Results in about 15 minutes."
       },
       "timing": {
-        "en": "A fast test done by a clinician.",
-        "zh-TW": "由醫療人員執行的快速檢驗。"
+        "en": "A fast test done by a clinician."
       },
       "limitations": {
-        "en": "Sensitivity is generally low to moderate (about 50–70%), so a negative result does not always exclude flu.",
-        "zh-TW": "敏感度大多是低到中等（約 50–70%），所以陰性結果不一定能排除流感。"
+        "en": "Sensitivity is generally low to moderate (about 50–70%), so a negative result does not always exclude flu."
       },
       "sourceWording": [
         {
@@ -353,20 +330,16 @@
       "id": "pcr_naat",
       "icon": "pcr",
       "title": {
-        "en": "PCR / NAAT (molecular test)",
-        "zh-TW": "PCR / NAAT（分子檢測）"
+        "en": "PCR / NAAT (molecular test)"
       },
       "purpose": {
-        "en": "Looks for the virus's genetic material. More likely to find the virus than antigen tests.",
-        "zh-TW": "檢測病毒的基因物質，比抗原檢測更容易驗出病毒。"
+        "en": "Looks for the virus's genetic material. More likely to find the virus than antigen tests."
       },
       "timing": {
-        "en": "Rapid molecular tests take about 15–30 minutes. Lab RT-PCR takes 4–8 hours, and getting the result can take longer.",
-        "zh-TW": "快速分子檢測約 15–30 分鐘；實驗室的 RT-PCR 需要 4–8 小時，實際拿到結果可能更久。"
+        "en": "Rapid molecular tests take about 15–30 minutes. Lab RT-PCR takes 4–8 hours, and getting the result can take longer."
       },
       "limitations": {
-        "en": "Usually needs a clinic or laboratory. Rapid molecular tests vary: reported sensitivity ranges from 66% to 100%.",
-        "zh-TW": "通常需要在診所或實驗室進行。快速分子檢測的表現不一，文獻報告的敏感度從 66% 到 100%。"
+        "en": "Usually needs a clinic or laboratory. Rapid molecular tests vary: reported sensitivity ranges from 66% to 100%."
       },
       "sourceWording": [
         {
@@ -391,20 +364,16 @@
       "id": "multiplex_pcr",
       "icon": "multiplex",
       "title": {
-        "en": "Multiplex respiratory test",
-        "zh-TW": "多重呼吸道病毒檢測"
+        "en": "Multiplex respiratory test"
       },
       "purpose": {
-        "en": "Checks one sample for influenza, SARS-CoV-2 (COVID-19) and RSV at the same time.",
-        "zh-TW": "用一份檢體同時檢測流感、SARS-CoV-2（COVID-19）和 RSV。"
+        "en": "Checks one sample for influenza, SARS-CoV-2 (COVID-19) and RSV at the same time."
       },
       "timing": {
-        "en": "CDC recommends molecular multiplex tests for outpatients with symptoms and hospitalized patients with acute respiratory illness, such as suspected flu or COVID-19.",
-        "zh-TW": "CDC 建議有症狀的門診病人，以及因急性呼吸道疾病住院、疑似流感或 COVID-19 的病人使用分子多重檢測。"
+        "en": "CDC recommends molecular multiplex tests for outpatients with symptoms and hospitalized patients with acute respiratory illness, such as suspected flu or COVID-19."
       },
       "limitations": {
-        "en": "Some multiplex antigen tests are sold for home use; molecular tests are more sensitive than antigen tests.",
-        "zh-TW": "有些多重抗原檢測可以在家使用，但分子檢測的敏感度比抗原檢測高。"
+        "en": "Some multiplex antigen tests are sold for home use; molecular tests are more sensitive than antigen tests."
       },
       "sourceWording": [
         {
@@ -427,12 +396,10 @@
       "id": "immunizations",
       "icon": "vaccine",
       "title": {
-        "en": "Stay up to date on vaccines",
-        "zh-TW": "按時接種建議的疫苗"
+        "en": "Stay up to date on vaccines"
       },
       "text": {
-        "en": "Keep up with recommended immunizations.",
-        "zh-TW": "保持接種建議的疫苗。"
+        "en": "Keep up with recommended immunizations."
       },
       "sourceWording": [
         {
@@ -445,12 +412,10 @@
       "id": "wash_hands",
       "icon": "soap",
       "title": {
-        "en": "Wash your hands",
-        "zh-TW": "勤洗手"
+        "en": "Wash your hands"
       },
       "text": {
-        "en": "Wash with soap. If soap and water are not available, use hand sanitizer with at least 60% alcohol.",
-        "zh-TW": "用肥皂洗手；沒有肥皂和水時，使用酒精濃度至少 60% 的乾洗手。"
+        "en": "Wash with soap. If soap and water are not available, use hand sanitizer with at least 60% alcohol."
       },
       "sourceWording": [
         {
@@ -467,12 +432,10 @@
       "id": "cover_coughs",
       "icon": "tissue",
       "title": {
-        "en": "Cover coughs and sneezes",
-        "zh-TW": "咳嗽和打噴嚏時遮住口鼻"
+        "en": "Cover coughs and sneezes"
       },
       "text": {
-        "en": "Cover your mouth and nose with a tissue when you cough or sneeze.",
-        "zh-TW": "咳嗽或打噴嚏時，用衛生紙遮住口鼻。"
+        "en": "Cover your mouth and nose with a tissue when you cough or sneeze."
       },
       "sourceWording": [
         {
@@ -485,12 +448,10 @@
       "id": "clean_surfaces",
       "icon": "sponge",
       "title": {
-        "en": "Clean touched surfaces",
-        "zh-TW": "清潔常接觸的表面"
+        "en": "Clean touched surfaces"
       },
       "text": {
-        "en": "Regularly clean things people touch often, like countertops, handrails and doorknobs.",
-        "zh-TW": "定期清潔常被觸碰的地方，例如檯面、扶手和門把。"
+        "en": "Regularly clean things people touch often, like countertops, handrails and doorknobs."
       },
       "sourceWording": [
         {
@@ -503,12 +464,10 @@
       "id": "cleaner_air",
       "icon": "window",
       "title": {
-        "en": "Let fresh air in",
-        "zh-TW": "讓空氣流通"
+        "en": "Let fresh air in"
       },
       "text": {
-        "en": "Open doors and windows or use exhaust fans, move activities outdoors when you can, and consider a portable HEPA air cleaner.",
-        "zh-TW": "打開門窗或使用排風扇，可以的話把活動移到戶外，也可以考慮使用可攜式 HEPA 空氣清淨機。"
+        "en": "Open doors and windows or use exhaust fans, move activities outdoors when you can, and consider a portable HEPA air cleaner."
       },
       "sourceWording": [
         {
@@ -529,12 +488,10 @@
       "id": "when_sick",
       "icon": "home",
       "title": {
-        "en": "When you are sick",
-        "zh-TW": "生病的時候"
+        "en": "When you are sick"
       },
       "text": {
-        "en": "Stay home and away from others. If you have risk factors for severe illness, seek health care promptly for treatment.",
-        "zh-TW": "待在家裡、遠離他人。如果你有重症的風險因子，請盡快就醫治療。"
+        "en": "Stay home and away from others. If you have risk factors for severe illness, seek health care promptly for treatment."
       },
       "sourceWording": [
         {
@@ -551,12 +508,10 @@
       "id": "extra_layers",
       "icon": "mask",
       "title": {
-        "en": "Extra layers of protection",
-        "zh-TW": "額外的防護方式"
+        "en": "Extra layers of protection"
       },
       "text": {
-        "en": "Masks, physical distancing and testing can add protection.",
-        "zh-TW": "戴口罩、保持社交距離和檢測，可以提供額外的保護。"
+        "en": "Masks, physical distancing and testing can add protection."
       },
       "sourceWording": [
         {

@@ -1,0 +1,100 @@
+{"id": "bl-en-001", "text": "Woke up with a pounding headache and a scratchy throat.", "expected": {"headache": "present", "sore_throat": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-002", "text": "I've been sneezing nonstop and my nose is running like a tap.", "expected": {"runny_nose": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-003", "text": "Achy all over, chills, and a temperature of 38.4.", "expected": {"muscle_pain": "present", "fever": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-004", "text": "So tired I fell asleep at my desk twice today.", "expected": {"fatigue": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-005", "text": "Dry hacking cough that keeps me up at night.", "expected": {"cough": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-006", "text": "My muscles ache and I feel feverish.", "expected": {"muscle_pain": "present", "fever": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-007", "text": "Started with a sore throat on Monday, now it's a cough too.", "expected": {"sore_throat": "present", "cough": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-008", "text": "I get winded climbing the stairs, which is new for me.", "expected": {"shortness_of_breath": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-009", "text": "Headache, stuffy nose and feeling wiped out.", "expected": {"headache": "present", "runny_nose": "present", "fatigue": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-010", "text": "Running a fever of 102 since last night.", "expected": {"fever": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-011", "text": "No cough, no sore throat, but my head is killing me.", "expected": {"cough": "absent", "sore_throat": "absent", "headache": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-012", "text": "I don't have a fever, just a runny nose.", "expected": {"fever": "absent", "runny_nose": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-013", "text": "Fever? Nope.", "expected": {"fever": "absent"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-014", "text": "Haven't had any chills or fever.", "expected": {"fever": "absent"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-015", "text": "There's no chest pain at all, only some coughing.", "expected": {"chest_pain": "absent", "cough": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-016", "text": "I wouldn't call it a sore throat, more of a tickle.", "expected": {"sore_throat": "absent"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-017", "text": "Not dizzy, not short of breath, just tired.", "expected": {"dizziness": "absent", "shortness_of_breath": "absent", "fatigue": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-018", "text": "It isn't my throat that hurts, it's my head.", "expected": {"sore_throat": "absent", "headache": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-019", "text": "I think I might be getting a fever.", "expected": {"fever": "uncertain"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-020", "text": "Not sure if this is a cough or just clearing my throat.", "expected": {"cough": "uncertain"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-021", "text": "Possibly some muscle aches, hard to tell.", "expected": {"muscle_pain": "uncertain"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-022", "text": "Could be a sore throat starting, maybe.", "expected": {"sore_throat": "uncertain"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-023", "text": "Perhaps a little short of breath, I'm not certain.", "expected": {"shortness_of_breath": "uncertain"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-024", "text": "I may have had a slight temperature earlier.", "expected": {"fever": "uncertain"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-025", "text": "My daughter has had diarrhea and a fever since Saturday.", "expected": {"fever": "present"}, "experiencer": {"fever": "family"}, "temporality": {}}
+{"id": "bl-en-026", "text": "Our toddler keeps tugging his ear and has a runny nose.", "expected": {"runny_nose": "present"}, "experiencer": {"runny_nose": "family"}, "temporality": {}}
+{"id": "bl-en-027", "text": "My husband can't stop coughing.", "expected": {"cough": "present"}, "experiencer": {"cough": "family"}, "temporality": {}}
+{"id": "bl-en-028", "text": "My mother is very confused and won't wake up properly.", "expected": {"confusion": "present", "hard_to_wake": "present"}, "experiencer": {"confusion": "family", "hard_to_wake": "family"}, "temporality": {}}
+{"id": "bl-en-029", "text": "My little boy has no fever but complains his tummy hurts all the time.", "expected": {"fever": "absent", "abdominal_pain": "present"}, "experiencer": {"fever": "family", "abdominal_pain": "family"}, "temporality": {}}
+{"id": "bl-en-030", "text": "Grandpa's lips look blue and he's breathing really fast.", "expected": {"bluish_lips": "present", "trouble_breathing": "present"}, "experiencer": {"bluish_lips": "family", "trouble_breathing": "family"}, "temporality": {}}
+{"id": "bl-en-031", "text": "My roommate has a terrible sore throat.", "expected": {"sore_throat": "present"}, "experiencer": {"sore_throat": "other"}, "temporality": {}}
+{"id": "bl-en-032", "text": "A colleague was coughing all day next to me.", "expected": {"cough": "present"}, "experiencer": {"cough": "other"}, "temporality": {}}
+{"id": "bl-en-033", "text": "She says her chest feels tight.", "expected": {"chest_pain": "present"}, "experiencer": {"chest_pain": "other"}, "temporality": {}}
+{"id": "bl-en-034", "text": "My friend had a seizure at the party and I'm worried.", "expected": {"seizure": "present"}, "experiencer": {"seizure": "other"}, "temporality": {}}
+{"id": "bl-en-035", "text": "I had pneumonia with a high fever two years ago, now I just have a cough.", "expected": {"fever": "present", "cough": "present"}, "experiencer": {}, "temporality": {"fever": "past"}}
+{"id": "bl-en-036", "text": "Used to get migraines as a teenager.", "expected": {"headache": "present"}, "experiencer": {}, "temporality": {"headache": "past"}}
+{"id": "bl-en-037", "text": "Last winter I lost my sense of smell and had a cough.", "expected": {"cough": "present"}, "experiencer": {}, "temporality": {"cough": "past"}}
+{"id": "bl-en-038", "text": "I've had chest pain before, back in 2019.", "expected": {"chest_pain": "present"}, "experiencer": {}, "temporality": {"chest_pain": "past"}}
+{"id": "bl-en-039", "text": "My son had seizures when he was a baby.", "expected": {"seizure": "present"}, "experiencer": {"seizure": "family"}, "temporality": {"seizure": "past"}}
+{"id": "bl-en-040", "text": "The fever broke this morning but I'm still exhausted.", "expected": {"fever": "present", "fatigue": "present"}, "experiencer": {}, "temporality": {"fever": "resolved"}}
+{"id": "bl-en-041", "text": "My sore throat finally went away.", "expected": {"sore_throat": "present"}, "experiencer": {}, "temporality": {"sore_throat": "resolved"}}
+{"id": "bl-en-042", "text": "Cough's gone, the runny nose is hanging on.", "expected": {"cough": "present", "runny_nose": "present"}, "experiencer": {}, "temporality": {"cough": "resolved"}}
+{"id": "bl-en-043", "text": "I don't feel dizzy anymore.", "expected": {"dizziness": "absent"}, "experiencer": {}, "temporality": {"dizziness": "resolved"}}
+{"id": "bl-en-044", "text": "Had a headache for two days; it's better now and completely gone.", "expected": {"headache": "present"}, "experiencer": {}, "temporality": {"headache": "resolved"}}
+{"id": "bl-en-045", "text": "I literally cannot catch my breath.", "expected": {"trouble_breathing": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-046", "text": "Haven't needed to pee since yesterday morning.", "expected": {"not_urinating": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-047", "text": "Felt better for a few days and now the fever is back and worse.", "expected": {"fever": "present", "symptoms_return": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-048", "text": "Severe pain in my legs, I can barely walk.", "expected": {"severe_muscle_pain": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-049", "text": "I'm so weak I can't get out of bed, and the room is spinning.", "expected": {"severe_weakness": "present", "dizziness": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-en-050", "text": "Just checking in, I feel totally fine today.", "expected": {}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-001", "text": "早上起來頭很痛，喉嚨也卡卡的。", "expected": {"headache": "present", "sore_throat": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-002", "text": "一直打噴嚏，鼻水流不停。", "expected": {"runny_nose": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-003", "text": "全身痠痛，體溫三十八度五。", "expected": {"muscle_pain": "present", "fever": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-004", "text": "累到上班一直打瞌睡。", "expected": {"fatigue": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-005", "text": "乾咳咳到晚上睡不著。", "expected": {"cough": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-006", "text": "肌肉酸酸的，覺得自己在發燒。", "expected": {"muscle_pain": "present", "fever": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-007", "text": "禮拜一開始喉嚨痛，現在也開始咳嗽了。", "expected": {"sore_throat": "present", "cough": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-008", "text": "爬兩層樓就會喘，以前不會這樣。", "expected": {"shortness_of_breath": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-009", "text": "头痛、鼻塞，整个人没精神。", "expected": {"headache": "present", "runny_nose": "present", "fatigue": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-010", "text": "從昨晚開始發燒到39度。", "expected": {"fever": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-011", "text": "不咳嗽也沒有喉嚨痛，就是頭很痛。", "expected": {"cough": "absent", "sore_throat": "absent", "headache": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-012", "text": "我沒發燒，只是鼻水很多。", "expected": {"fever": "absent", "runny_nose": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-013", "text": "發燒？沒有。", "expected": {"fever": "absent"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-014", "text": "完全沒有畏寒或發燒。", "expected": {"fever": "absent"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-015", "text": "胸口不會痛，只有一點咳。", "expected": {"chest_pain": "absent", "cough": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-016", "text": "說不上是喉嚨痛，只是有點癢。", "expected": {"sore_throat": "absent"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-017", "text": "不暈也不喘，就是很累。", "expected": {"dizziness": "absent", "shortness_of_breath": "absent", "fatigue": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-018", "text": "不是喉嚨痛，是頭痛。", "expected": {"sore_throat": "absent", "headache": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-019", "text": "感覺好像快要發燒了。", "expected": {"fever": "uncertain"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-020", "text": "不確定算不算咳嗽，常常清喉嚨。", "expected": {"cough": "uncertain"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-021", "text": "肌肉好像有點痠，說不太準。", "expected": {"muscle_pain": "uncertain"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-022", "text": "喉嚨可能開始痛了吧。", "expected": {"sore_throat": "uncertain"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-023", "text": "也許有一點喘，我不太確定。", "expected": {"shortness_of_breath": "uncertain"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-024", "text": "剛剛可能有點低燒。", "expected": {"fever": "uncertain"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-025", "text": "女兒從禮拜六開始拉肚子又發燒。", "expected": {"fever": "present"}, "experiencer": {"fever": "family"}, "temporality": {}}
+{"id": "bl-zh-026", "text": "我家老二一直流鼻水。", "expected": {"runny_nose": "present"}, "experiencer": {"runny_nose": "family"}, "temporality": {}}
+{"id": "bl-zh-027", "text": "老公咳個不停。", "expected": {"cough": "present"}, "experiencer": {"cough": "family"}, "temporality": {}}
+{"id": "bl-zh-028", "text": "我媽媽意識很混亂，叫也叫不太醒。", "expected": {"confusion": "present", "hard_to_wake": "present"}, "experiencer": {"confusion": "family", "hard_to_wake": "family"}, "temporality": {}}
+{"id": "bl-zh-029", "text": "兒子沒有發燒，但一直說肚子痛。", "expected": {"fever": "absent", "abdominal_pain": "present"}, "experiencer": {"fever": "family", "abdominal_pain": "family"}, "temporality": {}}
+{"id": "bl-zh-030", "text": "阿公嘴唇發紫，呼吸很急很喘。", "expected": {"bluish_lips": "present", "trouble_breathing": "present"}, "experiencer": {"bluish_lips": "family", "trouble_breathing": "family"}, "temporality": {}}
+{"id": "bl-zh-031", "text": "室友喉嚨痛得很厲害。", "expected": {"sore_throat": "present"}, "experiencer": {"sore_throat": "other"}, "temporality": {}}
+{"id": "bl-zh-032", "text": "隔壁同事咳了一整天。", "expected": {"cough": "present"}, "experiencer": {"cough": "other"}, "temporality": {}}
+{"id": "bl-zh-033", "text": "她說胸口很悶。", "expected": {"chest_pain": "present"}, "experiencer": {"chest_pain": "other"}, "temporality": {}}
+{"id": "bl-zh-034", "text": "朋友在聚會上突然抽搐，我很擔心。", "expected": {"seizure": "present"}, "experiencer": {"seizure": "other"}, "temporality": {}}
+{"id": "bl-zh-035", "text": "兩年前得過肺炎發高燒，現在只有咳嗽。", "expected": {"fever": "present", "cough": "present"}, "experiencer": {}, "temporality": {"fever": "past"}}
+{"id": "bl-zh-036", "text": "我國中的時候常常偏頭痛。", "expected": {"headache": "present"}, "experiencer": {}, "temporality": {"headache": "past"}}
+{"id": "bl-zh-037", "text": "去年冬天咳了一整個月。", "expected": {"cough": "present"}, "experiencer": {}, "temporality": {"cough": "past"}}
+{"id": "bl-zh-038", "text": "我以前胸痛過，大概是2019年。", "expected": {"chest_pain": "present"}, "experiencer": {}, "temporality": {"chest_pain": "past"}}
+{"id": "bl-zh-039", "text": "兒子當嬰兒的時候抽搐過。", "expected": {"seizure": "present"}, "experiencer": {"seizure": "family"}, "temporality": {"seizure": "past"}}
+{"id": "bl-zh-040", "text": "今天早上退燒了，可是還是很累。", "expected": {"fever": "present", "fatigue": "present"}, "experiencer": {}, "temporality": {"fever": "resolved"}}
+{"id": "bl-zh-041", "text": "喉嚨痛終於好了。", "expected": {"sore_throat": "present"}, "experiencer": {}, "temporality": {"sore_throat": "resolved"}}
+{"id": "bl-zh-042", "text": "咳嗽沒了，鼻水還在。", "expected": {"cough": "present", "runny_nose": "present"}, "experiencer": {}, "temporality": {"cough": "resolved"}}
+{"id": "bl-zh-043", "text": "已經不會頭暈了。", "expected": {"dizziness": "absent"}, "experiencer": {}, "temporality": {"dizziness": "resolved"}}
+{"id": "bl-zh-044", "text": "頭痛了兩天，現在完全好了。", "expected": {"headache": "present"}, "experiencer": {}, "temporality": {"headache": "resolved"}}
+{"id": "bl-zh-045", "text": "完全吸不到空氣。", "expected": {"trouble_breathing": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-046", "text": "從昨天早上到現在都沒有小便。", "expected": {"not_urinating": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-047", "text": "好了幾天，現在又開始發燒，而且更嚴重。", "expected": {"fever": "present", "symptoms_return": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-048", "text": "腿的肌肉痛到幾乎沒辦法走路。", "expected": {"severe_muscle_pain": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-049", "text": "虛弱到下不了床，而且天旋地轉。", "expected": {"severe_weakness": "present", "dizziness": "present"}, "experiencer": {}, "temporality": {}}
+{"id": "bl-zh-050", "text": "只是來看看，我今天很好。", "expected": {}, "experiencer": {}, "temporality": {}}

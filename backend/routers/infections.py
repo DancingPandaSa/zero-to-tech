@@ -3,7 +3,7 @@ from fastapi import APIRouter
 router = APIRouter(tags=["infections"])
 
 # ==============================
-# BI Dashboard 資料（行為與搬移前相同）
+# BI dashboard data (behaviour unchanged since the move to routers/).
 # ==============================
 
 infection_data = [
@@ -25,7 +25,7 @@ infection_data = [
 ]
 
 
-# GET：取得感染統計資料
+# GET: infection statistics.
 @router.get("/api/infections")
 def get_infections():
     return infection_data
