@@ -1,0 +1,27 @@
+{
+  "coverage_version": "laboratory-feed-v1",
+  "synthetic": true,
+  "source_dataset_id": "germ-lab-symptom-watch-synthetic-v1",
+  "reporting_timezone": "Asia/Taipei",
+  "period_start": "2026-06-01",
+  "period_end": "2026-11-30",
+  "snapshot_at": "2026-12-06T00:00:00+08:00",
+  "source_files": {
+    "encounters.json": {
+      "rows": 900,
+      "sha256": "eb25abcfccca011678c7ade3832ffcc915258852a1c7389b91f136d1499e2329"
+    },
+    "symptoms.json": {
+      "rows": 5922,
+      "sha256": "ed1bf1f106024e3c930abdf3bea855bdc2001802d16564e458df4800221eaa80"
+    },
+    "laboratory_results.json": {
+      "rows": 1992,
+      "sha256": "ab3c761037f462d4e07cee522851a47f81475dd85b2a55a50bc5bf905f7c9c56"
+    }
+  },
+  "event_file": "laboratory_feed.json",
+  "event_count": 526,
+  "event_sha256": "0d254961cf23161b41d1fed4d2f2adba6d9784b5468e31a801e14ed9521964c1",
+  "process": "Independent deterministic simulated audit: day ordinal from coverage start. Missing when ordinal%41==19; else unknown when ordinal%31==12; else partial when ordinal%23==9; otherwise complete. Open unknown at day start; initial partial/missing receipt at day+1 06:00; eligible dates reconcile complete at day+5 00:00. Never derive status from lab row counts. Complete means finalized collected-result feed reconciled in this synthetic snapshot, not all patients tested or no illness. Phase 1 rows, revisions and reporting delays unchanged."
+}

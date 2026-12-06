@@ -32,6 +32,14 @@
     --color-covid-line: #2b6e3f;               /* COVID-19 chart marks */
     --color-influenza-line: #e8833a;           /* Influenza chart marks (see note above) */
     --color-tests: var(--color-sky);           /* "tests" bars */
+    --color-influenza-b-line: #9F4F16;
+    --color-symptom-fever: var(--color-alert);
+    --color-symptom-cough: var(--color-covid-line);
+    --color-symptom-throat: #76539B;
+    --color-symptom-nose: #286C89;
+    --color-symptom-headache: #975C20;
+    --color-symptom-fatigue: #69632E;
+    --color-symptom-breath: var(--color-ink);
 
     /* Lines, corners, shadows */
     --border-width: 3px;

@@ -1,0 +1,42 @@
+{
+  "synthetic": true,
+  "research_version": "exploratory-surveillance-v1",
+  "python_version": "3.14.2",
+  "source_dataset_id": "germ-lab-symptom-watch-synthetic-v1",
+  "source_snapshot_at": "2026-12-06T00:00:00+08:00",
+  "input_sha256": {
+    "backend/data/surveillance/encounters.json": "eb25abcfccca011678c7ade3832ffcc915258852a1c7389b91f136d1499e2329",
+    "backend/data/surveillance/laboratory_results.json": "ab3c761037f462d4e07cee522851a47f81475dd85b2a55a50bc5bf905f7c9c56",
+    "backend/data/surveillance/manifest.json": "1df6f06fb0a26f2d56af1010fea86cef09c75f06e3886f3c3f2fc8d722e8680f",
+    "backend/data/surveillance/quality_report.json": "a2076fbdc4682a6cac9dfe8079de046110fa0dde1bc60b3046ffd50c3f82a424",
+    "backend/data/surveillance/symptoms.json": "ed1bf1f106024e3c930abdf3bea855bdc2001802d16564e458df4800221eaa80",
+    "backend/data/surveillance_coverage/v1/laboratory_feed.json": "0d254961cf23161b41d1fed4d2f2adba6d9784b5468e31a801e14ed9521964c1",
+    "backend/data/surveillance_coverage/v1/manifest.json": "efb8f46bea608f7b92a85eb4f14de2c775d66f66116b093e150cb3d857c316ef",
+    "backend/research/surveillance/__init__.py": "6301f9de552a75ca39bb261692b82d0bf9a82c3dea93c01ee95e58a3802def1c",
+    "backend/research/surveillance/__main__.py": "78e0dc5d82a20239107617b4e8b5e8955d857b4e6ab7157108e003eeea3c6332",
+    "backend/research/surveillance/analysis.py": "8430694ed05d9b73d4b940f82b77451af99a83a2b7a3c7864e3b8cd8878b4d7e",
+    "backend/research/surveillance/audit.py": "13956681bd302bf1c13d244f94a7310e00191ca50174bce9493bd8595dcd8c56",
+    "backend/research/surveillance/charts.py": "3503fdf8eb4abc0475379459084dfbf9097c4552c69acb5e734c4a95c6ddeba0",
+    "backend/research/surveillance/report.py": "8cab49e6bc5c5f0ffdaf492b9718d3781630c860aafffe8e9dc58ebe915a500d",
+    "backend/services/surveillance_coverage.py": "128bd583d4ba1e680432841acfa66485ac86e61a19394e41a0bd788309e8cff4",
+    "backend/services/surveillance_service.py": "601ac415fd10c3764b09af0edd5082886b96646dc843f155a4f60591a3ef3df5",
+    "backend/services/surveillance_validation.py": "61995d633abefc67e5722cfde7620630ed60b40655c293e3dbf5618b431b0b65"
+  },
+  "output_sha256": {
+    "daily-series.json": "2b41ba8fdc789bff92eec6c288a1598f4b81498c093d0726e6cf7fb5c6c82409",
+    "daily-series.csv": "116b47a1887d0bd6b8b07aa67c1142d5fdb22a311f107099cf5c4093f37396a6",
+    "descriptive-statistics.json": "6cd430e6d5f757c865a0813ae6a423d448ea9d33ee1951ba5d7692020bf9bfbc",
+    "historical-vintages.json": "63dfcb82d839f26676dc132a93fe59a786e43995600ec3d4f27dc1cf3dee3b68",
+    "audit.json": "17ff444af25a5d940d4debb1893b31653c4fa72a113420b687ce835ec8fd0941",
+    "reconciliation.json": "4962aded1f1d3f6c56033aba74432ceaf25d03b4ce744a41e277cdec8352cfb5",
+    "report.md": "2c0842296f3a691623093b5b449b26979a6e3a67ea5948a05b419b2b7bc67a05",
+    "symptom-counts.svg": "6225be6ece2f34dbaadda034562f760bc3e5c15204628c8046c0520650a6c29d",
+    "symptom-rates.svg": "13c6f800a502a49a9e1929e5908280368a2be8f976f172ea2a6c4e76641f1340",
+    "laboratory-series.svg": "5c09a5c1002e233789582e9d1876c20df6f30a339704aece429e3681d369949a",
+    "historical-availability.svg": "04d75b8aafd321df0b20de474cfc2722db41f01cfd2aca927c234dad4645ca0f",
+    "coverage-timeline.svg": "40e439476d0f0d0c2519e6db9e609e3e1a43dd7a6ddd16f4c50d3f5a73c52079",
+    "reporting-delays.svg": "319a1e2061899acbef3e7cfbfcf5c72107ff5a1fbd03f7a0ea8a33987c0908f1",
+    "charts.html": "e9ee7e3a8caed0941b75be759bde3b8f2f257dc84b1ea3ca04b04ae6a9f1f8a3"
+  },
+  "claim_boundary": "Descriptive synthetic methods exercise; no predictive capability established."
+}

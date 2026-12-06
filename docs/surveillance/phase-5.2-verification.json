@@ -1,0 +1,34 @@
+{
+  "phase": "5.2",
+  "backend_tests": {
+    "passed": 414,
+    "warnings": 1,
+    "warning": "Existing OpenTelemetry deprecation"
+  },
+  "frontend_tests": {
+    "passed": 43
+  },
+  "new_statistical_tests": 10,
+  "artifact_count": 18,
+  "reproducibility": "CLI read-only --check passed; regression builds twice and compares all bytes",
+  "source_reconciliation": {
+    "calendar_days": 183,
+    "passed": true,
+    "phase_5_1_daily_symptom_measures_exact_match": true
+  },
+  "protected_files_checked": 764,
+  "changed_protected_files": [],
+  "frozen_v4_hash_matches": {
+    "services/symptom_extractor.py": true,
+    "services/symptom_lexicon.py": true,
+    "services/nlp/__init__.py": true,
+    "services/nlp/text.py": true,
+    "services/nlp/status.py": true,
+    "services/nlp/context.py": true,
+    "services/nlp/measurements.py": true
+  },
+  "visual_review": "Native browser fever plot: gaps, exceedance markers, availability strips",
+  "phase_5_3_started": false,
+  "new_dependencies": false,
+  "commit_or_push": false
+}

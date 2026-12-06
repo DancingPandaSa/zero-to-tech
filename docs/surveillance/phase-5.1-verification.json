@@ -1,0 +1,38 @@
+{
+  "protected_files_checked": 150,
+  "changed_protected_files": [],
+  "frozen_v4_matches": {
+    "services/symptom_extractor.py": true,
+    "services/symptom_lexicon.py": true,
+    "services/nlp/__init__.py": true,
+    "services/nlp/text.py": true,
+    "services/nlp/status.py": true,
+    "services/nlp/context.py": true,
+    "services/nlp/measurements.py": true
+  },
+  "backend_pytest": {
+    "passed": 404,
+    "warnings": 1,
+    "warning": "Existing OpenTelemetry deprecation"
+  },
+  "frontend_tests": {
+    "passed": 43
+  },
+  "research_specific_tests": 19,
+  "research_check_passed": true,
+  "independent_output_directory_byte_comparison": {
+    "files": 15,
+    "mismatches": []
+  },
+  "source_reconciliation": {
+    "calendar_days": 183,
+    "symptom_count_and_rate_series": 5,
+    "pathogens": 3,
+    "passed": true
+  },
+  "visual_review": "Native browser review of standalone SVG figures; final coverage label and equal-width delay bins checked.",
+  "git_diff_check": "passed",
+  "phase_5_2_started": false,
+  "phase_1_read_only_generator_check": "passed",
+  "coverage_read_only_generator_check": "passed"
+}

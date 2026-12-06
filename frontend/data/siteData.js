@@ -7,6 +7,8 @@ export const siteData = {
     navigation: [
         { id: "tracker", label: "Virus Tracker", icon: "📈", path: "/dashboard" },
         { id: "detective", label: "Germ Detective", icon: "🔍", path: "/detective" },
-        { id: "map", label: "Infection Map", icon: "🗺️", path: "/map" }
+        { id: "map", label: "Infection Map", icon: "🗺️", path: "/map" },
+        { id: "surveillance", label: "Symptom Watch", icon: "👀", path: "/surveillance" },
+        { id: "research", label: "Research Lab", icon: "🧪", path: "/research" }
     ]
 };

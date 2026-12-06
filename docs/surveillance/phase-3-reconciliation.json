@@ -1,0 +1,3913 @@
+{
+  "synthetic": true,
+  "cases": [
+    {
+      "query": {
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-01",
+        "as_of": "2026-12-06T00:00:00+08:00"
+      },
+      "source": {
+        "encounters": [
+          {
+            "encounter_id": "SYN-SW-E0001",
+            "patient_id": "SYN-SW-P0001",
+            "visited_at": "2026-06-01T09:48:00+08:00",
+            "visit_type": "inpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0137",
+            "patient_id": "SYN-SW-P0137",
+            "visited_at": "2026-06-01T09:07:00+08:00",
+            "visit_type": "emergency"
+          },
+          {
+            "encounter_id": "SYN-SW-E0566",
+            "patient_id": "SYN-SW-P0566",
+            "visited_at": "2026-06-01T16:23:00+08:00",
+            "visit_type": "outpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0601",
+            "patient_id": "SYN-SW-P0001",
+            "visited_at": "2026-06-01T13:48:00+08:00",
+            "visit_type": "emergency"
+          }
+        ],
+        "qualifying_fever_observations": [
+          {
+            "symptom_record_id": "SYN-SW-S00001",
+            "encounter_id": "SYN-SW-E0001",
+            "patient_id": "SYN-SW-P0001",
+            "observed_at": "2026-06-01T09:58:00+08:00"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S00897",
+            "encounter_id": "SYN-SW-E0137",
+            "patient_id": "SYN-SW-P0137",
+            "observed_at": "2026-06-01T09:17:00+08:00"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03928",
+            "encounter_id": "SYN-SW-E0601",
+            "patient_id": "SYN-SW-P0001",
+            "observed_at": "2026-06-01T13:58:00+08:00"
+          }
+        ],
+        "qualifying_symptom_observations": [
+          {
+            "symptom_record_id": "SYN-SW-S00001",
+            "encounter_id": "SYN-SW-E0001",
+            "patient_id": "SYN-SW-P0001",
+            "symptom_id": "fever"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S00002",
+            "encounter_id": "SYN-SW-E0001",
+            "patient_id": "SYN-SW-P0001",
+            "symptom_id": "cough"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S00897",
+            "encounter_id": "SYN-SW-E0137",
+            "patient_id": "SYN-SW-P0137",
+            "symptom_id": "fever"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03686",
+            "encounter_id": "SYN-SW-E0566",
+            "patient_id": "SYN-SW-P0566",
+            "symptom_id": "runny_nose"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03928",
+            "encounter_id": "SYN-SW-E0601",
+            "patient_id": "SYN-SW-P0001",
+            "symptom_id": "fever"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03929",
+            "encounter_id": "SYN-SW-E0601",
+            "patient_id": "SYN-SW-P0001",
+            "symptom_id": "cough"
+          }
+        ],
+        "patient_sets": {
+          "fever": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137"
+          ],
+          "total_symptomatic": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137",
+            "SYN-SW-P0566"
+          ],
+          "COVID19": [
+            "SYN-SW-P0001"
+          ],
+          "FLU_A": [],
+          "FLU_B": [],
+          "cough": [
+            "SYN-SW-P0001"
+          ],
+          "sore_throat": [],
+          "runny_nose": [
+            "SYN-SW-P0566"
+          ],
+          "headache": [],
+          "fatigue": [],
+          "shortness_of_breath": []
+        },
+        "laboratory_revision_evidence": [
+          {
+            "result_record_id": "SYN-SW-R00001-V1",
+            "result_id": "SYN-SW-R00001",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0001",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T10:33:00+08:00",
+            "resulted_at": "2026-06-03T22:33:00+08:00",
+            "available_at": "2026-06-04T06:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00001-V2",
+            "result_id": "SYN-SW-R00001",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0001",
+            "pathogen_id": "COVID19",
+            "revision": 2,
+            "status": "corrected",
+            "value": "positive",
+            "collected_at": "2026-06-01T10:33:00+08:00",
+            "resulted_at": "2026-06-05T02:33:00+08:00",
+            "available_at": "2026-06-05T06:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00002-V1",
+            "result_id": "SYN-SW-R00002",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0001",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T10:33:00+08:00",
+            "resulted_at": "2026-06-03T22:33:00+08:00",
+            "available_at": "2026-06-04T06:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00003-V1",
+            "result_id": "SYN-SW-R00003",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0001",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T10:33:00+08:00",
+            "resulted_at": "2026-06-03T22:33:00+08:00",
+            "available_at": "2026-06-04T06:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01130-V1",
+            "result_id": "SYN-SW-R01130",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0601",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T14:33:00+08:00",
+            "resulted_at": "2026-06-04T02:33:00+08:00",
+            "available_at": "2026-06-04T10:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01131-V1",
+            "result_id": "SYN-SW-R01131",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0601",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T14:33:00+08:00",
+            "resulted_at": "2026-06-04T02:33:00+08:00",
+            "available_at": "2026-06-04T10:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01132-V1",
+            "result_id": "SYN-SW-R01132",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0601",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T14:33:00+08:00",
+            "resulted_at": "2026-06-04T02:33:00+08:00",
+            "available_at": "2026-06-04T10:33:00+08:00",
+            "visible_at_as_of": true
+          }
+        ]
+      },
+      "api_snapshot": {
+        "date": "2026-06-01",
+        "metrics": [
+          {
+            "metric_id": "fever",
+            "count": 2,
+            "observed_count": 2,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "cough",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "sore_throat",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "runny_nose",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "headache",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "fatigue",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "shortness_of_breath",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "total_symptomatic",
+            "count": 3,
+            "observed_count": 3,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "ili",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "COVID19",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_A",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_B",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          }
+        ],
+        "quality": {
+          "symptom_feed": {
+            "status": "complete",
+            "reason": "Complete synthetic feed (zero encounters is valid)."
+          },
+          "laboratory_feed": {
+            "status": "complete",
+            "reason": "Simulated independent day-five reconciliation confirms all finalized collected-result items for this date. Untested patients and uncollected orders are not negative specimens."
+          },
+          "observed_encounters": 4,
+          "observed_patients": 3,
+          "patients_with_complete_assessment": 2,
+          "patients_with_incomplete_assessment": 1,
+          "ili_insufficient_patients": 0
+        }
+      },
+      "matched": true
+    },
+    {
+      "query": {
+        "start_date": "2026-06-10",
+        "end_date": "2026-06-10",
+        "as_of": "2026-12-06T00:00:00+08:00"
+      },
+      "source": {
+        "encounters": [
+          {
+            "encounter_id": "SYN-SW-E0010",
+            "patient_id": "SYN-SW-P0010",
+            "visited_at": "2026-06-10T16:14:00+08:00",
+            "visit_type": "inpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0610",
+            "patient_id": "SYN-SW-P0010",
+            "visited_at": "2026-06-10T20:14:00+08:00",
+            "visit_type": "inpatient"
+          }
+        ],
+        "qualifying_fever_observations": [
+          {
+            "symptom_record_id": "SYN-SW-S00057",
+            "encounter_id": "SYN-SW-E0010",
+            "patient_id": "SYN-SW-P0010",
+            "observed_at": "2026-06-10T16:24:00+08:00"
+          }
+        ],
+        "qualifying_symptom_observations": [
+          {
+            "symptom_record_id": "SYN-SW-S00057",
+            "encounter_id": "SYN-SW-E0010",
+            "patient_id": "SYN-SW-P0010",
+            "symptom_id": "fever"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S00058",
+            "encounter_id": "SYN-SW-E0010",
+            "patient_id": "SYN-SW-P0010",
+            "symptom_id": "cough"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03993",
+            "encounter_id": "SYN-SW-E0610",
+            "patient_id": "SYN-SW-P0010",
+            "symptom_id": "sore_throat"
+          }
+        ],
+        "patient_sets": {
+          "fever": [
+            "SYN-SW-P0010"
+          ],
+          "total_symptomatic": [
+            "SYN-SW-P0010"
+          ],
+          "COVID19": [],
+          "FLU_A": [],
+          "FLU_B": [],
+          "cough": [
+            "SYN-SW-P0010"
+          ],
+          "sore_throat": [
+            "SYN-SW-P0010"
+          ],
+          "runny_nose": [],
+          "headache": [],
+          "fatigue": [],
+          "shortness_of_breath": []
+        },
+        "laboratory_revision_evidence": [
+          {
+            "result_record_id": "SYN-SW-R01143-V1",
+            "result_id": "SYN-SW-R01143",
+            "patient_id": "SYN-SW-P0010",
+            "encounter_id": "SYN-SW-E0610",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-10T20:59:00+08:00",
+            "resulted_at": "2026-06-10T22:59:00+08:00",
+            "available_at": "2026-06-11T06:59:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01144-V1",
+            "result_id": "SYN-SW-R01144",
+            "patient_id": "SYN-SW-P0010",
+            "encounter_id": "SYN-SW-E0610",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-10T20:59:00+08:00",
+            "resulted_at": "2026-06-10T22:59:00+08:00",
+            "available_at": "2026-06-11T06:59:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01145-V1",
+            "result_id": "SYN-SW-R01145",
+            "patient_id": "SYN-SW-P0010",
+            "encounter_id": "SYN-SW-E0610",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-10T20:59:00+08:00",
+            "resulted_at": "2026-06-10T22:59:00+08:00",
+            "available_at": "2026-06-11T06:59:00+08:00",
+            "visible_at_as_of": true
+          }
+        ]
+      },
+      "api_snapshot": {
+        "date": "2026-06-10",
+        "metrics": [
+          {
+            "metric_id": "fever",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-09",
+              "count": 2,
+              "observed_count": 2,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -50.0
+            }
+          },
+          {
+            "metric_id": "cough",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-09",
+              "count": 2,
+              "observed_count": 2,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -50.0
+            }
+          },
+          {
+            "metric_id": "sore_throat",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-09",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": 0,
+              "percent_change": 0.0
+            }
+          },
+          {
+            "metric_id": "runny_nose",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-09",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 0,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "headache",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-09",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 0,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "fatigue",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-09",
+              "count": 3,
+              "observed_count": 3,
+              "status": "available",
+              "delta": -3,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "shortness_of_breath",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-09",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "total_symptomatic",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-09",
+              "count": 4,
+              "observed_count": 4,
+              "status": "available",
+              "delta": -3,
+              "percent_change": -75.0
+            }
+          },
+          {
+            "metric_id": "ili",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-09",
+              "count": 2,
+              "observed_count": 2,
+              "status": "available",
+              "delta": -2,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "COVID19",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-06-09",
+              "count": 1,
+              "observed_count": 1,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_A",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-06-09",
+              "count": 1,
+              "observed_count": 1,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_B",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-06-09",
+              "count": 0,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          }
+        ],
+        "quality": {
+          "symptom_feed": {
+            "status": "complete",
+            "reason": "Complete synthetic feed (zero encounters is valid)."
+          },
+          "laboratory_feed": {
+            "status": "partial",
+            "reason": "Simulated initial batch received; reconciliation is incomplete."
+          },
+          "observed_encounters": 2,
+          "observed_patients": 1,
+          "patients_with_complete_assessment": 1,
+          "patients_with_incomplete_assessment": 0,
+          "ili_insufficient_patients": 0
+        }
+      },
+      "matched": true
+    },
+    {
+      "query": {
+        "start_date": "2026-06-13",
+        "end_date": "2026-06-13",
+        "as_of": "2026-12-06T00:00:00+08:00"
+      },
+      "source": {
+        "encounters": [
+          {
+            "encounter_id": "SYN-SW-E0135",
+            "patient_id": "SYN-SW-P0135",
+            "visited_at": "2026-06-13T14:55:00+08:00",
+            "visit_type": "inpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0172",
+            "patient_id": "SYN-SW-P0172",
+            "visited_at": "2026-06-13T10:27:00+08:00",
+            "visit_type": "outpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0354",
+            "patient_id": "SYN-SW-P0354",
+            "visited_at": "2026-06-13T09:31:00+08:00",
+            "visit_type": "emergency"
+          },
+          {
+            "encounter_id": "SYN-SW-E0449",
+            "patient_id": "SYN-SW-P0449",
+            "visited_at": "2026-06-13T08:10:00+08:00",
+            "visit_type": "outpatient"
+          }
+        ],
+        "qualifying_fever_observations": [
+          {
+            "symptom_record_id": "SYN-SW-S02290",
+            "encounter_id": "SYN-SW-E0354",
+            "patient_id": "SYN-SW-P0354",
+            "observed_at": "2026-06-13T09:41:00+08:00"
+          }
+        ],
+        "qualifying_symptom_observations": [
+          {
+            "symptom_record_id": "SYN-SW-S00885",
+            "encounter_id": "SYN-SW-E0135",
+            "patient_id": "SYN-SW-P0135",
+            "symptom_id": "sore_throat"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S00888",
+            "encounter_id": "SYN-SW-E0135",
+            "patient_id": "SYN-SW-P0135",
+            "symptom_id": "fatigue"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S00889",
+            "encounter_id": "SYN-SW-E0135",
+            "patient_id": "SYN-SW-P0135",
+            "symptom_id": "shortness_of_breath"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S01122",
+            "encounter_id": "SYN-SW-E0172",
+            "patient_id": "SYN-SW-P0172",
+            "symptom_id": "cough"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S01123",
+            "encounter_id": "SYN-SW-E0172",
+            "patient_id": "SYN-SW-P0172",
+            "symptom_id": "sore_throat"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S02290",
+            "encounter_id": "SYN-SW-E0354",
+            "patient_id": "SYN-SW-P0354",
+            "symptom_id": "fever"
+          }
+        ],
+        "patient_sets": {
+          "fever": [
+            "SYN-SW-P0354"
+          ],
+          "total_symptomatic": [
+            "SYN-SW-P0135",
+            "SYN-SW-P0172",
+            "SYN-SW-P0354"
+          ],
+          "COVID19": [],
+          "FLU_A": [],
+          "FLU_B": [],
+          "cough": [
+            "SYN-SW-P0172"
+          ],
+          "sore_throat": [
+            "SYN-SW-P0135",
+            "SYN-SW-P0172"
+          ],
+          "runny_nose": [],
+          "headache": [],
+          "fatigue": [
+            "SYN-SW-P0135"
+          ],
+          "shortness_of_breath": [
+            "SYN-SW-P0135"
+          ]
+        },
+        "laboratory_revision_evidence": [
+          {
+            "result_record_id": "SYN-SW-R00266-V1",
+            "result_id": "SYN-SW-R00266",
+            "patient_id": "SYN-SW-P0135",
+            "encounter_id": "SYN-SW-E0135",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-13T15:40:00+08:00",
+            "resulted_at": "2026-06-14T03:40:00+08:00",
+            "available_at": "2026-06-14T05:40:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00686-V1",
+            "result_id": "SYN-SW-R00686",
+            "patient_id": "SYN-SW-P0354",
+            "encounter_id": "SYN-SW-E0354",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-13T10:16:00+08:00",
+            "resulted_at": "2026-06-13T12:16:00+08:00",
+            "available_at": "2026-06-13T14:16:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00843-V1",
+            "result_id": "SYN-SW-R00843",
+            "patient_id": "SYN-SW-P0449",
+            "encounter_id": "SYN-SW-E0449",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-13T08:55:00+08:00",
+            "resulted_at": "2026-06-13T20:55:00+08:00",
+            "available_at": "2026-06-14T04:55:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00844-V1",
+            "result_id": "SYN-SW-R00844",
+            "patient_id": "SYN-SW-P0449",
+            "encounter_id": "SYN-SW-E0449",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-13T08:55:00+08:00",
+            "resulted_at": "2026-06-13T20:55:00+08:00",
+            "available_at": "2026-06-14T04:55:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00845-V1",
+            "result_id": "SYN-SW-R00845",
+            "patient_id": "SYN-SW-P0449",
+            "encounter_id": "SYN-SW-E0449",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-13T08:55:00+08:00",
+            "resulted_at": "2026-06-13T20:55:00+08:00",
+            "available_at": "2026-06-14T04:55:00+08:00",
+            "visible_at_as_of": true
+          }
+        ]
+      },
+      "api_snapshot": {
+        "date": "2026-06-13",
+        "metrics": [
+          {
+            "metric_id": "fever",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-12",
+              "count": 2,
+              "observed_count": 2,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -50.0
+            }
+          },
+          {
+            "metric_id": "cough",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-12",
+              "count": 2,
+              "observed_count": 2,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -50.0
+            }
+          },
+          {
+            "metric_id": "sore_throat",
+            "count": 2,
+            "observed_count": 2,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-12",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": 1,
+              "percent_change": 100.0
+            }
+          },
+          {
+            "metric_id": "runny_nose",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-12",
+              "count": 2,
+              "observed_count": 2,
+              "status": "available",
+              "delta": -2,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "headache",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-12",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "fatigue",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-12",
+              "count": 3,
+              "observed_count": 3,
+              "status": "available",
+              "delta": -2,
+              "percent_change": -66.66666666666666
+            }
+          },
+          {
+            "metric_id": "shortness_of_breath",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-12",
+              "count": 2,
+              "observed_count": 2,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -50.0
+            }
+          },
+          {
+            "metric_id": "total_symptomatic",
+            "count": 3,
+            "observed_count": 3,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-12",
+              "count": 4,
+              "observed_count": 4,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -25.0
+            }
+          },
+          {
+            "metric_id": "ili",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-12",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 0,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "COVID19",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "unknown",
+            "previous_day": {
+              "date": "2026-06-12",
+              "count": 1,
+              "observed_count": 1,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_A",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "unknown",
+            "previous_day": {
+              "date": "2026-06-12",
+              "count": 0,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_B",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "unknown",
+            "previous_day": {
+              "date": "2026-06-12",
+              "count": 0,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          }
+        ],
+        "quality": {
+          "symptom_feed": {
+            "status": "complete",
+            "reason": "Complete synthetic feed (zero encounters is valid)."
+          },
+          "laboratory_feed": {
+            "status": "unknown",
+            "reason": "Simulated audit opened; no receipt/completeness assertion yet."
+          },
+          "observed_encounters": 4,
+          "observed_patients": 4,
+          "patients_with_complete_assessment": 4,
+          "patients_with_incomplete_assessment": 0,
+          "ili_insufficient_patients": 0
+        }
+      },
+      "matched": true
+    },
+    {
+      "query": {
+        "start_date": "2026-06-15",
+        "end_date": "2026-06-15",
+        "as_of": "2026-12-06T00:00:00+08:00"
+      },
+      "source": {
+        "encounters": [],
+        "qualifying_fever_observations": [],
+        "qualifying_symptom_observations": [],
+        "patient_sets": {
+          "fever": [],
+          "total_symptomatic": [],
+          "COVID19": [],
+          "FLU_A": [],
+          "FLU_B": [],
+          "cough": [],
+          "sore_throat": [],
+          "runny_nose": [],
+          "headache": [],
+          "fatigue": [],
+          "shortness_of_breath": []
+        },
+        "laboratory_revision_evidence": []
+      },
+      "api_snapshot": {
+        "date": "2026-06-15",
+        "metrics": [
+          {
+            "metric_id": "fever",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-14",
+              "count": 2,
+              "observed_count": 2,
+              "status": "available",
+              "delta": -2,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "cough",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-14",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 0,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "sore_throat",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-14",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 0,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "runny_nose",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-14",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 0,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "headache",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-14",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "fatigue",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-14",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 0,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "shortness_of_breath",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-14",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "total_symptomatic",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-14",
+              "count": 2,
+              "observed_count": 2,
+              "status": "available",
+              "delta": -2,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "ili",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-14",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 0,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "COVID19",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-14",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 0,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_A",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-14",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "FLU_B",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-14",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 0,
+              "percent_change": null
+            }
+          }
+        ],
+        "quality": {
+          "symptom_feed": {
+            "status": "complete",
+            "reason": "Complete synthetic feed (zero encounters is valid)."
+          },
+          "laboratory_feed": {
+            "status": "complete",
+            "reason": "Simulated independent day-five reconciliation confirms all finalized collected-result items for this date. Untested patients and uncollected orders are not negative specimens."
+          },
+          "observed_encounters": 0,
+          "observed_patients": 0,
+          "patients_with_complete_assessment": 0,
+          "patients_with_incomplete_assessment": 0,
+          "ili_insufficient_patients": 0
+        }
+      },
+      "matched": true
+    },
+    {
+      "query": {
+        "start_date": "2026-06-20",
+        "end_date": "2026-06-20",
+        "as_of": "2026-12-06T00:00:00+08:00"
+      },
+      "source": {
+        "encounters": [
+          {
+            "encounter_id": "SYN-SW-E0045",
+            "patient_id": "SYN-SW-P0045",
+            "visited_at": "2026-06-20T12:09:00+08:00",
+            "visit_type": "inpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0053",
+            "patient_id": "SYN-SW-P0053",
+            "visited_at": "2026-06-20T10:45:00+08:00",
+            "visit_type": "inpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0085",
+            "patient_id": "SYN-SW-P0085",
+            "visited_at": "2026-06-20T15:13:00+08:00",
+            "visit_type": "outpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0205",
+            "patient_id": "SYN-SW-P0205",
+            "visited_at": "2026-06-20T10:51:00+08:00",
+            "visit_type": "outpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0362",
+            "patient_id": "SYN-SW-P0362",
+            "visited_at": "2026-06-20T12:09:00+08:00",
+            "visit_type": "inpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0523",
+            "patient_id": "SYN-SW-P0523",
+            "visited_at": "2026-06-20T15:10:00+08:00",
+            "visit_type": "outpatient"
+          }
+        ],
+        "qualifying_fever_observations": [],
+        "qualifying_symptom_observations": [
+          {
+            "symptom_record_id": "SYN-SW-S00296",
+            "encounter_id": "SYN-SW-E0045",
+            "patient_id": "SYN-SW-P0045",
+            "symptom_id": "cough"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S00298",
+            "encounter_id": "SYN-SW-E0045",
+            "patient_id": "SYN-SW-P0045",
+            "symptom_id": "runny_nose"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S00301",
+            "encounter_id": "SYN-SW-E0045",
+            "patient_id": "SYN-SW-P0045",
+            "symptom_id": "shortness_of_breath"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S00542",
+            "encounter_id": "SYN-SW-E0085",
+            "patient_id": "SYN-SW-P0085",
+            "symptom_id": "sore_throat"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S00544",
+            "encounter_id": "SYN-SW-E0085",
+            "patient_id": "SYN-SW-P0085",
+            "symptom_id": "headache"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S02341",
+            "encounter_id": "SYN-SW-E0362",
+            "patient_id": "SYN-SW-P0362",
+            "symptom_id": "sore_throat"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S02343",
+            "encounter_id": "SYN-SW-E0362",
+            "patient_id": "SYN-SW-P0362",
+            "symptom_id": "headache"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03400",
+            "encounter_id": "SYN-SW-E0523",
+            "patient_id": "SYN-SW-P0523",
+            "symptom_id": "headache"
+          }
+        ],
+        "patient_sets": {
+          "fever": [],
+          "total_symptomatic": [
+            "SYN-SW-P0045",
+            "SYN-SW-P0085",
+            "SYN-SW-P0362",
+            "SYN-SW-P0523"
+          ],
+          "COVID19": [
+            "SYN-SW-P0523"
+          ],
+          "FLU_A": [],
+          "FLU_B": [],
+          "cough": [
+            "SYN-SW-P0045"
+          ],
+          "sore_throat": [
+            "SYN-SW-P0085",
+            "SYN-SW-P0362"
+          ],
+          "runny_nose": [
+            "SYN-SW-P0045"
+          ],
+          "headache": [
+            "SYN-SW-P0085",
+            "SYN-SW-P0362",
+            "SYN-SW-P0523"
+          ],
+          "fatigue": [],
+          "shortness_of_breath": [
+            "SYN-SW-P0045"
+          ]
+        },
+        "laboratory_revision_evidence": [
+          {
+            "result_record_id": "SYN-SW-R00089-V2",
+            "result_id": "SYN-SW-R00089",
+            "patient_id": "SYN-SW-P0045",
+            "encounter_id": "SYN-SW-E0045",
+            "pathogen_id": "COVID19",
+            "revision": 2,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-20T12:54:00+08:00",
+            "resulted_at": "2026-06-22T00:54:00+08:00",
+            "available_at": "2026-06-22T00:54:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00090-V2",
+            "result_id": "SYN-SW-R00090",
+            "patient_id": "SYN-SW-P0045",
+            "encounter_id": "SYN-SW-E0045",
+            "pathogen_id": "FLU_A",
+            "revision": 2,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-20T12:54:00+08:00",
+            "resulted_at": "2026-06-22T00:54:00+08:00",
+            "available_at": "2026-06-22T00:54:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00091-V2",
+            "result_id": "SYN-SW-R00091",
+            "patient_id": "SYN-SW-P0045",
+            "encounter_id": "SYN-SW-E0045",
+            "pathogen_id": "FLU_B",
+            "revision": 2,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-20T12:54:00+08:00",
+            "resulted_at": "2026-06-22T00:54:00+08:00",
+            "available_at": "2026-06-22T00:54:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00104-V1",
+            "result_id": "SYN-SW-R00104",
+            "patient_id": "SYN-SW-P0053",
+            "encounter_id": "SYN-SW-E0053",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-20T11:30:00+08:00",
+            "resulted_at": "2026-06-20T13:30:00+08:00",
+            "available_at": "2026-06-20T15:30:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00105-V1",
+            "result_id": "SYN-SW-R00105",
+            "patient_id": "SYN-SW-P0053",
+            "encounter_id": "SYN-SW-E0053",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-20T11:30:00+08:00",
+            "resulted_at": "2026-06-20T13:30:00+08:00",
+            "available_at": "2026-06-20T15:30:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00106-V1",
+            "result_id": "SYN-SW-R00106",
+            "patient_id": "SYN-SW-P0053",
+            "encounter_id": "SYN-SW-E0053",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-20T11:30:00+08:00",
+            "resulted_at": "2026-06-20T13:30:00+08:00",
+            "available_at": "2026-06-20T15:30:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00997-V2",
+            "result_id": "SYN-SW-R00997",
+            "patient_id": "SYN-SW-P0523",
+            "encounter_id": "SYN-SW-E0523",
+            "pathogen_id": "COVID19",
+            "revision": 2,
+            "status": "final",
+            "value": "positive",
+            "collected_at": "2026-06-20T15:55:00+08:00",
+            "resulted_at": "2026-06-20T17:55:00+08:00",
+            "available_at": "2026-06-20T19:55:00+08:00",
+            "visible_at_as_of": true
+          }
+        ]
+      },
+      "api_snapshot": {
+        "date": "2026-06-20",
+        "metrics": [
+          {
+            "metric_id": "fever",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-19",
+              "count": 3,
+              "observed_count": 3,
+              "status": "available",
+              "delta": -3,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "cough",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-19",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": 0,
+              "percent_change": 0.0
+            }
+          },
+          {
+            "metric_id": "sore_throat",
+            "count": 2,
+            "observed_count": 2,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-19",
+              "count": 3,
+              "observed_count": 3,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -33.33333333333333
+            }
+          },
+          {
+            "metric_id": "runny_nose",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-19",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": 0,
+              "percent_change": 0.0
+            }
+          },
+          {
+            "metric_id": "headache",
+            "count": 3,
+            "observed_count": 3,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-19",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": 2,
+              "percent_change": 200.0
+            }
+          },
+          {
+            "metric_id": "fatigue",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-19",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "shortness_of_breath",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-19",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": 0,
+              "percent_change": 0.0
+            }
+          },
+          {
+            "metric_id": "total_symptomatic",
+            "count": 4,
+            "observed_count": 4,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-19",
+              "count": 6,
+              "observed_count": 6,
+              "status": "available",
+              "delta": -2,
+              "percent_change": -33.33333333333333
+            }
+          },
+          {
+            "metric_id": "ili",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-06-19",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 0,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "COVID19",
+            "count": null,
+            "observed_count": 1,
+            "coverage": "missing",
+            "previous_day": {
+              "date": "2026-06-19",
+              "count": 2,
+              "observed_count": 2,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_A",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "missing",
+            "previous_day": {
+              "date": "2026-06-19",
+              "count": 0,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_B",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "missing",
+            "previous_day": {
+              "date": "2026-06-19",
+              "count": 0,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          }
+        ],
+        "quality": {
+          "symptom_feed": {
+            "status": "complete",
+            "reason": "Complete synthetic feed (zero encounters is valid)."
+          },
+          "laboratory_feed": {
+            "status": "missing",
+            "reason": "Simulated scheduled export missing; isolated result messages may still be observed."
+          },
+          "observed_encounters": 6,
+          "observed_patients": 6,
+          "patients_with_complete_assessment": 4,
+          "patients_with_incomplete_assessment": 2,
+          "ili_insufficient_patients": 1
+        }
+      },
+      "matched": true
+    },
+    {
+      "query": {
+        "start_date": "2026-07-12",
+        "end_date": "2026-07-12",
+        "as_of": "2026-12-06T00:00:00+08:00"
+      },
+      "source": {
+        "encounters": [],
+        "qualifying_fever_observations": [],
+        "qualifying_symptom_observations": [],
+        "patient_sets": {
+          "fever": [],
+          "total_symptomatic": [],
+          "COVID19": [],
+          "FLU_A": [],
+          "FLU_B": [],
+          "cough": [],
+          "sore_throat": [],
+          "runny_nose": [],
+          "headache": [],
+          "fatigue": [],
+          "shortness_of_breath": []
+        },
+        "laboratory_revision_evidence": []
+      },
+      "api_snapshot": {
+        "date": "2026-07-12",
+        "metrics": [
+          {
+            "metric_id": "fever",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "missing",
+            "previous_day": {
+              "date": "2026-07-11",
+              "count": 0,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "cough",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "missing",
+            "previous_day": {
+              "date": "2026-07-11",
+              "count": 2,
+              "observed_count": 2,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "sore_throat",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "missing",
+            "previous_day": {
+              "date": "2026-07-11",
+              "count": 2,
+              "observed_count": 2,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "runny_nose",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "missing",
+            "previous_day": {
+              "date": "2026-07-11",
+              "count": 1,
+              "observed_count": 1,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "headache",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "missing",
+            "previous_day": {
+              "date": "2026-07-11",
+              "count": 0,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "fatigue",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "missing",
+            "previous_day": {
+              "date": "2026-07-11",
+              "count": 2,
+              "observed_count": 2,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "shortness_of_breath",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "missing",
+            "previous_day": {
+              "date": "2026-07-11",
+              "count": 1,
+              "observed_count": 1,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "total_symptomatic",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "missing",
+            "previous_day": {
+              "date": "2026-07-11",
+              "count": 4,
+              "observed_count": 4,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "ili",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "missing",
+            "previous_day": {
+              "date": "2026-07-11",
+              "count": 0,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "COVID19",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-07-11",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 0,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_A",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-07-11",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 0,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_B",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-07-11",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 0,
+              "percent_change": null
+            }
+          }
+        ],
+        "quality": {
+          "symptom_feed": {
+            "status": "missing",
+            "reason": "Simulated feed outage; count is unknown."
+          },
+          "laboratory_feed": {
+            "status": "complete",
+            "reason": "Simulated independent day-five reconciliation confirms all finalized collected-result items for this date. Untested patients and uncollected orders are not negative specimens."
+          },
+          "observed_encounters": 0,
+          "observed_patients": 0,
+          "patients_with_complete_assessment": 0,
+          "patients_with_incomplete_assessment": 0,
+          "ili_insufficient_patients": 0
+        }
+      },
+      "matched": true
+    },
+    {
+      "query": {
+        "start_date": "2026-11-20",
+        "end_date": "2026-11-20",
+        "as_of": "2026-12-06T00:00:00+08:00"
+      },
+      "source": {
+        "encounters": [
+          {
+            "encounter_id": "SYN-SW-E0025",
+            "patient_id": "SYN-SW-P0025",
+            "visited_at": "2026-11-20T16:34:00+08:00",
+            "visit_type": "emergency"
+          },
+          {
+            "encounter_id": "SYN-SW-E0060",
+            "patient_id": "SYN-SW-P0060",
+            "visited_at": "2026-11-20T10:30:00+08:00",
+            "visit_type": "inpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0499",
+            "patient_id": "SYN-SW-P0499",
+            "visited_at": "2026-11-20T09:12:00+08:00",
+            "visit_type": "inpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0625",
+            "patient_id": "SYN-SW-P0025",
+            "visited_at": "2026-11-20T20:34:00+08:00",
+            "visit_type": "emergency"
+          },
+          {
+            "encounter_id": "SYN-SW-E0702",
+            "patient_id": "SYN-SW-P0494",
+            "visited_at": "2026-11-20T18:24:00+08:00",
+            "visit_type": "emergency"
+          },
+          {
+            "encounter_id": "SYN-SW-E0707",
+            "patient_id": "SYN-SW-P0077",
+            "visited_at": "2026-11-20T15:37:00+08:00",
+            "visit_type": "outpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0755",
+            "patient_id": "SYN-SW-P0307",
+            "visited_at": "2026-11-20T19:35:00+08:00",
+            "visit_type": "outpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0788",
+            "patient_id": "SYN-SW-P0467",
+            "visited_at": "2026-11-20T12:27:00+08:00",
+            "visit_type": "outpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0796",
+            "patient_id": "SYN-SW-P0254",
+            "visited_at": "2026-11-20T13:20:00+08:00",
+            "visit_type": "outpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0899",
+            "patient_id": "SYN-SW-P0528",
+            "visited_at": "2026-11-20T11:15:00+08:00",
+            "visit_type": "outpatient"
+          }
+        ],
+        "qualifying_fever_observations": [
+          {
+            "symptom_record_id": "SYN-SW-S03235",
+            "encounter_id": "SYN-SW-E0499",
+            "patient_id": "SYN-SW-P0499",
+            "observed_at": "2026-11-20T09:22:00+08:00"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S04096",
+            "encounter_id": "SYN-SW-E0625",
+            "patient_id": "SYN-SW-P0025",
+            "observed_at": "2026-11-20T20:44:00+08:00"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S04642",
+            "encounter_id": "SYN-SW-E0707",
+            "patient_id": "SYN-SW-P0077",
+            "observed_at": "2026-11-20T15:47:00+08:00"
+          }
+        ],
+        "qualifying_symptom_observations": [
+          {
+            "symptom_record_id": "SYN-SW-S00160",
+            "encounter_id": "SYN-SW-E0025",
+            "patient_id": "SYN-SW-P0025",
+            "symptom_id": "fatigue"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03235",
+            "encounter_id": "SYN-SW-E0499",
+            "patient_id": "SYN-SW-P0499",
+            "symptom_id": "fever"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03236",
+            "encounter_id": "SYN-SW-E0499",
+            "patient_id": "SYN-SW-P0499",
+            "symptom_id": "cough"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03239",
+            "encounter_id": "SYN-SW-E0499",
+            "patient_id": "SYN-SW-P0499",
+            "symptom_id": "headache"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03240",
+            "encounter_id": "SYN-SW-E0499",
+            "patient_id": "SYN-SW-P0499",
+            "symptom_id": "fatigue"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S04096",
+            "encounter_id": "SYN-SW-E0625",
+            "patient_id": "SYN-SW-P0025",
+            "symptom_id": "fever"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S04097",
+            "encounter_id": "SYN-SW-E0625",
+            "patient_id": "SYN-SW-P0025",
+            "symptom_id": "cough"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S04102",
+            "encounter_id": "SYN-SW-E0625",
+            "patient_id": "SYN-SW-P0025",
+            "symptom_id": "shortness_of_breath"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S04613",
+            "encounter_id": "SYN-SW-E0702",
+            "patient_id": "SYN-SW-P0494",
+            "symptom_id": "shortness_of_breath"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S04642",
+            "encounter_id": "SYN-SW-E0707",
+            "patient_id": "SYN-SW-P0077",
+            "symptom_id": "fever"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S04962",
+            "encounter_id": "SYN-SW-E0755",
+            "patient_id": "SYN-SW-P0307",
+            "symptom_id": "fatigue"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S04963",
+            "encounter_id": "SYN-SW-E0755",
+            "patient_id": "SYN-SW-P0307",
+            "symptom_id": "shortness_of_breath"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S05168",
+            "encounter_id": "SYN-SW-E0788",
+            "patient_id": "SYN-SW-P0467",
+            "symptom_id": "cough"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S05169",
+            "encounter_id": "SYN-SW-E0788",
+            "patient_id": "SYN-SW-P0467",
+            "symptom_id": "sore_throat"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S05172",
+            "encounter_id": "SYN-SW-E0788",
+            "patient_id": "SYN-SW-P0467",
+            "symptom_id": "fatigue"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S05173",
+            "encounter_id": "SYN-SW-E0788",
+            "patient_id": "SYN-SW-P0467",
+            "symptom_id": "shortness_of_breath"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S05911",
+            "encounter_id": "SYN-SW-E0899",
+            "patient_id": "SYN-SW-P0528",
+            "symptom_id": "sore_throat"
+          }
+        ],
+        "patient_sets": {
+          "fever": [
+            "SYN-SW-P0025",
+            "SYN-SW-P0077",
+            "SYN-SW-P0499"
+          ],
+          "total_symptomatic": [
+            "SYN-SW-P0025",
+            "SYN-SW-P0077",
+            "SYN-SW-P0307",
+            "SYN-SW-P0467",
+            "SYN-SW-P0494",
+            "SYN-SW-P0499",
+            "SYN-SW-P0528"
+          ],
+          "COVID19": [
+            "SYN-SW-P0307",
+            "SYN-SW-P0467"
+          ],
+          "FLU_A": [
+            "SYN-SW-P0025",
+            "SYN-SW-P0060",
+            "SYN-SW-P0586"
+          ],
+          "FLU_B": [
+            "SYN-SW-P0060",
+            "SYN-SW-P0307",
+            "SYN-SW-P0499",
+            "SYN-SW-P0528"
+          ],
+          "cough": [
+            "SYN-SW-P0025",
+            "SYN-SW-P0467",
+            "SYN-SW-P0499"
+          ],
+          "sore_throat": [
+            "SYN-SW-P0467",
+            "SYN-SW-P0528"
+          ],
+          "runny_nose": [],
+          "headache": [
+            "SYN-SW-P0499"
+          ],
+          "fatigue": [
+            "SYN-SW-P0025",
+            "SYN-SW-P0307",
+            "SYN-SW-P0467",
+            "SYN-SW-P0499"
+          ],
+          "shortness_of_breath": [
+            "SYN-SW-P0025",
+            "SYN-SW-P0307",
+            "SYN-SW-P0467",
+            "SYN-SW-P0494"
+          ]
+        },
+        "laboratory_revision_evidence": [
+          {
+            "result_record_id": "SYN-SW-R00053-V2",
+            "result_id": "SYN-SW-R00053",
+            "patient_id": "SYN-SW-P0025",
+            "encounter_id": "SYN-SW-E0025",
+            "pathogen_id": "COVID19",
+            "revision": 2,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-20T17:19:00+08:00",
+            "resulted_at": "2026-11-21T05:19:00+08:00",
+            "available_at": "2026-11-21T07:19:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00054-V2",
+            "result_id": "SYN-SW-R00054",
+            "patient_id": "SYN-SW-P0025",
+            "encounter_id": "SYN-SW-E0025",
+            "pathogen_id": "FLU_A",
+            "revision": 2,
+            "status": "final",
+            "value": "positive",
+            "collected_at": "2026-11-20T17:19:00+08:00",
+            "resulted_at": "2026-11-21T05:19:00+08:00",
+            "available_at": "2026-11-21T07:19:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00055-V2",
+            "result_id": "SYN-SW-R00055",
+            "patient_id": "SYN-SW-P0025",
+            "encounter_id": "SYN-SW-E0025",
+            "pathogen_id": "FLU_B",
+            "revision": 2,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-20T17:19:00+08:00",
+            "resulted_at": "2026-11-21T05:19:00+08:00",
+            "available_at": "2026-11-21T07:19:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00121-V1",
+            "result_id": "SYN-SW-R00121",
+            "patient_id": "SYN-SW-P0060",
+            "encounter_id": "SYN-SW-E0060",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-20T11:15:00+08:00",
+            "resulted_at": "2026-11-21T23:15:00+08:00",
+            "available_at": "2026-11-21T23:15:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00122-V1",
+            "result_id": "SYN-SW-R00122",
+            "patient_id": "SYN-SW-P0060",
+            "encounter_id": "SYN-SW-E0060",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "positive",
+            "collected_at": "2026-11-20T11:15:00+08:00",
+            "resulted_at": "2026-11-21T23:15:00+08:00",
+            "available_at": "2026-11-21T23:15:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00123-V1",
+            "result_id": "SYN-SW-R00123",
+            "patient_id": "SYN-SW-P0060",
+            "encounter_id": "SYN-SW-E0060",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-20T11:15:00+08:00",
+            "resulted_at": "2026-11-21T23:15:00+08:00",
+            "available_at": "2026-11-21T23:15:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00123-V2",
+            "result_id": "SYN-SW-R00123",
+            "patient_id": "SYN-SW-P0060",
+            "encounter_id": "SYN-SW-E0060",
+            "pathogen_id": "FLU_B",
+            "revision": 2,
+            "status": "corrected",
+            "value": "positive",
+            "collected_at": "2026-11-20T11:15:00+08:00",
+            "resulted_at": "2026-11-22T19:15:00+08:00",
+            "available_at": "2026-11-22T23:15:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00946-V1",
+            "result_id": "SYN-SW-R00946",
+            "patient_id": "SYN-SW-P0499",
+            "encounter_id": "SYN-SW-E0499",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-20T09:57:00+08:00",
+            "resulted_at": "2026-11-22T21:57:00+08:00",
+            "available_at": "2026-11-22T21:57:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00947-V1",
+            "result_id": "SYN-SW-R00947",
+            "patient_id": "SYN-SW-P0499",
+            "encounter_id": "SYN-SW-E0499",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-20T09:57:00+08:00",
+            "resulted_at": "2026-11-22T21:57:00+08:00",
+            "available_at": "2026-11-22T21:57:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00948-V1",
+            "result_id": "SYN-SW-R00948",
+            "patient_id": "SYN-SW-P0499",
+            "encounter_id": "SYN-SW-E0499",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "positive",
+            "collected_at": "2026-11-20T09:57:00+08:00",
+            "resulted_at": "2026-11-22T21:57:00+08:00",
+            "available_at": "2026-11-22T21:57:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01176-V1",
+            "result_id": "SYN-SW-R01176",
+            "patient_id": "SYN-SW-P0025",
+            "encounter_id": "SYN-SW-E0625",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-20T21:19:00+08:00",
+            "resulted_at": "2026-11-20T23:19:00+08:00",
+            "available_at": "2026-11-21T07:19:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01314-V1",
+            "result_id": "SYN-SW-R01314",
+            "patient_id": "SYN-SW-P0494",
+            "encounter_id": "SYN-SW-E0702",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-20T19:09:00+08:00",
+            "resulted_at": "2026-11-22T07:09:00+08:00",
+            "available_at": "2026-11-22T15:09:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01315-V1",
+            "result_id": "SYN-SW-R01315",
+            "patient_id": "SYN-SW-P0494",
+            "encounter_id": "SYN-SW-E0702",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-20T19:09:00+08:00",
+            "resulted_at": "2026-11-22T07:09:00+08:00",
+            "available_at": "2026-11-22T15:09:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01316-V1",
+            "result_id": "SYN-SW-R01316",
+            "patient_id": "SYN-SW-P0494",
+            "encounter_id": "SYN-SW-E0702",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-20T19:09:00+08:00",
+            "resulted_at": "2026-11-22T07:09:00+08:00",
+            "available_at": "2026-11-22T15:09:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01425-V1",
+            "result_id": "SYN-SW-R01425",
+            "patient_id": "SYN-SW-P0307",
+            "encounter_id": "SYN-SW-E0755",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "positive",
+            "collected_at": "2026-11-20T20:20:00+08:00",
+            "resulted_at": "2026-11-23T08:20:00+08:00",
+            "available_at": "2026-11-23T16:20:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01426-V1",
+            "result_id": "SYN-SW-R01426",
+            "patient_id": "SYN-SW-P0307",
+            "encounter_id": "SYN-SW-E0755",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-20T20:20:00+08:00",
+            "resulted_at": "2026-11-23T08:20:00+08:00",
+            "available_at": "2026-11-23T16:20:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01427-V1",
+            "result_id": "SYN-SW-R01427",
+            "patient_id": "SYN-SW-P0307",
+            "encounter_id": "SYN-SW-E0755",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "positive",
+            "collected_at": "2026-11-20T20:20:00+08:00",
+            "resulted_at": "2026-11-23T08:20:00+08:00",
+            "available_at": "2026-11-23T16:20:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01490-V1",
+            "result_id": "SYN-SW-R01490",
+            "patient_id": "SYN-SW-P0467",
+            "encounter_id": "SYN-SW-E0788",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "positive",
+            "collected_at": "2026-11-20T13:12:00+08:00",
+            "resulted_at": "2026-11-20T15:12:00+08:00",
+            "available_at": "2026-11-20T17:12:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01491-V1",
+            "result_id": "SYN-SW-R01491",
+            "patient_id": "SYN-SW-P0467",
+            "encounter_id": "SYN-SW-E0788",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-20T13:12:00+08:00",
+            "resulted_at": "2026-11-20T15:12:00+08:00",
+            "available_at": "2026-11-20T17:12:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01492-V1",
+            "result_id": "SYN-SW-R01492",
+            "patient_id": "SYN-SW-P0467",
+            "encounter_id": "SYN-SW-E0788",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-20T13:12:00+08:00",
+            "resulted_at": "2026-11-20T15:12:00+08:00",
+            "available_at": "2026-11-20T17:12:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01534-V1",
+            "result_id": "SYN-SW-R01534",
+            "patient_id": "SYN-SW-P0586",
+            "encounter_id": "SYN-SW-E0806",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-20T15:40:00+08:00",
+            "resulted_at": "2026-11-20T17:40:00+08:00",
+            "available_at": "2026-11-20T19:40:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01535-V1",
+            "result_id": "SYN-SW-R01535",
+            "patient_id": "SYN-SW-P0586",
+            "encounter_id": "SYN-SW-E0806",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "positive",
+            "collected_at": "2026-11-20T15:40:00+08:00",
+            "resulted_at": "2026-11-20T17:40:00+08:00",
+            "available_at": "2026-11-20T19:40:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01536-V1",
+            "result_id": "SYN-SW-R01536",
+            "patient_id": "SYN-SW-P0586",
+            "encounter_id": "SYN-SW-E0806",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-20T15:40:00+08:00",
+            "resulted_at": "2026-11-20T17:40:00+08:00",
+            "available_at": "2026-11-20T19:40:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01703-V1",
+            "result_id": "SYN-SW-R01703",
+            "patient_id": "SYN-SW-P0528",
+            "encounter_id": "SYN-SW-E0899",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "indeterminate",
+            "collected_at": "2026-11-20T12:00:00+08:00",
+            "resulted_at": "2026-11-21T00:00:00+08:00",
+            "available_at": "2026-11-21T00:00:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01704-V1",
+            "result_id": "SYN-SW-R01704",
+            "patient_id": "SYN-SW-P0528",
+            "encounter_id": "SYN-SW-E0899",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-20T12:00:00+08:00",
+            "resulted_at": "2026-11-21T00:00:00+08:00",
+            "available_at": "2026-11-21T00:00:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01705-V1",
+            "result_id": "SYN-SW-R01705",
+            "patient_id": "SYN-SW-P0528",
+            "encounter_id": "SYN-SW-E0899",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "positive",
+            "collected_at": "2026-11-20T12:00:00+08:00",
+            "resulted_at": "2026-11-21T00:00:00+08:00",
+            "available_at": "2026-11-21T00:00:00+08:00",
+            "visible_at_as_of": true
+          }
+        ]
+      },
+      "api_snapshot": {
+        "date": "2026-11-20",
+        "metrics": [
+          {
+            "metric_id": "fever",
+            "count": null,
+            "observed_count": 3,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-11-19",
+              "count": 0,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "cough",
+            "count": null,
+            "observed_count": 3,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-11-19",
+              "count": 0,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "sore_throat",
+            "count": null,
+            "observed_count": 2,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-11-19",
+              "count": 1,
+              "observed_count": 1,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "runny_nose",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-11-19",
+              "count": 1,
+              "observed_count": 1,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "headache",
+            "count": null,
+            "observed_count": 1,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-11-19",
+              "count": 0,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "fatigue",
+            "count": null,
+            "observed_count": 4,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-11-19",
+              "count": 0,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "shortness_of_breath",
+            "count": null,
+            "observed_count": 4,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-11-19",
+              "count": 0,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "total_symptomatic",
+            "count": null,
+            "observed_count": 7,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-11-19",
+              "count": 2,
+              "observed_count": 2,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "ili",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-11-19",
+              "count": 0,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "COVID19",
+            "count": 2,
+            "observed_count": 2,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-11-19",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 2,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_A",
+            "count": 3,
+            "observed_count": 3,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-11-19",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 3,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_B",
+            "count": 4,
+            "observed_count": 4,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-11-19",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": 3,
+              "percent_change": 300.0
+            }
+          }
+        ],
+        "quality": {
+          "symptom_feed": {
+            "status": "partial",
+            "reason": "Simulated incomplete feed; observed counts are partial."
+          },
+          "laboratory_feed": {
+            "status": "complete",
+            "reason": "Simulated independent day-five reconciliation confirms all finalized collected-result items for this date. Untested patients and uncollected orders are not negative specimens."
+          },
+          "observed_encounters": 10,
+          "observed_patients": 9,
+          "patients_with_complete_assessment": 5,
+          "patients_with_incomplete_assessment": 4,
+          "ili_insufficient_patients": 2
+        }
+      },
+      "matched": true
+    },
+    {
+      "query": {
+        "start_date": "2026-11-30",
+        "end_date": "2026-11-30",
+        "as_of": "2026-12-06T00:00:00+08:00"
+      },
+      "source": {
+        "encounters": [
+          {
+            "encounter_id": "SYN-SW-E0780",
+            "patient_id": "SYN-SW-P0054",
+            "visited_at": "2026-11-30T14:35:00+08:00",
+            "visit_type": "inpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0829",
+            "patient_id": "SYN-SW-P0451",
+            "visited_at": "2026-11-30T15:58:00+08:00",
+            "visit_type": "inpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0870",
+            "patient_id": "SYN-SW-P0060",
+            "visited_at": "2026-11-30T08:39:00+08:00",
+            "visit_type": "emergency"
+          },
+          {
+            "encounter_id": "SYN-SW-E0875",
+            "patient_id": "SYN-SW-P0559",
+            "visited_at": "2026-11-30T11:42:00+08:00",
+            "visit_type": "outpatient"
+          }
+        ],
+        "qualifying_fever_observations": [
+          {
+            "symptom_record_id": "SYN-SW-S05755",
+            "encounter_id": "SYN-SW-E0875",
+            "patient_id": "SYN-SW-P0559",
+            "observed_at": "2026-11-30T11:52:00+08:00"
+          }
+        ],
+        "qualifying_symptom_observations": [
+          {
+            "symptom_record_id": "SYN-SW-S05119",
+            "encounter_id": "SYN-SW-E0780",
+            "patient_id": "SYN-SW-P0054",
+            "symptom_id": "cough"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S05123",
+            "encounter_id": "SYN-SW-E0780",
+            "patient_id": "SYN-SW-P0054",
+            "symptom_id": "fatigue"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S05721",
+            "encounter_id": "SYN-SW-E0870",
+            "patient_id": "SYN-SW-P0060",
+            "symptom_id": "cough"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S05723",
+            "encounter_id": "SYN-SW-E0870",
+            "patient_id": "SYN-SW-P0060",
+            "symptom_id": "runny_nose"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S05725",
+            "encounter_id": "SYN-SW-E0870",
+            "patient_id": "SYN-SW-P0060",
+            "symptom_id": "fatigue"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S05755",
+            "encounter_id": "SYN-SW-E0875",
+            "patient_id": "SYN-SW-P0559",
+            "symptom_id": "fever"
+          }
+        ],
+        "patient_sets": {
+          "fever": [
+            "SYN-SW-P0559"
+          ],
+          "total_symptomatic": [
+            "SYN-SW-P0054",
+            "SYN-SW-P0060",
+            "SYN-SW-P0559"
+          ],
+          "COVID19": [],
+          "FLU_A": [],
+          "FLU_B": [],
+          "cough": [
+            "SYN-SW-P0054",
+            "SYN-SW-P0060"
+          ],
+          "sore_throat": [],
+          "runny_nose": [
+            "SYN-SW-P0060"
+          ],
+          "headache": [],
+          "fatigue": [
+            "SYN-SW-P0054",
+            "SYN-SW-P0060"
+          ],
+          "shortness_of_breath": []
+        },
+        "laboratory_revision_evidence": [
+          {
+            "result_record_id": "SYN-SW-R01335-V1",
+            "result_id": "SYN-SW-R01335",
+            "patient_id": "SYN-SW-P0212",
+            "encounter_id": "SYN-SW-E0714",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-30T11:21:00+08:00",
+            "resulted_at": "2026-11-30T13:21:00+08:00",
+            "available_at": "2026-11-30T15:21:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01472-V1",
+            "result_id": "SYN-SW-R01472",
+            "patient_id": "SYN-SW-P0054",
+            "encounter_id": "SYN-SW-E0780",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-30T15:20:00+08:00",
+            "resulted_at": "2026-12-03T03:20:00+08:00",
+            "available_at": "2026-12-03T05:20:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01473-V1",
+            "result_id": "SYN-SW-R01473",
+            "patient_id": "SYN-SW-P0054",
+            "encounter_id": "SYN-SW-E0780",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "indeterminate",
+            "collected_at": "2026-11-30T15:20:00+08:00",
+            "resulted_at": "2026-12-03T03:20:00+08:00",
+            "available_at": "2026-12-03T05:20:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01474-V1",
+            "result_id": "SYN-SW-R01474",
+            "patient_id": "SYN-SW-P0054",
+            "encounter_id": "SYN-SW-E0780",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-11-30T15:20:00+08:00",
+            "resulted_at": "2026-12-03T03:20:00+08:00",
+            "available_at": "2026-12-03T05:20:00+08:00",
+            "visible_at_as_of": true
+          }
+        ]
+      },
+      "api_snapshot": {
+        "date": "2026-11-30",
+        "metrics": [
+          {
+            "metric_id": "fever",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-11-29",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": 0,
+              "percent_change": 0.0
+            }
+          },
+          {
+            "metric_id": "cough",
+            "count": 2,
+            "observed_count": 2,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-11-29",
+              "count": 2,
+              "observed_count": 2,
+              "status": "available",
+              "delta": 0,
+              "percent_change": 0.0
+            }
+          },
+          {
+            "metric_id": "sore_throat",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-11-29",
+              "count": 2,
+              "observed_count": 2,
+              "status": "available",
+              "delta": -2,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "runny_nose",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-11-29",
+              "count": 2,
+              "observed_count": 2,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -50.0
+            }
+          },
+          {
+            "metric_id": "headache",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-11-29",
+              "count": 2,
+              "observed_count": 2,
+              "status": "available",
+              "delta": -2,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "fatigue",
+            "count": 2,
+            "observed_count": 2,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-11-29",
+              "count": 0,
+              "observed_count": 0,
+              "status": "zero_baseline",
+              "delta": 2,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "shortness_of_breath",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-11-29",
+              "count": 2,
+              "observed_count": 2,
+              "status": "available",
+              "delta": -2,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "total_symptomatic",
+            "count": 3,
+            "observed_count": 3,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-11-29",
+              "count": 5,
+              "observed_count": 5,
+              "status": "available",
+              "delta": -2,
+              "percent_change": -40.0
+            }
+          },
+          {
+            "metric_id": "ili",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-11-29",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "COVID19",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-11-29",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "FLU_A",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-11-29",
+              "count": 2,
+              "observed_count": 2,
+              "status": "available",
+              "delta": -2,
+              "percent_change": -100.0
+            }
+          },
+          {
+            "metric_id": "FLU_B",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-11-29",
+              "count": 1,
+              "observed_count": 1,
+              "status": "available",
+              "delta": -1,
+              "percent_change": -100.0
+            }
+          }
+        ],
+        "quality": {
+          "symptom_feed": {
+            "status": "complete",
+            "reason": "Complete synthetic feed (zero encounters is valid)."
+          },
+          "laboratory_feed": {
+            "status": "complete",
+            "reason": "Simulated independent day-five reconciliation confirms all finalized collected-result items for this date. Untested patients and uncollected orders are not negative specimens."
+          },
+          "observed_encounters": 4,
+          "observed_patients": 4,
+          "patients_with_complete_assessment": 4,
+          "patients_with_incomplete_assessment": 0,
+          "ili_insufficient_patients": 2
+        }
+      },
+      "matched": true
+    },
+    {
+      "query": {
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-01",
+        "as_of": "2026-06-05T06:32:59+08:00"
+      },
+      "source": {
+        "encounters": [
+          {
+            "encounter_id": "SYN-SW-E0001",
+            "patient_id": "SYN-SW-P0001",
+            "visited_at": "2026-06-01T09:48:00+08:00",
+            "visit_type": "inpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0137",
+            "patient_id": "SYN-SW-P0137",
+            "visited_at": "2026-06-01T09:07:00+08:00",
+            "visit_type": "emergency"
+          },
+          {
+            "encounter_id": "SYN-SW-E0566",
+            "patient_id": "SYN-SW-P0566",
+            "visited_at": "2026-06-01T16:23:00+08:00",
+            "visit_type": "outpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0601",
+            "patient_id": "SYN-SW-P0001",
+            "visited_at": "2026-06-01T13:48:00+08:00",
+            "visit_type": "emergency"
+          }
+        ],
+        "qualifying_fever_observations": [
+          {
+            "symptom_record_id": "SYN-SW-S00001",
+            "encounter_id": "SYN-SW-E0001",
+            "patient_id": "SYN-SW-P0001",
+            "observed_at": "2026-06-01T09:58:00+08:00"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S00897",
+            "encounter_id": "SYN-SW-E0137",
+            "patient_id": "SYN-SW-P0137",
+            "observed_at": "2026-06-01T09:17:00+08:00"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03928",
+            "encounter_id": "SYN-SW-E0601",
+            "patient_id": "SYN-SW-P0001",
+            "observed_at": "2026-06-01T13:58:00+08:00"
+          }
+        ],
+        "qualifying_symptom_observations": [
+          {
+            "symptom_record_id": "SYN-SW-S00001",
+            "encounter_id": "SYN-SW-E0001",
+            "patient_id": "SYN-SW-P0001",
+            "symptom_id": "fever"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S00002",
+            "encounter_id": "SYN-SW-E0001",
+            "patient_id": "SYN-SW-P0001",
+            "symptom_id": "cough"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S00897",
+            "encounter_id": "SYN-SW-E0137",
+            "patient_id": "SYN-SW-P0137",
+            "symptom_id": "fever"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03686",
+            "encounter_id": "SYN-SW-E0566",
+            "patient_id": "SYN-SW-P0566",
+            "symptom_id": "runny_nose"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03928",
+            "encounter_id": "SYN-SW-E0601",
+            "patient_id": "SYN-SW-P0001",
+            "symptom_id": "fever"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03929",
+            "encounter_id": "SYN-SW-E0601",
+            "patient_id": "SYN-SW-P0001",
+            "symptom_id": "cough"
+          }
+        ],
+        "patient_sets": {
+          "fever": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137"
+          ],
+          "total_symptomatic": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137",
+            "SYN-SW-P0566"
+          ],
+          "COVID19": [],
+          "FLU_A": [],
+          "FLU_B": [],
+          "cough": [
+            "SYN-SW-P0001"
+          ],
+          "sore_throat": [],
+          "runny_nose": [
+            "SYN-SW-P0566"
+          ],
+          "headache": [],
+          "fatigue": [],
+          "shortness_of_breath": []
+        },
+        "laboratory_revision_evidence": [
+          {
+            "result_record_id": "SYN-SW-R00001-V1",
+            "result_id": "SYN-SW-R00001",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0001",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T10:33:00+08:00",
+            "resulted_at": "2026-06-03T22:33:00+08:00",
+            "available_at": "2026-06-04T06:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00001-V2",
+            "result_id": "SYN-SW-R00001",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0001",
+            "pathogen_id": "COVID19",
+            "revision": 2,
+            "status": "corrected",
+            "value": "positive",
+            "collected_at": "2026-06-01T10:33:00+08:00",
+            "resulted_at": "2026-06-05T02:33:00+08:00",
+            "available_at": "2026-06-05T06:33:00+08:00",
+            "visible_at_as_of": false
+          },
+          {
+            "result_record_id": "SYN-SW-R00002-V1",
+            "result_id": "SYN-SW-R00002",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0001",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T10:33:00+08:00",
+            "resulted_at": "2026-06-03T22:33:00+08:00",
+            "available_at": "2026-06-04T06:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00003-V1",
+            "result_id": "SYN-SW-R00003",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0001",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T10:33:00+08:00",
+            "resulted_at": "2026-06-03T22:33:00+08:00",
+            "available_at": "2026-06-04T06:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01130-V1",
+            "result_id": "SYN-SW-R01130",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0601",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T14:33:00+08:00",
+            "resulted_at": "2026-06-04T02:33:00+08:00",
+            "available_at": "2026-06-04T10:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01131-V1",
+            "result_id": "SYN-SW-R01131",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0601",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T14:33:00+08:00",
+            "resulted_at": "2026-06-04T02:33:00+08:00",
+            "available_at": "2026-06-04T10:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01132-V1",
+            "result_id": "SYN-SW-R01132",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0601",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T14:33:00+08:00",
+            "resulted_at": "2026-06-04T02:33:00+08:00",
+            "available_at": "2026-06-04T10:33:00+08:00",
+            "visible_at_as_of": true
+          }
+        ]
+      },
+      "api_snapshot": {
+        "date": "2026-06-01",
+        "metrics": [
+          {
+            "metric_id": "fever",
+            "count": 2,
+            "observed_count": 2,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "cough",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "sore_throat",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "runny_nose",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "headache",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "fatigue",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "shortness_of_breath",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "total_symptomatic",
+            "count": 3,
+            "observed_count": 3,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "ili",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "COVID19",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_A",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_B",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          }
+        ],
+        "quality": {
+          "symptom_feed": {
+            "status": "complete",
+            "reason": "Complete synthetic feed (zero encounters is valid)."
+          },
+          "laboratory_feed": {
+            "status": "partial",
+            "reason": "Simulated initial batch received; reconciliation is incomplete."
+          },
+          "observed_encounters": 4,
+          "observed_patients": 3,
+          "patients_with_complete_assessment": 2,
+          "patients_with_incomplete_assessment": 1,
+          "ili_insufficient_patients": 0
+        }
+      },
+      "matched": true
+    },
+    {
+      "query": {
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-01",
+        "as_of": "2026-06-05T06:33:00+08:00"
+      },
+      "source": {
+        "encounters": [
+          {
+            "encounter_id": "SYN-SW-E0001",
+            "patient_id": "SYN-SW-P0001",
+            "visited_at": "2026-06-01T09:48:00+08:00",
+            "visit_type": "inpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0137",
+            "patient_id": "SYN-SW-P0137",
+            "visited_at": "2026-06-01T09:07:00+08:00",
+            "visit_type": "emergency"
+          },
+          {
+            "encounter_id": "SYN-SW-E0566",
+            "patient_id": "SYN-SW-P0566",
+            "visited_at": "2026-06-01T16:23:00+08:00",
+            "visit_type": "outpatient"
+          },
+          {
+            "encounter_id": "SYN-SW-E0601",
+            "patient_id": "SYN-SW-P0001",
+            "visited_at": "2026-06-01T13:48:00+08:00",
+            "visit_type": "emergency"
+          }
+        ],
+        "qualifying_fever_observations": [
+          {
+            "symptom_record_id": "SYN-SW-S00001",
+            "encounter_id": "SYN-SW-E0001",
+            "patient_id": "SYN-SW-P0001",
+            "observed_at": "2026-06-01T09:58:00+08:00"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S00897",
+            "encounter_id": "SYN-SW-E0137",
+            "patient_id": "SYN-SW-P0137",
+            "observed_at": "2026-06-01T09:17:00+08:00"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03928",
+            "encounter_id": "SYN-SW-E0601",
+            "patient_id": "SYN-SW-P0001",
+            "observed_at": "2026-06-01T13:58:00+08:00"
+          }
+        ],
+        "qualifying_symptom_observations": [
+          {
+            "symptom_record_id": "SYN-SW-S00001",
+            "encounter_id": "SYN-SW-E0001",
+            "patient_id": "SYN-SW-P0001",
+            "symptom_id": "fever"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S00002",
+            "encounter_id": "SYN-SW-E0001",
+            "patient_id": "SYN-SW-P0001",
+            "symptom_id": "cough"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S00897",
+            "encounter_id": "SYN-SW-E0137",
+            "patient_id": "SYN-SW-P0137",
+            "symptom_id": "fever"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03686",
+            "encounter_id": "SYN-SW-E0566",
+            "patient_id": "SYN-SW-P0566",
+            "symptom_id": "runny_nose"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03928",
+            "encounter_id": "SYN-SW-E0601",
+            "patient_id": "SYN-SW-P0001",
+            "symptom_id": "fever"
+          },
+          {
+            "symptom_record_id": "SYN-SW-S03929",
+            "encounter_id": "SYN-SW-E0601",
+            "patient_id": "SYN-SW-P0001",
+            "symptom_id": "cough"
+          }
+        ],
+        "patient_sets": {
+          "fever": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137"
+          ],
+          "total_symptomatic": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137",
+            "SYN-SW-P0566"
+          ],
+          "COVID19": [
+            "SYN-SW-P0001"
+          ],
+          "FLU_A": [],
+          "FLU_B": [],
+          "cough": [
+            "SYN-SW-P0001"
+          ],
+          "sore_throat": [],
+          "runny_nose": [
+            "SYN-SW-P0566"
+          ],
+          "headache": [],
+          "fatigue": [],
+          "shortness_of_breath": []
+        },
+        "laboratory_revision_evidence": [
+          {
+            "result_record_id": "SYN-SW-R00001-V1",
+            "result_id": "SYN-SW-R00001",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0001",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T10:33:00+08:00",
+            "resulted_at": "2026-06-03T22:33:00+08:00",
+            "available_at": "2026-06-04T06:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00001-V2",
+            "result_id": "SYN-SW-R00001",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0001",
+            "pathogen_id": "COVID19",
+            "revision": 2,
+            "status": "corrected",
+            "value": "positive",
+            "collected_at": "2026-06-01T10:33:00+08:00",
+            "resulted_at": "2026-06-05T02:33:00+08:00",
+            "available_at": "2026-06-05T06:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00002-V1",
+            "result_id": "SYN-SW-R00002",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0001",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T10:33:00+08:00",
+            "resulted_at": "2026-06-03T22:33:00+08:00",
+            "available_at": "2026-06-04T06:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R00003-V1",
+            "result_id": "SYN-SW-R00003",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0001",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T10:33:00+08:00",
+            "resulted_at": "2026-06-03T22:33:00+08:00",
+            "available_at": "2026-06-04T06:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01130-V1",
+            "result_id": "SYN-SW-R01130",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0601",
+            "pathogen_id": "COVID19",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T14:33:00+08:00",
+            "resulted_at": "2026-06-04T02:33:00+08:00",
+            "available_at": "2026-06-04T10:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01131-V1",
+            "result_id": "SYN-SW-R01131",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0601",
+            "pathogen_id": "FLU_A",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T14:33:00+08:00",
+            "resulted_at": "2026-06-04T02:33:00+08:00",
+            "available_at": "2026-06-04T10:33:00+08:00",
+            "visible_at_as_of": true
+          },
+          {
+            "result_record_id": "SYN-SW-R01132-V1",
+            "result_id": "SYN-SW-R01132",
+            "patient_id": "SYN-SW-P0001",
+            "encounter_id": "SYN-SW-E0601",
+            "pathogen_id": "FLU_B",
+            "revision": 1,
+            "status": "final",
+            "value": "negative",
+            "collected_at": "2026-06-01T14:33:00+08:00",
+            "resulted_at": "2026-06-04T02:33:00+08:00",
+            "available_at": "2026-06-04T10:33:00+08:00",
+            "visible_at_as_of": true
+          }
+        ]
+      },
+      "api_snapshot": {
+        "date": "2026-06-01",
+        "metrics": [
+          {
+            "metric_id": "fever",
+            "count": 2,
+            "observed_count": 2,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "cough",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "sore_throat",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "runny_nose",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "headache",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "fatigue",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "shortness_of_breath",
+            "count": 0,
+            "observed_count": 0,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "total_symptomatic",
+            "count": 3,
+            "observed_count": 3,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "ili",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "COVID19",
+            "count": null,
+            "observed_count": 1,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_A",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          {
+            "metric_id": "FLU_B",
+            "count": null,
+            "observed_count": 0,
+            "coverage": "partial",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          }
+        ],
+        "quality": {
+          "symptom_feed": {
+            "status": "complete",
+            "reason": "Complete synthetic feed (zero encounters is valid)."
+          },
+          "laboratory_feed": {
+            "status": "partial",
+            "reason": "Simulated initial batch received; reconciliation is incomplete."
+          },
+          "observed_encounters": 4,
+          "observed_patients": 3,
+          "patients_with_complete_assessment": 2,
+          "patients_with_incomplete_assessment": 1,
+          "ili_insufficient_patients": 0
+        }
+      },
+      "matched": true
+    }
+  ]
+}

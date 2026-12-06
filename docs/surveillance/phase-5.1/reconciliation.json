@@ -1,0 +1,2631 @@
+{
+  "synthetic": true,
+  "all_calendar_days_checked": 183,
+  "patient_and_rate_series_checked": 5,
+  "pathogens_checked": 3,
+  "method": "Independent raw JSON joins, literal symptom/ILI checks, latest-visible revisions and coverage lookup.",
+  "passed": true,
+  "examples": [
+    {
+      "analysis": {
+        "date": "2026-06-01",
+        "weekday": "Monday",
+        "as_of": "2026-12-06T00:00:00+08:00",
+        "symptom_coverage": "complete",
+        "laboratory_coverage": "complete",
+        "visit_patients": {
+          "value": 3,
+          "observed_count": 3,
+          "coverage": "complete"
+        },
+        "encounters": {
+          "value": 4,
+          "observed_count": 4,
+          "coverage": "complete"
+        },
+        "ili_insufficient_encounter_patients_observed": 0,
+        "symptoms": {
+          "fever": {
+            "patients": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 3,
+              "observed_count": 3,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.6666666666666666,
+              "numerator": 2,
+              "denominator": 3,
+              "observed_numerator": 2,
+              "observed_denominator": 3,
+              "missing_reason": null
+            }
+          },
+          "cough": {
+            "patients": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 3,
+              "observed_count": 3,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.3333333333333333,
+              "numerator": 1,
+              "denominator": 3,
+              "observed_numerator": 1,
+              "observed_denominator": 3,
+              "missing_reason": null
+            }
+          },
+          "sore_throat": {
+            "patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 3,
+              "observed_count": 3,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.0,
+              "numerator": 0,
+              "denominator": 3,
+              "observed_numerator": 0,
+              "observed_denominator": 3,
+              "missing_reason": null
+            }
+          },
+          "runny_nose": {
+            "patients": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.5,
+              "numerator": 1,
+              "denominator": 2,
+              "observed_numerator": 1,
+              "observed_denominator": 2,
+              "missing_reason": null
+            }
+          },
+          "ili": {
+            "patients": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 3,
+              "observed_count": 3,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.3333333333333333,
+              "numerator": 1,
+              "denominator": 3,
+              "observed_numerator": 1,
+              "observed_denominator": 3,
+              "missing_reason": null
+            }
+          }
+        },
+        "laboratory": {
+          "COVID19": {
+            "positive_patients": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": 0.5,
+              "numerator": 1,
+              "denominator": 2,
+              "observed_numerator": 1,
+              "observed_denominator": 2,
+              "missing_reason": null
+            }
+          },
+          "FLU_A": {
+            "positive_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": 0.0,
+              "numerator": 0,
+              "denominator": 2,
+              "observed_numerator": 0,
+              "observed_denominator": 2,
+              "missing_reason": null
+            }
+          },
+          "FLU_B": {
+            "positive_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": 0.0,
+              "numerator": 0,
+              "denominator": 2,
+              "observed_numerator": 0,
+              "observed_denominator": 2,
+              "missing_reason": null
+            }
+          }
+        },
+        "unique_collected_specimens": {
+          "value": 2,
+          "observed_count": 2,
+          "coverage": "complete"
+        }
+      },
+      "source_evidence": {
+        "date": "2026-06-01",
+        "as_of": "2026-12-06T00:00:00+08:00",
+        "encounter_ids": [
+          "SYN-SW-E0001",
+          "SYN-SW-E0137",
+          "SYN-SW-E0566",
+          "SYN-SW-E0601"
+        ],
+        "visit_patient_ids": [
+          "SYN-SW-P0001",
+          "SYN-SW-P0137",
+          "SYN-SW-P0566"
+        ],
+        "symptom_patient_ids": {
+          "fever": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137"
+          ],
+          "cough": [
+            "SYN-SW-P0001"
+          ],
+          "sore_throat": [],
+          "runny_nose": [
+            "SYN-SW-P0566"
+          ],
+          "ili": [
+            "SYN-SW-P0001"
+          ]
+        },
+        "evaluated_patient_ids": {
+          "fever": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137",
+            "SYN-SW-P0566"
+          ],
+          "cough": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137",
+            "SYN-SW-P0566"
+          ],
+          "sore_throat": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137",
+            "SYN-SW-P0566"
+          ],
+          "runny_nose": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0566"
+          ],
+          "ili": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137",
+            "SYN-SW-P0566"
+          ]
+        },
+        "laboratory": {
+          "COVID19": {
+            "positive_patient_ids": [
+              "SYN-SW-P0001"
+            ],
+            "collected_items": 2,
+            "definitive_items": 2,
+            "positive_items": 1,
+            "selected_result_record_ids": [
+              "SYN-SW-R00001-V2",
+              "SYN-SW-R01130-V1"
+            ]
+          },
+          "FLU_A": {
+            "positive_patient_ids": [],
+            "collected_items": 2,
+            "definitive_items": 2,
+            "positive_items": 0,
+            "selected_result_record_ids": [
+              "SYN-SW-R00002-V1",
+              "SYN-SW-R01131-V1"
+            ]
+          },
+          "FLU_B": {
+            "positive_patient_ids": [],
+            "collected_items": 2,
+            "definitive_items": 2,
+            "positive_items": 0,
+            "selected_result_record_ids": [
+              "SYN-SW-R00003-V1",
+              "SYN-SW-R01132-V1"
+            ]
+          }
+        },
+        "symptom_coverage": "complete",
+        "laboratory_coverage": "complete"
+      }
+    },
+    {
+      "analysis": {
+        "date": "2026-06-15",
+        "weekday": "Monday",
+        "as_of": "2026-12-06T00:00:00+08:00",
+        "symptom_coverage": "complete",
+        "laboratory_coverage": "complete",
+        "visit_patients": {
+          "value": 0,
+          "observed_count": 0,
+          "coverage": "complete"
+        },
+        "encounters": {
+          "value": 0,
+          "observed_count": 0,
+          "coverage": "complete"
+        },
+        "ili_insufficient_encounter_patients_observed": 0,
+        "symptoms": {
+          "fever": {
+            "patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "zero_denominator"
+            }
+          },
+          "cough": {
+            "patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "zero_denominator"
+            }
+          },
+          "sore_throat": {
+            "patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "zero_denominator"
+            }
+          },
+          "runny_nose": {
+            "patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "zero_denominator"
+            }
+          },
+          "ili": {
+            "patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "zero_denominator"
+            }
+          }
+        },
+        "laboratory": {
+          "COVID19": {
+            "positive_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "zero_denominator"
+            }
+          },
+          "FLU_A": {
+            "positive_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "zero_denominator"
+            }
+          },
+          "FLU_B": {
+            "positive_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "zero_denominator"
+            }
+          }
+        },
+        "unique_collected_specimens": {
+          "value": 0,
+          "observed_count": 0,
+          "coverage": "complete"
+        }
+      },
+      "source_evidence": {
+        "date": "2026-06-15",
+        "as_of": "2026-12-06T00:00:00+08:00",
+        "encounter_ids": [],
+        "visit_patient_ids": [],
+        "symptom_patient_ids": {
+          "fever": [],
+          "cough": [],
+          "sore_throat": [],
+          "runny_nose": [],
+          "ili": []
+        },
+        "evaluated_patient_ids": {
+          "fever": [],
+          "cough": [],
+          "sore_throat": [],
+          "runny_nose": [],
+          "ili": []
+        },
+        "laboratory": {
+          "COVID19": {
+            "positive_patient_ids": [],
+            "collected_items": 0,
+            "definitive_items": 0,
+            "positive_items": 0,
+            "selected_result_record_ids": []
+          },
+          "FLU_A": {
+            "positive_patient_ids": [],
+            "collected_items": 0,
+            "definitive_items": 0,
+            "positive_items": 0,
+            "selected_result_record_ids": []
+          },
+          "FLU_B": {
+            "positive_patient_ids": [],
+            "collected_items": 0,
+            "definitive_items": 0,
+            "positive_items": 0,
+            "selected_result_record_ids": []
+          }
+        },
+        "symptom_coverage": "complete",
+        "laboratory_coverage": "complete"
+      }
+    },
+    {
+      "analysis": {
+        "date": "2026-07-12",
+        "weekday": "Sunday",
+        "as_of": "2026-12-06T00:00:00+08:00",
+        "symptom_coverage": "missing",
+        "laboratory_coverage": "complete",
+        "visit_patients": {
+          "value": null,
+          "observed_count": 0,
+          "coverage": "missing"
+        },
+        "encounters": {
+          "value": null,
+          "observed_count": 0,
+          "coverage": "missing"
+        },
+        "ili_insufficient_encounter_patients_observed": 0,
+        "symptoms": {
+          "fever": {
+            "patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "missing"
+            },
+            "evaluated_patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "missing"
+            },
+            "rate": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "incomplete_coverage"
+            }
+          },
+          "cough": {
+            "patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "missing"
+            },
+            "evaluated_patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "missing"
+            },
+            "rate": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "incomplete_coverage"
+            }
+          },
+          "sore_throat": {
+            "patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "missing"
+            },
+            "evaluated_patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "missing"
+            },
+            "rate": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "incomplete_coverage"
+            }
+          },
+          "runny_nose": {
+            "patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "missing"
+            },
+            "evaluated_patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "missing"
+            },
+            "rate": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "incomplete_coverage"
+            }
+          },
+          "ili": {
+            "patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "missing"
+            },
+            "evaluated_patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "missing"
+            },
+            "rate": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "incomplete_coverage"
+            }
+          }
+        },
+        "laboratory": {
+          "COVID19": {
+            "positive_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "zero_denominator"
+            }
+          },
+          "FLU_A": {
+            "positive_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "zero_denominator"
+            }
+          },
+          "FLU_B": {
+            "positive_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "zero_denominator"
+            }
+          }
+        },
+        "unique_collected_specimens": {
+          "value": 0,
+          "observed_count": 0,
+          "coverage": "complete"
+        }
+      },
+      "source_evidence": {
+        "date": "2026-07-12",
+        "as_of": "2026-12-06T00:00:00+08:00",
+        "encounter_ids": [],
+        "visit_patient_ids": [],
+        "symptom_patient_ids": {
+          "fever": [],
+          "cough": [],
+          "sore_throat": [],
+          "runny_nose": [],
+          "ili": []
+        },
+        "evaluated_patient_ids": {
+          "fever": [],
+          "cough": [],
+          "sore_throat": [],
+          "runny_nose": [],
+          "ili": []
+        },
+        "laboratory": {
+          "COVID19": {
+            "positive_patient_ids": [],
+            "collected_items": 0,
+            "definitive_items": 0,
+            "positive_items": 0,
+            "selected_result_record_ids": []
+          },
+          "FLU_A": {
+            "positive_patient_ids": [],
+            "collected_items": 0,
+            "definitive_items": 0,
+            "positive_items": 0,
+            "selected_result_record_ids": []
+          },
+          "FLU_B": {
+            "positive_patient_ids": [],
+            "collected_items": 0,
+            "definitive_items": 0,
+            "positive_items": 0,
+            "selected_result_record_ids": []
+          }
+        },
+        "symptom_coverage": "missing",
+        "laboratory_coverage": "complete"
+      }
+    },
+    {
+      "analysis": {
+        "date": "2026-08-15",
+        "weekday": "Saturday",
+        "as_of": "2026-12-06T00:00:00+08:00",
+        "symptom_coverage": "partial",
+        "laboratory_coverage": "complete",
+        "visit_patients": {
+          "value": null,
+          "observed_count": 2,
+          "coverage": "partial"
+        },
+        "encounters": {
+          "value": null,
+          "observed_count": 2,
+          "coverage": "partial"
+        },
+        "ili_insufficient_encounter_patients_observed": 0,
+        "symptoms": {
+          "fever": {
+            "patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "evaluated_patients": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "rate": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 2,
+              "missing_reason": "incomplete_coverage"
+            }
+          },
+          "cough": {
+            "patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "evaluated_patients": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "rate": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 2,
+              "missing_reason": "incomplete_coverage"
+            }
+          },
+          "sore_throat": {
+            "patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "evaluated_patients": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "rate": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 2,
+              "missing_reason": "incomplete_coverage"
+            }
+          },
+          "runny_nose": {
+            "patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "evaluated_patients": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "rate": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 2,
+              "missing_reason": "incomplete_coverage"
+            }
+          },
+          "ili": {
+            "patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "evaluated_patients": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "rate": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 2,
+              "missing_reason": "incomplete_coverage"
+            }
+          }
+        },
+        "laboratory": {
+          "COVID19": {
+            "positive_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "zero_denominator"
+            }
+          },
+          "FLU_A": {
+            "positive_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "zero_denominator"
+            }
+          },
+          "FLU_B": {
+            "positive_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0,
+              "observed_numerator": 0,
+              "observed_denominator": 0,
+              "missing_reason": "zero_denominator"
+            }
+          }
+        },
+        "unique_collected_specimens": {
+          "value": 0,
+          "observed_count": 0,
+          "coverage": "complete"
+        }
+      },
+      "source_evidence": {
+        "date": "2026-08-15",
+        "as_of": "2026-12-06T00:00:00+08:00",
+        "encounter_ids": [
+          "SYN-SW-E0423",
+          "SYN-SW-E0544"
+        ],
+        "visit_patient_ids": [
+          "SYN-SW-P0423",
+          "SYN-SW-P0544"
+        ],
+        "symptom_patient_ids": {
+          "fever": [],
+          "cough": [],
+          "sore_throat": [],
+          "runny_nose": [],
+          "ili": []
+        },
+        "evaluated_patient_ids": {
+          "fever": [
+            "SYN-SW-P0423",
+            "SYN-SW-P0544"
+          ],
+          "cough": [
+            "SYN-SW-P0423",
+            "SYN-SW-P0544"
+          ],
+          "sore_throat": [
+            "SYN-SW-P0423",
+            "SYN-SW-P0544"
+          ],
+          "runny_nose": [
+            "SYN-SW-P0423",
+            "SYN-SW-P0544"
+          ],
+          "ili": [
+            "SYN-SW-P0423",
+            "SYN-SW-P0544"
+          ]
+        },
+        "laboratory": {
+          "COVID19": {
+            "positive_patient_ids": [],
+            "collected_items": 0,
+            "definitive_items": 0,
+            "positive_items": 0,
+            "selected_result_record_ids": []
+          },
+          "FLU_A": {
+            "positive_patient_ids": [],
+            "collected_items": 0,
+            "definitive_items": 0,
+            "positive_items": 0,
+            "selected_result_record_ids": []
+          },
+          "FLU_B": {
+            "positive_patient_ids": [],
+            "collected_items": 0,
+            "definitive_items": 0,
+            "positive_items": 0,
+            "selected_result_record_ids": []
+          }
+        },
+        "symptom_coverage": "partial",
+        "laboratory_coverage": "complete"
+      }
+    },
+    {
+      "analysis": {
+        "date": "2026-11-20",
+        "weekday": "Friday",
+        "as_of": "2026-12-06T00:00:00+08:00",
+        "symptom_coverage": "partial",
+        "laboratory_coverage": "complete",
+        "visit_patients": {
+          "value": null,
+          "observed_count": 9,
+          "coverage": "partial"
+        },
+        "encounters": {
+          "value": null,
+          "observed_count": 10,
+          "coverage": "partial"
+        },
+        "ili_insufficient_encounter_patients_observed": 2,
+        "symptoms": {
+          "fever": {
+            "patients": {
+              "value": null,
+              "observed_count": 3,
+              "coverage": "partial"
+            },
+            "evaluated_patients": {
+              "value": null,
+              "observed_count": 5,
+              "coverage": "partial"
+            },
+            "rate": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 3,
+              "observed_denominator": 5,
+              "missing_reason": "incomplete_coverage"
+            }
+          },
+          "cough": {
+            "patients": {
+              "value": null,
+              "observed_count": 3,
+              "coverage": "partial"
+            },
+            "evaluated_patients": {
+              "value": null,
+              "observed_count": 7,
+              "coverage": "partial"
+            },
+            "rate": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 3,
+              "observed_denominator": 7,
+              "missing_reason": "incomplete_coverage"
+            }
+          },
+          "sore_throat": {
+            "patients": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "evaluated_patients": {
+              "value": null,
+              "observed_count": 5,
+              "coverage": "partial"
+            },
+            "rate": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 2,
+              "observed_denominator": 5,
+              "missing_reason": "incomplete_coverage"
+            }
+          },
+          "runny_nose": {
+            "patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "evaluated_patients": {
+              "value": null,
+              "observed_count": 6,
+              "coverage": "partial"
+            },
+            "rate": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 6,
+              "missing_reason": "incomplete_coverage"
+            }
+          },
+          "ili": {
+            "patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "evaluated_patients": {
+              "value": null,
+              "observed_count": 7,
+              "coverage": "partial"
+            },
+            "rate": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 7,
+              "missing_reason": "incomplete_coverage"
+            }
+          }
+        },
+        "laboratory": {
+          "COVID19": {
+            "positive_patients": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 8,
+              "observed_count": 8,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 7,
+              "observed_count": 7,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": 0.2857142857142857,
+              "numerator": 2,
+              "denominator": 7,
+              "observed_numerator": 2,
+              "observed_denominator": 7,
+              "missing_reason": null
+            }
+          },
+          "FLU_A": {
+            "positive_patients": {
+              "value": 3,
+              "observed_count": 3,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 9,
+              "observed_count": 9,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 9,
+              "observed_count": 9,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 3,
+              "observed_count": 3,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": 0.3333333333333333,
+              "numerator": 3,
+              "denominator": 9,
+              "observed_numerator": 3,
+              "observed_denominator": 9,
+              "missing_reason": null
+            }
+          },
+          "FLU_B": {
+            "positive_patients": {
+              "value": 4,
+              "observed_count": 4,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 8,
+              "observed_count": 8,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 8,
+              "observed_count": 8,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 4,
+              "observed_count": 4,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": 0.5,
+              "numerator": 4,
+              "denominator": 8,
+              "observed_numerator": 4,
+              "observed_denominator": 8,
+              "missing_reason": null
+            }
+          }
+        },
+        "unique_collected_specimens": {
+          "value": 9,
+          "observed_count": 9,
+          "coverage": "complete"
+        }
+      },
+      "source_evidence": {
+        "date": "2026-11-20",
+        "as_of": "2026-12-06T00:00:00+08:00",
+        "encounter_ids": [
+          "SYN-SW-E0025",
+          "SYN-SW-E0060",
+          "SYN-SW-E0499",
+          "SYN-SW-E0625",
+          "SYN-SW-E0702",
+          "SYN-SW-E0707",
+          "SYN-SW-E0755",
+          "SYN-SW-E0788",
+          "SYN-SW-E0796",
+          "SYN-SW-E0899"
+        ],
+        "visit_patient_ids": [
+          "SYN-SW-P0025",
+          "SYN-SW-P0060",
+          "SYN-SW-P0077",
+          "SYN-SW-P0254",
+          "SYN-SW-P0307",
+          "SYN-SW-P0467",
+          "SYN-SW-P0494",
+          "SYN-SW-P0499",
+          "SYN-SW-P0528"
+        ],
+        "symptom_patient_ids": {
+          "fever": [
+            "SYN-SW-P0025",
+            "SYN-SW-P0077",
+            "SYN-SW-P0499"
+          ],
+          "cough": [
+            "SYN-SW-P0025",
+            "SYN-SW-P0467",
+            "SYN-SW-P0499"
+          ],
+          "sore_throat": [
+            "SYN-SW-P0467",
+            "SYN-SW-P0528"
+          ],
+          "runny_nose": [],
+          "ili": []
+        },
+        "evaluated_patient_ids": {
+          "fever": [
+            "SYN-SW-P0025",
+            "SYN-SW-P0077",
+            "SYN-SW-P0467",
+            "SYN-SW-P0494",
+            "SYN-SW-P0499"
+          ],
+          "cough": [
+            "SYN-SW-P0025",
+            "SYN-SW-P0077",
+            "SYN-SW-P0254",
+            "SYN-SW-P0467",
+            "SYN-SW-P0494",
+            "SYN-SW-P0499",
+            "SYN-SW-P0528"
+          ],
+          "sore_throat": [
+            "SYN-SW-P0025",
+            "SYN-SW-P0077",
+            "SYN-SW-P0467",
+            "SYN-SW-P0494",
+            "SYN-SW-P0528"
+          ],
+          "runny_nose": [
+            "SYN-SW-P0025",
+            "SYN-SW-P0077",
+            "SYN-SW-P0307",
+            "SYN-SW-P0494",
+            "SYN-SW-P0499",
+            "SYN-SW-P0528"
+          ],
+          "ili": [
+            "SYN-SW-P0025",
+            "SYN-SW-P0077",
+            "SYN-SW-P0254",
+            "SYN-SW-P0467",
+            "SYN-SW-P0494",
+            "SYN-SW-P0499",
+            "SYN-SW-P0528"
+          ]
+        },
+        "laboratory": {
+          "COVID19": {
+            "positive_patient_ids": [
+              "SYN-SW-P0307",
+              "SYN-SW-P0467"
+            ],
+            "collected_items": 8,
+            "definitive_items": 7,
+            "positive_items": 2,
+            "selected_result_record_ids": [
+              "SYN-SW-R00053-V2",
+              "SYN-SW-R00121-V1",
+              "SYN-SW-R00946-V1",
+              "SYN-SW-R01314-V1",
+              "SYN-SW-R01425-V1",
+              "SYN-SW-R01490-V1",
+              "SYN-SW-R01534-V1",
+              "SYN-SW-R01703-V1"
+            ]
+          },
+          "FLU_A": {
+            "positive_patient_ids": [
+              "SYN-SW-P0025",
+              "SYN-SW-P0060",
+              "SYN-SW-P0586"
+            ],
+            "collected_items": 9,
+            "definitive_items": 9,
+            "positive_items": 3,
+            "selected_result_record_ids": [
+              "SYN-SW-R00054-V2",
+              "SYN-SW-R00122-V1",
+              "SYN-SW-R00947-V1",
+              "SYN-SW-R01176-V1",
+              "SYN-SW-R01315-V1",
+              "SYN-SW-R01426-V1",
+              "SYN-SW-R01491-V1",
+              "SYN-SW-R01535-V1",
+              "SYN-SW-R01704-V1"
+            ]
+          },
+          "FLU_B": {
+            "positive_patient_ids": [
+              "SYN-SW-P0060",
+              "SYN-SW-P0307",
+              "SYN-SW-P0499",
+              "SYN-SW-P0528"
+            ],
+            "collected_items": 8,
+            "definitive_items": 8,
+            "positive_items": 4,
+            "selected_result_record_ids": [
+              "SYN-SW-R00055-V2",
+              "SYN-SW-R00123-V2",
+              "SYN-SW-R00948-V1",
+              "SYN-SW-R01316-V1",
+              "SYN-SW-R01427-V1",
+              "SYN-SW-R01492-V1",
+              "SYN-SW-R01536-V1",
+              "SYN-SW-R01705-V1"
+            ]
+          }
+        },
+        "symptom_coverage": "partial",
+        "laboratory_coverage": "complete"
+      }
+    },
+    {
+      "analysis": {
+        "date": "2026-11-30",
+        "weekday": "Monday",
+        "as_of": "2026-12-06T00:00:00+08:00",
+        "symptom_coverage": "complete",
+        "laboratory_coverage": "complete",
+        "visit_patients": {
+          "value": 4,
+          "observed_count": 4,
+          "coverage": "complete"
+        },
+        "encounters": {
+          "value": 4,
+          "observed_count": 4,
+          "coverage": "complete"
+        },
+        "ili_insufficient_encounter_patients_observed": 2,
+        "symptoms": {
+          "fever": {
+            "patients": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.5,
+              "numerator": 1,
+              "denominator": 2,
+              "observed_numerator": 1,
+              "observed_denominator": 2,
+              "missing_reason": null
+            }
+          },
+          "cough": {
+            "patients": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 3,
+              "observed_count": 3,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.6666666666666666,
+              "numerator": 2,
+              "denominator": 3,
+              "observed_numerator": 2,
+              "observed_denominator": 3,
+              "missing_reason": null
+            }
+          },
+          "sore_throat": {
+            "patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 4,
+              "observed_count": 4,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.0,
+              "numerator": 0,
+              "denominator": 4,
+              "observed_numerator": 0,
+              "observed_denominator": 4,
+              "missing_reason": null
+            }
+          },
+          "runny_nose": {
+            "patients": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 1.0,
+              "numerator": 1,
+              "denominator": 1,
+              "observed_numerator": 1,
+              "observed_denominator": 1,
+              "missing_reason": null
+            }
+          },
+          "ili": {
+            "patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.0,
+              "numerator": 0,
+              "denominator": 2,
+              "observed_numerator": 0,
+              "observed_denominator": 2,
+              "missing_reason": null
+            }
+          }
+        },
+        "laboratory": {
+          "COVID19": {
+            "positive_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": 0.0,
+              "numerator": 0,
+              "denominator": 1,
+              "observed_numerator": 0,
+              "observed_denominator": 1,
+              "missing_reason": null
+            }
+          },
+          "FLU_A": {
+            "positive_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": 0.0,
+              "numerator": 0,
+              "denominator": 1,
+              "observed_numerator": 0,
+              "observed_denominator": 1,
+              "missing_reason": null
+            }
+          },
+          "FLU_B": {
+            "positive_patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "collected_items": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "definitive_items": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "positive_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "indeterminate_items": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "test_positivity": {
+              "value": 0.0,
+              "numerator": 0,
+              "denominator": 1,
+              "observed_numerator": 0,
+              "observed_denominator": 1,
+              "missing_reason": null
+            }
+          }
+        },
+        "unique_collected_specimens": {
+          "value": 2,
+          "observed_count": 2,
+          "coverage": "complete"
+        }
+      },
+      "source_evidence": {
+        "date": "2026-11-30",
+        "as_of": "2026-12-06T00:00:00+08:00",
+        "encounter_ids": [
+          "SYN-SW-E0780",
+          "SYN-SW-E0829",
+          "SYN-SW-E0870",
+          "SYN-SW-E0875"
+        ],
+        "visit_patient_ids": [
+          "SYN-SW-P0054",
+          "SYN-SW-P0060",
+          "SYN-SW-P0451",
+          "SYN-SW-P0559"
+        ],
+        "symptom_patient_ids": {
+          "fever": [
+            "SYN-SW-P0559"
+          ],
+          "cough": [
+            "SYN-SW-P0054",
+            "SYN-SW-P0060"
+          ],
+          "sore_throat": [],
+          "runny_nose": [
+            "SYN-SW-P0060"
+          ],
+          "ili": []
+        },
+        "evaluated_patient_ids": {
+          "fever": [
+            "SYN-SW-P0060",
+            "SYN-SW-P0559"
+          ],
+          "cough": [
+            "SYN-SW-P0054",
+            "SYN-SW-P0060",
+            "SYN-SW-P0559"
+          ],
+          "sore_throat": [
+            "SYN-SW-P0054",
+            "SYN-SW-P0060",
+            "SYN-SW-P0451",
+            "SYN-SW-P0559"
+          ],
+          "runny_nose": [
+            "SYN-SW-P0060"
+          ],
+          "ili": [
+            "SYN-SW-P0451",
+            "SYN-SW-P0559"
+          ]
+        },
+        "laboratory": {
+          "COVID19": {
+            "positive_patient_ids": [],
+            "collected_items": 1,
+            "definitive_items": 1,
+            "positive_items": 0,
+            "selected_result_record_ids": [
+              "SYN-SW-R01472-V1"
+            ]
+          },
+          "FLU_A": {
+            "positive_patient_ids": [],
+            "collected_items": 2,
+            "definitive_items": 1,
+            "positive_items": 0,
+            "selected_result_record_ids": [
+              "SYN-SW-R01335-V1",
+              "SYN-SW-R01473-V1"
+            ]
+          },
+          "FLU_B": {
+            "positive_patient_ids": [],
+            "collected_items": 1,
+            "definitive_items": 1,
+            "positive_items": 0,
+            "selected_result_record_ids": [
+              "SYN-SW-R01474-V1"
+            ]
+          }
+        },
+        "symptom_coverage": "complete",
+        "laboratory_coverage": "complete"
+      }
+    }
+  ],
+  "historical_correction_examples": [
+    {
+      "analysis": {
+        "date": "2026-06-01",
+        "weekday": "Monday",
+        "as_of": "2026-06-05T06:32:59.999999+08:00",
+        "symptom_coverage": "complete",
+        "laboratory_coverage": "partial",
+        "visit_patients": {
+          "value": 3,
+          "observed_count": 3,
+          "coverage": "complete"
+        },
+        "encounters": {
+          "value": 4,
+          "observed_count": 4,
+          "coverage": "complete"
+        },
+        "ili_insufficient_encounter_patients_observed": 0,
+        "symptoms": {
+          "fever": {
+            "patients": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 3,
+              "observed_count": 3,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.6666666666666666,
+              "numerator": 2,
+              "denominator": 3,
+              "observed_numerator": 2,
+              "observed_denominator": 3,
+              "missing_reason": null
+            }
+          },
+          "cough": {
+            "patients": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 3,
+              "observed_count": 3,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.3333333333333333,
+              "numerator": 1,
+              "denominator": 3,
+              "observed_numerator": 1,
+              "observed_denominator": 3,
+              "missing_reason": null
+            }
+          },
+          "sore_throat": {
+            "patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 3,
+              "observed_count": 3,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.0,
+              "numerator": 0,
+              "denominator": 3,
+              "observed_numerator": 0,
+              "observed_denominator": 3,
+              "missing_reason": null
+            }
+          },
+          "runny_nose": {
+            "patients": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.5,
+              "numerator": 1,
+              "denominator": 2,
+              "observed_numerator": 1,
+              "observed_denominator": 2,
+              "missing_reason": null
+            }
+          },
+          "ili": {
+            "patients": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 3,
+              "observed_count": 3,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.3333333333333333,
+              "numerator": 1,
+              "denominator": 3,
+              "observed_numerator": 1,
+              "observed_denominator": 3,
+              "missing_reason": null
+            }
+          }
+        },
+        "laboratory": {
+          "COVID19": {
+            "positive_patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "collected_items": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "definitive_items": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "positive_items": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "indeterminate_items": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "test_positivity": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 2,
+              "missing_reason": "incomplete_coverage"
+            }
+          },
+          "FLU_A": {
+            "positive_patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "collected_items": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "definitive_items": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "positive_items": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "indeterminate_items": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "test_positivity": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 2,
+              "missing_reason": "incomplete_coverage"
+            }
+          },
+          "FLU_B": {
+            "positive_patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "collected_items": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "definitive_items": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "positive_items": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "indeterminate_items": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "test_positivity": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 2,
+              "missing_reason": "incomplete_coverage"
+            }
+          }
+        },
+        "unique_collected_specimens": {
+          "value": null,
+          "observed_count": 2,
+          "coverage": "partial"
+        }
+      },
+      "source_evidence": {
+        "date": "2026-06-01",
+        "as_of": "2026-06-05T06:32:59.999999+08:00",
+        "encounter_ids": [
+          "SYN-SW-E0001",
+          "SYN-SW-E0137",
+          "SYN-SW-E0566",
+          "SYN-SW-E0601"
+        ],
+        "visit_patient_ids": [
+          "SYN-SW-P0001",
+          "SYN-SW-P0137",
+          "SYN-SW-P0566"
+        ],
+        "symptom_patient_ids": {
+          "fever": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137"
+          ],
+          "cough": [
+            "SYN-SW-P0001"
+          ],
+          "sore_throat": [],
+          "runny_nose": [
+            "SYN-SW-P0566"
+          ],
+          "ili": [
+            "SYN-SW-P0001"
+          ]
+        },
+        "evaluated_patient_ids": {
+          "fever": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137",
+            "SYN-SW-P0566"
+          ],
+          "cough": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137",
+            "SYN-SW-P0566"
+          ],
+          "sore_throat": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137",
+            "SYN-SW-P0566"
+          ],
+          "runny_nose": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0566"
+          ],
+          "ili": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137",
+            "SYN-SW-P0566"
+          ]
+        },
+        "laboratory": {
+          "COVID19": {
+            "positive_patient_ids": [],
+            "collected_items": 2,
+            "definitive_items": 2,
+            "positive_items": 0,
+            "selected_result_record_ids": [
+              "SYN-SW-R00001-V1",
+              "SYN-SW-R01130-V1"
+            ]
+          },
+          "FLU_A": {
+            "positive_patient_ids": [],
+            "collected_items": 2,
+            "definitive_items": 2,
+            "positive_items": 0,
+            "selected_result_record_ids": [
+              "SYN-SW-R00002-V1",
+              "SYN-SW-R01131-V1"
+            ]
+          },
+          "FLU_B": {
+            "positive_patient_ids": [],
+            "collected_items": 2,
+            "definitive_items": 2,
+            "positive_items": 0,
+            "selected_result_record_ids": [
+              "SYN-SW-R00003-V1",
+              "SYN-SW-R01132-V1"
+            ]
+          }
+        },
+        "symptom_coverage": "complete",
+        "laboratory_coverage": "partial"
+      },
+      "logical_result_history": [
+        {
+          "result_record_id": "SYN-SW-R00001-V1",
+          "result_id": "SYN-SW-R00001",
+          "revision": 1,
+          "supersedes_revision": null,
+          "encounter_id": "SYN-SW-E0001",
+          "patient_id": "SYN-SW-P0001",
+          "order_id": "SYN-SW-O0001",
+          "specimen_id": "SYN-SW-SP0001",
+          "pathogen_id": "COVID19",
+          "method": "rapid_antigen",
+          "status": "final",
+          "value": "negative",
+          "ordered_at": "2026-06-01T10:18:00+08:00",
+          "collected_at": "2026-06-01T10:33:00+08:00",
+          "resulted_at": "2026-06-03T22:33:00+08:00",
+          "available_at": "2026-06-04T06:33:00+08:00"
+        },
+        {
+          "result_record_id": "SYN-SW-R00001-V2",
+          "result_id": "SYN-SW-R00001",
+          "revision": 2,
+          "supersedes_revision": 1,
+          "encounter_id": "SYN-SW-E0001",
+          "patient_id": "SYN-SW-P0001",
+          "order_id": "SYN-SW-O0001",
+          "specimen_id": "SYN-SW-SP0001",
+          "pathogen_id": "COVID19",
+          "method": "rapid_antigen",
+          "status": "corrected",
+          "value": "positive",
+          "ordered_at": "2026-06-01T10:18:00+08:00",
+          "collected_at": "2026-06-01T10:33:00+08:00",
+          "resulted_at": "2026-06-05T02:33:00+08:00",
+          "available_at": "2026-06-05T06:33:00+08:00"
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "date": "2026-06-01",
+        "weekday": "Monday",
+        "as_of": "2026-06-05T06:33:00+08:00",
+        "symptom_coverage": "complete",
+        "laboratory_coverage": "partial",
+        "visit_patients": {
+          "value": 3,
+          "observed_count": 3,
+          "coverage": "complete"
+        },
+        "encounters": {
+          "value": 4,
+          "observed_count": 4,
+          "coverage": "complete"
+        },
+        "ili_insufficient_encounter_patients_observed": 0,
+        "symptoms": {
+          "fever": {
+            "patients": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 3,
+              "observed_count": 3,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.6666666666666666,
+              "numerator": 2,
+              "denominator": 3,
+              "observed_numerator": 2,
+              "observed_denominator": 3,
+              "missing_reason": null
+            }
+          },
+          "cough": {
+            "patients": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 3,
+              "observed_count": 3,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.3333333333333333,
+              "numerator": 1,
+              "denominator": 3,
+              "observed_numerator": 1,
+              "observed_denominator": 3,
+              "missing_reason": null
+            }
+          },
+          "sore_throat": {
+            "patients": {
+              "value": 0,
+              "observed_count": 0,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 3,
+              "observed_count": 3,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.0,
+              "numerator": 0,
+              "denominator": 3,
+              "observed_numerator": 0,
+              "observed_denominator": 3,
+              "missing_reason": null
+            }
+          },
+          "runny_nose": {
+            "patients": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 2,
+              "observed_count": 2,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.5,
+              "numerator": 1,
+              "denominator": 2,
+              "observed_numerator": 1,
+              "observed_denominator": 2,
+              "missing_reason": null
+            }
+          },
+          "ili": {
+            "patients": {
+              "value": 1,
+              "observed_count": 1,
+              "coverage": "complete"
+            },
+            "evaluated_patients": {
+              "value": 3,
+              "observed_count": 3,
+              "coverage": "complete"
+            },
+            "rate": {
+              "value": 0.3333333333333333,
+              "numerator": 1,
+              "denominator": 3,
+              "observed_numerator": 1,
+              "observed_denominator": 3,
+              "missing_reason": null
+            }
+          }
+        },
+        "laboratory": {
+          "COVID19": {
+            "positive_patients": {
+              "value": null,
+              "observed_count": 1,
+              "coverage": "partial"
+            },
+            "collected_items": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "definitive_items": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "positive_items": {
+              "value": null,
+              "observed_count": 1,
+              "coverage": "partial"
+            },
+            "indeterminate_items": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "test_positivity": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 1,
+              "observed_denominator": 2,
+              "missing_reason": "incomplete_coverage"
+            }
+          },
+          "FLU_A": {
+            "positive_patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "collected_items": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "definitive_items": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "positive_items": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "indeterminate_items": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "test_positivity": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 2,
+              "missing_reason": "incomplete_coverage"
+            }
+          },
+          "FLU_B": {
+            "positive_patients": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "collected_items": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "definitive_items": {
+              "value": null,
+              "observed_count": 2,
+              "coverage": "partial"
+            },
+            "positive_items": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "indeterminate_items": {
+              "value": null,
+              "observed_count": 0,
+              "coverage": "partial"
+            },
+            "test_positivity": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "observed_numerator": 0,
+              "observed_denominator": 2,
+              "missing_reason": "incomplete_coverage"
+            }
+          }
+        },
+        "unique_collected_specimens": {
+          "value": null,
+          "observed_count": 2,
+          "coverage": "partial"
+        }
+      },
+      "source_evidence": {
+        "date": "2026-06-01",
+        "as_of": "2026-06-05T06:33:00+08:00",
+        "encounter_ids": [
+          "SYN-SW-E0001",
+          "SYN-SW-E0137",
+          "SYN-SW-E0566",
+          "SYN-SW-E0601"
+        ],
+        "visit_patient_ids": [
+          "SYN-SW-P0001",
+          "SYN-SW-P0137",
+          "SYN-SW-P0566"
+        ],
+        "symptom_patient_ids": {
+          "fever": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137"
+          ],
+          "cough": [
+            "SYN-SW-P0001"
+          ],
+          "sore_throat": [],
+          "runny_nose": [
+            "SYN-SW-P0566"
+          ],
+          "ili": [
+            "SYN-SW-P0001"
+          ]
+        },
+        "evaluated_patient_ids": {
+          "fever": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137",
+            "SYN-SW-P0566"
+          ],
+          "cough": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137",
+            "SYN-SW-P0566"
+          ],
+          "sore_throat": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137",
+            "SYN-SW-P0566"
+          ],
+          "runny_nose": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0566"
+          ],
+          "ili": [
+            "SYN-SW-P0001",
+            "SYN-SW-P0137",
+            "SYN-SW-P0566"
+          ]
+        },
+        "laboratory": {
+          "COVID19": {
+            "positive_patient_ids": [
+              "SYN-SW-P0001"
+            ],
+            "collected_items": 2,
+            "definitive_items": 2,
+            "positive_items": 1,
+            "selected_result_record_ids": [
+              "SYN-SW-R00001-V2",
+              "SYN-SW-R01130-V1"
+            ]
+          },
+          "FLU_A": {
+            "positive_patient_ids": [],
+            "collected_items": 2,
+            "definitive_items": 2,
+            "positive_items": 0,
+            "selected_result_record_ids": [
+              "SYN-SW-R00002-V1",
+              "SYN-SW-R01131-V1"
+            ]
+          },
+          "FLU_B": {
+            "positive_patient_ids": [],
+            "collected_items": 2,
+            "definitive_items": 2,
+            "positive_items": 0,
+            "selected_result_record_ids": [
+              "SYN-SW-R00003-V1",
+              "SYN-SW-R01132-V1"
+            ]
+          }
+        },
+        "symptom_coverage": "complete",
+        "laboratory_coverage": "partial"
+      },
+      "logical_result_history": [
+        {
+          "result_record_id": "SYN-SW-R00001-V1",
+          "result_id": "SYN-SW-R00001",
+          "revision": 1,
+          "supersedes_revision": null,
+          "encounter_id": "SYN-SW-E0001",
+          "patient_id": "SYN-SW-P0001",
+          "order_id": "SYN-SW-O0001",
+          "specimen_id": "SYN-SW-SP0001",
+          "pathogen_id": "COVID19",
+          "method": "rapid_antigen",
+          "status": "final",
+          "value": "negative",
+          "ordered_at": "2026-06-01T10:18:00+08:00",
+          "collected_at": "2026-06-01T10:33:00+08:00",
+          "resulted_at": "2026-06-03T22:33:00+08:00",
+          "available_at": "2026-06-04T06:33:00+08:00"
+        },
+        {
+          "result_record_id": "SYN-SW-R00001-V2",
+          "result_id": "SYN-SW-R00001",
+          "revision": 2,
+          "supersedes_revision": 1,
+          "encounter_id": "SYN-SW-E0001",
+          "patient_id": "SYN-SW-P0001",
+          "order_id": "SYN-SW-O0001",
+          "specimen_id": "SYN-SW-SP0001",
+          "pathogen_id": "COVID19",
+          "method": "rapid_antigen",
+          "status": "corrected",
+          "value": "positive",
+          "ordered_at": "2026-06-01T10:18:00+08:00",
+          "collected_at": "2026-06-01T10:33:00+08:00",
+          "resulted_at": "2026-06-05T02:33:00+08:00",
+          "available_at": "2026-06-05T06:33:00+08:00"
+        }
+      ]
+    }
+  ]
+}

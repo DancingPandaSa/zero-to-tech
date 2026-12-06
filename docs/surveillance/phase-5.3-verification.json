@@ -1,0 +1,45 @@
+{
+  "phase": "5.3",
+  "backend_tests": {
+    "passed": 421,
+    "warning": "One existing OpenTelemetry deprecation"
+  },
+  "frontend_tests": {
+    "passed": 43
+  },
+  "new_research_tests": 7,
+  "artifacts": 18,
+  "lag_records": 10440,
+  "minimum_pairs": 30,
+  "reproducibility": "CLI --check and two independent in-memory builds pass byte comparison",
+  "source_checks": {
+    "all_183_dates_reconciled": true,
+    "phase_5_1_measures_identical": true,
+    "all_60_phase_5_2_configurations_preserved": true,
+    "first_notification_selection_matches_source": true,
+    "historical_correction_boundary_verified": true
+  },
+  "protected_files_checked": 790,
+  "changed_protected_files": [],
+  "frozen_v4_hash_matches": {
+    "services/symptom_extractor.py": true,
+    "services/symptom_lexicon.py": true,
+    "services/nlp/__init__.py": true,
+    "services/nlp/text.py": true,
+    "services/nlp/status.py": true,
+    "services/nlp/context.py": true,
+    "services/nlp/measurements.py": true
+  },
+  "browser_check": {
+    "lag_0_pairs": 162,
+    "lag_1_pairs": 161,
+    "first_lag_1_dates": [
+      "2026-06-01",
+      "2026-06-02"
+    ],
+    "exact_coefficient_and_table_updates_verified": true
+  },
+  "phase_5_4_started": false,
+  "new_dependencies": false,
+  "commit_or_push": false
+}

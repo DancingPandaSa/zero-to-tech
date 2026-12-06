@@ -1,0 +1,45 @@
+.research-lab { display: grid; gap: 24px; min-width: 0; }
+.rl-notice { border: var(--border); border-radius: var(--border-radius); background: var(--color-butter); padding: 18px; line-height: 1.6; }
+.rl-notice strong { display: block; font-size: 1.15rem; }
+.rl-tabs { display: flex; flex-wrap: wrap; gap: 12px; }
+.rl-tabs button, .rl-legend button { border: var(--border-thin); border-radius: 999px; padding: 10px 16px; background: var(--color-surface); color: var(--color-ink); cursor: pointer; font-weight: 750; min-height: 44px; }
+.rl-tabs button { box-shadow: var(--shadow-cartoon-small); }
+.rl-tabs button[aria-pressed="true"] { background: var(--color-sky); box-shadow: none; text-decoration: underline 2px; text-underline-offset: 4px; }
+.research-lab :focus-visible { outline: 3px solid var(--color-symptom-nose); outline-offset: 4px; }
+.rl-section { min-width: 0; display: grid; gap: 20px; }
+.rl-section p { line-height: 1.6; overflow-wrap: anywhere; }
+.rl-section h2 { font-size: clamp(1.5rem,3vw,2.1rem); }
+.rl-section h3 { font-size: 1.15rem; }
+.rl-filters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 16px; }
+.rl-select { display: grid; gap: 8px; font-weight: 700; min-width: 0; }
+.rl-select select { width: 100%; min-width: 0; min-height: 46px; padding: 10px; border: var(--border-thin); border-radius: 12px; background: var(--color-surface); color: var(--color-ink); font: inherit; font-size: .9rem; }
+.rl-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); gap: 14px; }
+.rl-cards > div { display: grid; align-content: start; gap: 8px; padding: 18px; background: var(--color-surface); border: var(--border-thin); border-radius: var(--border-radius); box-shadow: var(--shadow-cartoon-small); overflow-wrap: anywhere; }
+.rl-cards span { color: var(--color-ink-muted); font-size: .9rem; }
+.rl-cards strong { font-size: clamp(1.1rem,2vw,1.5rem); }
+.rl-chart { min-width: 0; border-top: 2px solid var(--color-grid); padding-top: 18px; }
+.rl-chart svg { width: 100%; display: block; overflow: visible; }
+.rl-note { color: var(--color-ink-muted); font-size: .9rem; }
+.rl-legend { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.rl-legend button { font-size: .85rem; display: flex; align-items: center; gap: 8px; }
+.rl-legend button[aria-pressed="false"] { text-decoration: line-through; }
+.rl-legend i { width: 16px; height: 5px; display: inline-block; }
+.rl-slider { display: grid; gap: 8px; font-weight: 700; }
+.rl-slider input { width: 100%; min-height: 36px; accent-color: var(--color-symptom-nose); }
+.rl-tooltip { display: flex; flex-wrap: wrap; gap: 10px 20px; border-radius: 12px; background: var(--color-cream); padding: 12px; font-size: .85rem; overflow-wrap: anywhere; }
+.rl-table { border-top: 1px solid var(--color-grid); padding-top: 12px; min-width: 0; }
+.rl-table summary, .rl-definitions summary { cursor: pointer; font-weight: 750; min-height: 36px; }
+.rl-table > div { overflow-x: auto; width: 100%; }
+.rl-table table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+.rl-table td, .rl-table th { border-bottom: 1px solid var(--color-grid); padding: 10px; text-align: left; white-space: nowrap; }
+.rl-definitions { font-size: .9rem; color: var(--color-ink-muted); }
+.rl-definitions code { overflow-wrap: anywhere; font-size: .8rem; }
+.rl-bars { display: grid; gap: 12px; }
+.rl-bars > div { display: grid; grid-template-columns: minmax(90px,1fr) 2fr minmax(100px,1fr); gap: 12px; align-items: center; font-size: .85rem; }
+.rl-bars meter { width: 100%; height: 24px; accent-color: var(--color-symptom-nose); }
+.rl-evidence { background: var(--color-lavender); border: var(--border-thin); border-radius: 12px; padding: 12px; }
+.rl-heatmap { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.rl-heatmap > div { display: grid; gap: 5px; padding: 12px; border: 1px solid var(--color-ink); border-radius: 10px; overflow-wrap: anywhere; }
+.rl-heatmap small { font-size: .75rem; }
+.rl-heatmap span { font-size: .8rem; }
+@media (max-width: 600px) { .rl-section { padding: 16px; } .rl-tabs button { flex: 1 1 40%; padding: 10px 8px; font-size: .9rem; } .rl-bars > div { grid-template-columns: 1fr 1fr; } .rl-bars strong { grid-column: 1 / -1; } .rl-heatmap { grid-template-columns: 1fr; } .rl-heatmap > div { grid-template-columns: 1fr auto auto; align-items: center; } }

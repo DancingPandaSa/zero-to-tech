@@ -1,5 +1,17 @@
 # Backend — FastAPI
 
+## Symptom Watch
+
+Four read-only synthetic-data endpoints are available under the `surveillance` Swagger tag:
+`GET /api/surveillance/summary`, `GET /api/surveillance/trends`,
+`GET /api/surveillance/symptoms`, and `GET /api/surveillance/outcomes`.
+The existing dashboard is documented in [Phase 3.1](../docs/surveillance/phase-3.1.md).
+The new backend-only linked-cohort endpoint, experimental 168-hour follow-up rules,
+source reconciliations and Swagger learning guide are in [Phase 4.1](../docs/surveillance/phase-4.1.md)
+and its [cohort definition contract](../docs/surveillance/phase-4.1-definitions.md).
+The [Phase 2 guide](../docs/surveillance/phase-2.md) remains historical documentation of the daily API.
+No Symptom Watch cohort visualization has been implemented; Phase 4.2 requires review first.
+
 Educational project. Germ Detective does not diagnose illness. All data is synthetic or comes from public, cited sources.
 
 ## Run

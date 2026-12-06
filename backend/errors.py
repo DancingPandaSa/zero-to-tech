@@ -1,6 +1,6 @@
 """Error responses.
 
-New endpoints under /api/symptoms, /api/knowledge and /api/research use the {"error": {...}} format. Existing
+New endpoints under /api/symptoms, /api/knowledge, /api/research and /api/surveillance use the {"error": {...}} format. Existing
 endpoints keep FastAPI's default format so their contract does not change.
 """
 
@@ -16,7 +16,7 @@ from schemas.common import ErrorBody, ErrorResponse, FieldError
 
 logger = logging.getLogger("germ_detective.errors")
 
-NEW_ERROR_FORMAT_PREFIXES = ("/api/symptoms", "/api/knowledge", "/api/research")
+NEW_ERROR_FORMAT_PREFIXES = ("/api/symptoms", "/api/knowledge", "/api/research", "/api/surveillance")
 
 
 class ApiError(Exception):

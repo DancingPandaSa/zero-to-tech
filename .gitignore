@@ -24,3 +24,4 @@ venv/
 
 # Research datasets (downloaded by backend/research/download_data.py, never committed)
 backend/research/data/
+backend/*.db

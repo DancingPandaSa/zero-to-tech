@@ -73,3 +73,60 @@ export function getPreventionInformation() {
 export function getCovidpredResearch() {
     return request("/api/research/covidpred");
 }
+
+// Encode repeated symptom parameters without hardcoding a backend origin.
+export function surveillanceQuery(parameters = {}) {
+    const query = new URLSearchParams();
+    for (const key of Object.keys(parameters).sort()) {
+        const value = parameters[key];
+        if (value === null || value === undefined || value === "") continue;
+        for (const item of Array.isArray(value) ? value : [value]) query.append(key, String(item));
+    }
+    return query.toString();
+}
+
+function surveillanceRequest(endpoint, parameters) {
+    const query = surveillanceQuery(parameters);
+    return request(`/api/surveillance/${endpoint}${query ? `?${query}` : ""}`);
+}
+
+export const getSurveillanceSummary = (parameters = {}) => surveillanceRequest("summary", parameters);
+export const getSurveillanceTrends = (parameters = {}) => surveillanceRequest("trends", parameters);
+export const getSurveillanceSymptoms = (parameters = {}) => surveillanceRequest("symptoms", parameters);
+
+// Share in-flight requests across Strict Mode effect replays, not a stale response cache.
+const surveillanceInFlight = new Map();
+export function getSurveillanceDashboard(parameters = {}) {
+    const key = surveillanceQuery(parameters);
+    if (!surveillanceInFlight.has(key)) {
+        const pending = Promise.all([
+            getSurveillanceSummary(parameters), getSurveillanceTrends(parameters), getSurveillanceSymptoms(parameters)
+        ]).then(([summary, trends, symptoms]) => ({ summary, trends, symptoms }))
+            .finally(() => surveillanceInFlight.delete(key));
+        surveillanceInFlight.set(key, pending);
+    }
+    return surveillanceInFlight.get(key);
+}
+
+const outcomesInFlight = new Map();
+export function getSurveillanceOutcomes(parameters) {
+    const key = surveillanceQuery(parameters);
+    if (!outcomesInFlight.has(key)) {
+        const pending = surveillanceRequest("outcomes", parameters)
+            .finally(() => outcomesInFlight.delete(key));
+        outcomesInFlight.set(key, pending);
+    }
+    return outcomesInFlight.get(key);
+}
+
+// Versioned, precomputed research selections; share Strict Mode in-flight calls.
+const researchInFlight = new Map();
+export function getResearchLab(section = "catalog", parameters = {}) {
+    if (!["catalog", "explorer", "baseline", "time-machine", "anomaly"].includes(section)) {
+        return Promise.reject(new ApiError("Unknown research section.", { code: "INVALID_RESEARCH_SECTION" }));
+    }
+    const query = surveillanceQuery(parameters);
+    const path = `/api/research/lab/${section}${query ? `?${query}` : ""}`;
+    if (!researchInFlight.has(path)) researchInFlight.set(path, request(path).finally(() => researchInFlight.delete(path)));
+    return researchInFlight.get(path);
+}

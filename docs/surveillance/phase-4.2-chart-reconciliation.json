@@ -1,0 +1,1215 @@
+{
+  "synthetic": true,
+  "source": "phase-4.2-api-examples.json; independently reconciled with raw source JSON by the Phase 4.1 reference scanner",
+  "cases": [
+    {
+      "query": {
+        "selection": "total_symptomatic"
+      },
+      "observed_patients": 529,
+      "source_patient_ids_match": true,
+      "node_and_link_conservation_verified": true,
+      "cards": [
+        {
+          "id": "total",
+          "observed_display": "529",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "mature",
+          "observed_display": "192",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "incomplete",
+          "observed_display": "337",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "COVID19",
+          "observed_display": "65",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "FLU_A",
+          "observed_display": "66",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "FLU_B",
+          "observed_display": "61",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "unknown",
+          "observed_display": "384",
+          "complete_display": "N/A"
+        }
+      ],
+      "same_rows_for_bar_and_table": [
+        {
+          "outcome_id": "covid19_only",
+          "label": "COVID-19 only",
+          "observed_display": "12",
+          "complete_display": "N/A",
+          "proportion_display": "2.3% (12 / 529)",
+          "bar_width_percent": 2.2684310018903595
+        },
+        {
+          "outcome_id": "influenza_a_only",
+          "label": "Influenza A only",
+          "observed_display": "12",
+          "complete_display": "N/A",
+          "proportion_display": "2.3% (12 / 529)",
+          "bar_width_percent": 2.2684310018903595
+        },
+        {
+          "outcome_id": "influenza_b_only",
+          "label": "Influenza B only",
+          "observed_display": "12",
+          "complete_display": "N/A",
+          "proportion_display": "2.3% (12 / 529)",
+          "bar_width_percent": 2.2684310018903595
+        },
+        {
+          "outcome_id": "multiple_pathogens",
+          "label": "Multiple pathogens detected",
+          "observed_display": "15",
+          "complete_display": "N/A",
+          "proportion_display": "2.8% (15 / 529)",
+          "bar_width_percent": 2.835538752362949
+        },
+        {
+          "outcome_id": "negative_all_three",
+          "label": "Negative for all three targets",
+          "observed_display": "43",
+          "complete_display": "N/A",
+          "proportion_display": "8.1% (43 / 529)",
+          "bar_width_percent": 8.128544423440454
+        },
+        {
+          "outcome_id": "incomplete_testing",
+          "label": "Incomplete or indeterminate testing",
+          "observed_display": "38",
+          "complete_display": "N/A",
+          "proportion_display": "7.2% (38 / 529)",
+          "bar_width_percent": 7.183364839319471
+        },
+        {
+          "outcome_id": "pending_only",
+          "label": "Pending only",
+          "observed_display": "13",
+          "complete_display": "N/A",
+          "proportion_display": "2.5% (13 / 529)",
+          "bar_width_percent": 2.4574669187145557
+        },
+        {
+          "outcome_id": "untested",
+          "label": "Untested (ascertainment unavailable)",
+          "observed_display": "Not established",
+          "complete_display": "N/A",
+          "proportion_display": "Not established (N/A / 529)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "unknown_unavailable",
+          "label": "Unknown or unavailable",
+          "observed_display": "384",
+          "complete_display": "N/A",
+          "proportion_display": "72.6% (384 / 529)",
+          "bar_width_percent": 72.5897920604915
+        },
+        {
+          "outcome_id": "linkage_excluded",
+          "label": "Linkage excluded",
+          "observed_display": "0",
+          "complete_display": "N/A",
+          "proportion_display": "0% (0 / 529)",
+          "bar_width_percent": 0
+        }
+      ],
+      "pixels_per_patient": 0.34782608695652173,
+      "links": [
+        {
+          "source": "cohort",
+          "target": "follow_up:assessable_follow_up",
+          "observed_patients": 192,
+          "ribbon_height_px": 66.78260869565217
+        },
+        {
+          "source": "cohort",
+          "target": "follow_up:incomplete_follow_up",
+          "observed_patients": 337,
+          "ribbon_height_px": 117.21739130434783
+        },
+        {
+          "source": "follow_up:assessable_follow_up",
+          "target": "outcome:covid19_only",
+          "observed_patients": 12,
+          "ribbon_height_px": 4.173913043478261
+        },
+        {
+          "source": "follow_up:assessable_follow_up",
+          "target": "outcome:incomplete_testing",
+          "observed_patients": 38,
+          "ribbon_height_px": 13.217391304347826
+        },
+        {
+          "source": "follow_up:assessable_follow_up",
+          "target": "outcome:influenza_a_only",
+          "observed_patients": 12,
+          "ribbon_height_px": 4.173913043478261
+        },
+        {
+          "source": "follow_up:assessable_follow_up",
+          "target": "outcome:influenza_b_only",
+          "observed_patients": 12,
+          "ribbon_height_px": 4.173913043478261
+        },
+        {
+          "source": "follow_up:assessable_follow_up",
+          "target": "outcome:multiple_pathogens",
+          "observed_patients": 15,
+          "ribbon_height_px": 5.217391304347826
+        },
+        {
+          "source": "follow_up:assessable_follow_up",
+          "target": "outcome:negative_all_three",
+          "observed_patients": 43,
+          "ribbon_height_px": 14.956521739130434
+        },
+        {
+          "source": "follow_up:assessable_follow_up",
+          "target": "outcome:pending_only",
+          "observed_patients": 13,
+          "ribbon_height_px": 4.521739130434782
+        },
+        {
+          "source": "follow_up:assessable_follow_up",
+          "target": "outcome:unknown_unavailable",
+          "observed_patients": 47,
+          "ribbon_height_px": 16.34782608695652
+        },
+        {
+          "source": "follow_up:incomplete_follow_up",
+          "target": "outcome:unknown_unavailable",
+          "observed_patients": 337,
+          "ribbon_height_px": 117.21739130434783
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cohort",
+          "observed_patients": 529,
+          "height_px": 184
+        },
+        {
+          "id": "follow_up:assessable_follow_up",
+          "observed_patients": 192,
+          "height_px": 66.78260869565217
+        },
+        {
+          "id": "follow_up:incomplete_follow_up",
+          "observed_patients": 337,
+          "height_px": 117.21739130434783
+        },
+        {
+          "id": "outcome:covid19_only",
+          "observed_patients": 12,
+          "height_px": 4.173913043478261
+        },
+        {
+          "id": "outcome:influenza_a_only",
+          "observed_patients": 12,
+          "height_px": 4.173913043478261
+        },
+        {
+          "id": "outcome:influenza_b_only",
+          "observed_patients": 12,
+          "height_px": 4.173913043478261
+        },
+        {
+          "id": "outcome:multiple_pathogens",
+          "observed_patients": 15,
+          "height_px": 5.217391304347826
+        },
+        {
+          "id": "outcome:negative_all_three",
+          "observed_patients": 43,
+          "height_px": 14.956521739130434
+        },
+        {
+          "id": "outcome:incomplete_testing",
+          "observed_patients": 38,
+          "height_px": 13.217391304347826
+        },
+        {
+          "id": "outcome:pending_only",
+          "observed_patients": 13,
+          "height_px": 4.521739130434782
+        },
+        {
+          "id": "outcome:unknown_unavailable",
+          "observed_patients": 384,
+          "height_px": 133.56521739130434
+        }
+      ]
+    },
+    {
+      "query": {
+        "selection": "total_symptomatic",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-01"
+      },
+      "observed_patients": 3,
+      "source_patient_ids_match": true,
+      "node_and_link_conservation_verified": true,
+      "cards": [
+        {
+          "id": "total",
+          "observed_display": "3",
+          "complete_display": "3"
+        },
+        {
+          "id": "mature",
+          "observed_display": "3",
+          "complete_display": "3"
+        },
+        {
+          "id": "incomplete",
+          "observed_display": "0",
+          "complete_display": "0"
+        },
+        {
+          "id": "COVID19",
+          "observed_display": "1",
+          "complete_display": "1"
+        },
+        {
+          "id": "FLU_A",
+          "observed_display": "0",
+          "complete_display": "0"
+        },
+        {
+          "id": "FLU_B",
+          "observed_display": "0",
+          "complete_display": "0"
+        },
+        {
+          "id": "unknown",
+          "observed_display": "1",
+          "complete_display": "1"
+        }
+      ],
+      "same_rows_for_bar_and_table": [
+        {
+          "outcome_id": "covid19_only",
+          "label": "COVID-19 only",
+          "observed_display": "1",
+          "complete_display": "1",
+          "proportion_display": "33.3% (1 / 3)",
+          "bar_width_percent": 33.33333333333333
+        },
+        {
+          "outcome_id": "influenza_a_only",
+          "label": "Influenza A only",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 3)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "influenza_b_only",
+          "label": "Influenza B only",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 3)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "multiple_pathogens",
+          "label": "Multiple pathogens detected",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 3)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "negative_all_three",
+          "label": "Negative for all three targets",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 3)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "incomplete_testing",
+          "label": "Incomplete or indeterminate testing",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 3)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "pending_only",
+          "label": "Pending only",
+          "observed_display": "1",
+          "complete_display": "1",
+          "proportion_display": "33.3% (1 / 3)",
+          "bar_width_percent": 33.33333333333333
+        },
+        {
+          "outcome_id": "untested",
+          "label": "Untested (ascertainment unavailable)",
+          "observed_display": "Not established",
+          "complete_display": "N/A",
+          "proportion_display": "Not established (N/A / 3)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "unknown_unavailable",
+          "label": "Unknown or unavailable",
+          "observed_display": "1",
+          "complete_display": "1",
+          "proportion_display": "33.3% (1 / 3)",
+          "bar_width_percent": 33.33333333333333
+        },
+        {
+          "outcome_id": "linkage_excluded",
+          "label": "Linkage excluded",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 3)",
+          "bar_width_percent": 0
+        }
+      ],
+      "pixels_per_patient": 122.66666666666667,
+      "links": [
+        {
+          "source": "cohort",
+          "target": "follow_up:assessable_follow_up",
+          "observed_patients": 3,
+          "ribbon_height_px": 368
+        },
+        {
+          "source": "follow_up:assessable_follow_up",
+          "target": "outcome:covid19_only",
+          "observed_patients": 1,
+          "ribbon_height_px": 122.66666666666667
+        },
+        {
+          "source": "follow_up:assessable_follow_up",
+          "target": "outcome:pending_only",
+          "observed_patients": 1,
+          "ribbon_height_px": 122.66666666666667
+        },
+        {
+          "source": "follow_up:assessable_follow_up",
+          "target": "outcome:unknown_unavailable",
+          "observed_patients": 1,
+          "ribbon_height_px": 122.66666666666667
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cohort",
+          "observed_patients": 3,
+          "height_px": 368
+        },
+        {
+          "id": "follow_up:assessable_follow_up",
+          "observed_patients": 3,
+          "height_px": 368
+        },
+        {
+          "id": "outcome:covid19_only",
+          "observed_patients": 1,
+          "height_px": 122.66666666666667
+        },
+        {
+          "id": "outcome:pending_only",
+          "observed_patients": 1,
+          "height_px": 122.66666666666667
+        },
+        {
+          "id": "outcome:unknown_unavailable",
+          "observed_patients": 1,
+          "height_px": 122.66666666666667
+        }
+      ]
+    },
+    {
+      "query": {
+        "selection": "fever",
+        "start_date": "2026-06-15",
+        "end_date": "2026-06-15"
+      },
+      "observed_patients": 0,
+      "source_patient_ids_match": true,
+      "node_and_link_conservation_verified": true,
+      "cards": [
+        {
+          "id": "total",
+          "observed_display": "0",
+          "complete_display": "0"
+        },
+        {
+          "id": "mature",
+          "observed_display": "0",
+          "complete_display": "0"
+        },
+        {
+          "id": "incomplete",
+          "observed_display": "0",
+          "complete_display": "0"
+        },
+        {
+          "id": "COVID19",
+          "observed_display": "0",
+          "complete_display": "0"
+        },
+        {
+          "id": "FLU_A",
+          "observed_display": "0",
+          "complete_display": "0"
+        },
+        {
+          "id": "FLU_B",
+          "observed_display": "0",
+          "complete_display": "0"
+        },
+        {
+          "id": "unknown",
+          "observed_display": "0",
+          "complete_display": "0"
+        }
+      ],
+      "same_rows_for_bar_and_table": [
+        {
+          "outcome_id": "covid19_only",
+          "label": "COVID-19 only",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "influenza_a_only",
+          "label": "Influenza A only",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "influenza_b_only",
+          "label": "Influenza B only",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "multiple_pathogens",
+          "label": "Multiple pathogens detected",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "negative_all_three",
+          "label": "Negative for all three targets",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "incomplete_testing",
+          "label": "Incomplete or indeterminate testing",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "pending_only",
+          "label": "Pending only",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "untested",
+          "label": "Untested (ascertainment unavailable)",
+          "observed_display": "Not established",
+          "complete_display": "N/A",
+          "proportion_display": "Not established (N/A / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "unknown_unavailable",
+          "label": "Unknown or unavailable",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "linkage_excluded",
+          "label": "Linkage excluded",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        }
+      ],
+      "pixels_per_patient": 0,
+      "links": [],
+      "nodes": []
+    },
+    {
+      "query": {
+        "selection": "cough",
+        "start_date": "2026-07-12",
+        "end_date": "2026-07-12"
+      },
+      "observed_patients": 0,
+      "source_patient_ids_match": true,
+      "node_and_link_conservation_verified": true,
+      "cards": [
+        {
+          "id": "total",
+          "observed_display": "0",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "mature",
+          "observed_display": "0",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "incomplete",
+          "observed_display": "0",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "COVID19",
+          "observed_display": "0",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "FLU_A",
+          "observed_display": "0",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "FLU_B",
+          "observed_display": "0",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "unknown",
+          "observed_display": "0",
+          "complete_display": "N/A"
+        }
+      ],
+      "same_rows_for_bar_and_table": [
+        {
+          "outcome_id": "covid19_only",
+          "label": "COVID-19 only",
+          "observed_display": "0",
+          "complete_display": "N/A",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "influenza_a_only",
+          "label": "Influenza A only",
+          "observed_display": "0",
+          "complete_display": "N/A",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "influenza_b_only",
+          "label": "Influenza B only",
+          "observed_display": "0",
+          "complete_display": "N/A",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "multiple_pathogens",
+          "label": "Multiple pathogens detected",
+          "observed_display": "0",
+          "complete_display": "N/A",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "negative_all_three",
+          "label": "Negative for all three targets",
+          "observed_display": "0",
+          "complete_display": "N/A",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "incomplete_testing",
+          "label": "Incomplete or indeterminate testing",
+          "observed_display": "0",
+          "complete_display": "N/A",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "pending_only",
+          "label": "Pending only",
+          "observed_display": "0",
+          "complete_display": "N/A",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "untested",
+          "label": "Untested (ascertainment unavailable)",
+          "observed_display": "Not established",
+          "complete_display": "N/A",
+          "proportion_display": "Not established (N/A / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "unknown_unavailable",
+          "label": "Unknown or unavailable",
+          "observed_display": "0",
+          "complete_display": "N/A",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "linkage_excluded",
+          "label": "Linkage excluded",
+          "observed_display": "0",
+          "complete_display": "N/A",
+          "proportion_display": "Not established (0 / 0)",
+          "bar_width_percent": null
+        }
+      ],
+      "pixels_per_patient": 0,
+      "links": [],
+      "nodes": []
+    },
+    {
+      "query": {
+        "selection": "fever",
+        "start_date": "2026-11-20",
+        "end_date": "2026-11-20"
+      },
+      "observed_patients": 3,
+      "source_patient_ids_match": true,
+      "node_and_link_conservation_verified": true,
+      "cards": [
+        {
+          "id": "total",
+          "observed_display": "3",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "mature",
+          "observed_display": "3",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "incomplete",
+          "observed_display": "0",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "COVID19",
+          "observed_display": "0",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "FLU_A",
+          "observed_display": "0",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "FLU_B",
+          "observed_display": "1",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "unknown",
+          "observed_display": "1",
+          "complete_display": "N/A"
+        }
+      ],
+      "same_rows_for_bar_and_table": [
+        {
+          "outcome_id": "covid19_only",
+          "label": "COVID-19 only",
+          "observed_display": "0",
+          "complete_display": "N/A",
+          "proportion_display": "0% (0 / 3)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "influenza_a_only",
+          "label": "Influenza A only",
+          "observed_display": "0",
+          "complete_display": "N/A",
+          "proportion_display": "0% (0 / 3)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "influenza_b_only",
+          "label": "Influenza B only",
+          "observed_display": "1",
+          "complete_display": "N/A",
+          "proportion_display": "33.3% (1 / 3)",
+          "bar_width_percent": 33.33333333333333
+        },
+        {
+          "outcome_id": "multiple_pathogens",
+          "label": "Multiple pathogens detected",
+          "observed_display": "0",
+          "complete_display": "N/A",
+          "proportion_display": "0% (0 / 3)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "negative_all_three",
+          "label": "Negative for all three targets",
+          "observed_display": "0",
+          "complete_display": "N/A",
+          "proportion_display": "0% (0 / 3)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "incomplete_testing",
+          "label": "Incomplete or indeterminate testing",
+          "observed_display": "1",
+          "complete_display": "N/A",
+          "proportion_display": "33.3% (1 / 3)",
+          "bar_width_percent": 33.33333333333333
+        },
+        {
+          "outcome_id": "pending_only",
+          "label": "Pending only",
+          "observed_display": "0",
+          "complete_display": "N/A",
+          "proportion_display": "0% (0 / 3)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "untested",
+          "label": "Untested (ascertainment unavailable)",
+          "observed_display": "Not established",
+          "complete_display": "N/A",
+          "proportion_display": "Not established (N/A / 3)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "unknown_unavailable",
+          "label": "Unknown or unavailable",
+          "observed_display": "1",
+          "complete_display": "N/A",
+          "proportion_display": "33.3% (1 / 3)",
+          "bar_width_percent": 33.33333333333333
+        },
+        {
+          "outcome_id": "linkage_excluded",
+          "label": "Linkage excluded",
+          "observed_display": "0",
+          "complete_display": "N/A",
+          "proportion_display": "0% (0 / 3)",
+          "bar_width_percent": 0
+        }
+      ],
+      "pixels_per_patient": 122.66666666666667,
+      "links": [
+        {
+          "source": "cohort",
+          "target": "follow_up:assessable_follow_up",
+          "observed_patients": 3,
+          "ribbon_height_px": 368
+        },
+        {
+          "source": "follow_up:assessable_follow_up",
+          "target": "outcome:incomplete_testing",
+          "observed_patients": 1,
+          "ribbon_height_px": 122.66666666666667
+        },
+        {
+          "source": "follow_up:assessable_follow_up",
+          "target": "outcome:influenza_b_only",
+          "observed_patients": 1,
+          "ribbon_height_px": 122.66666666666667
+        },
+        {
+          "source": "follow_up:assessable_follow_up",
+          "target": "outcome:unknown_unavailable",
+          "observed_patients": 1,
+          "ribbon_height_px": 122.66666666666667
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cohort",
+          "observed_patients": 3,
+          "height_px": 368
+        },
+        {
+          "id": "follow_up:assessable_follow_up",
+          "observed_patients": 3,
+          "height_px": 368
+        },
+        {
+          "id": "outcome:influenza_b_only",
+          "observed_patients": 1,
+          "height_px": 122.66666666666667
+        },
+        {
+          "id": "outcome:incomplete_testing",
+          "observed_patients": 1,
+          "height_px": 122.66666666666667
+        },
+        {
+          "id": "outcome:unknown_unavailable",
+          "observed_patients": 1,
+          "height_px": 122.66666666666667
+        }
+      ]
+    },
+    {
+      "query": {
+        "selection": "fever",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-01",
+        "visit_type": "inpatient",
+        "as_of": "2026-06-05T06:32:59+08:00"
+      },
+      "observed_patients": 1,
+      "source_patient_ids_match": true,
+      "node_and_link_conservation_verified": true,
+      "cards": [
+        {
+          "id": "total",
+          "observed_display": "1",
+          "complete_display": "1"
+        },
+        {
+          "id": "mature",
+          "observed_display": "0",
+          "complete_display": "0"
+        },
+        {
+          "id": "incomplete",
+          "observed_display": "1",
+          "complete_display": "1"
+        },
+        {
+          "id": "COVID19",
+          "observed_display": "0",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "FLU_A",
+          "observed_display": "0",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "FLU_B",
+          "observed_display": "0",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "unknown",
+          "observed_display": "1",
+          "complete_display": "1"
+        }
+      ],
+      "same_rows_for_bar_and_table": [
+        {
+          "outcome_id": "covid19_only",
+          "label": "COVID-19 only",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 1)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "influenza_a_only",
+          "label": "Influenza A only",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 1)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "influenza_b_only",
+          "label": "Influenza B only",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 1)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "multiple_pathogens",
+          "label": "Multiple pathogens detected",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 1)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "negative_all_three",
+          "label": "Negative for all three targets",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 1)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "incomplete_testing",
+          "label": "Incomplete or indeterminate testing",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 1)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "pending_only",
+          "label": "Pending only",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 1)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "untested",
+          "label": "Untested (ascertainment unavailable)",
+          "observed_display": "Not established",
+          "complete_display": "N/A",
+          "proportion_display": "Not established (N/A / 1)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "unknown_unavailable",
+          "label": "Unknown or unavailable",
+          "observed_display": "1",
+          "complete_display": "1",
+          "proportion_display": "100% (1 / 1)",
+          "bar_width_percent": 100
+        },
+        {
+          "outcome_id": "linkage_excluded",
+          "label": "Linkage excluded",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 1)",
+          "bar_width_percent": 0
+        }
+      ],
+      "pixels_per_patient": 480,
+      "links": [
+        {
+          "source": "cohort",
+          "target": "follow_up:incomplete_follow_up",
+          "observed_patients": 1,
+          "ribbon_height_px": 480
+        },
+        {
+          "source": "follow_up:incomplete_follow_up",
+          "target": "outcome:unknown_unavailable",
+          "observed_patients": 1,
+          "ribbon_height_px": 480
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cohort",
+          "observed_patients": 1,
+          "height_px": 480
+        },
+        {
+          "id": "follow_up:incomplete_follow_up",
+          "observed_patients": 1,
+          "height_px": 480
+        },
+        {
+          "id": "outcome:unknown_unavailable",
+          "observed_patients": 1,
+          "height_px": 480
+        }
+      ]
+    },
+    {
+      "query": {
+        "selection": "fever",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-01",
+        "visit_type": "inpatient",
+        "as_of": "2026-06-05T06:33:00+08:00"
+      },
+      "observed_patients": 1,
+      "source_patient_ids_match": true,
+      "node_and_link_conservation_verified": true,
+      "cards": [
+        {
+          "id": "total",
+          "observed_display": "1",
+          "complete_display": "1"
+        },
+        {
+          "id": "mature",
+          "observed_display": "0",
+          "complete_display": "0"
+        },
+        {
+          "id": "incomplete",
+          "observed_display": "1",
+          "complete_display": "1"
+        },
+        {
+          "id": "COVID19",
+          "observed_display": "1",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "FLU_A",
+          "observed_display": "0",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "FLU_B",
+          "observed_display": "0",
+          "complete_display": "N/A"
+        },
+        {
+          "id": "unknown",
+          "observed_display": "1",
+          "complete_display": "1"
+        }
+      ],
+      "same_rows_for_bar_and_table": [
+        {
+          "outcome_id": "covid19_only",
+          "label": "COVID-19 only",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 1)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "influenza_a_only",
+          "label": "Influenza A only",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 1)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "influenza_b_only",
+          "label": "Influenza B only",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 1)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "multiple_pathogens",
+          "label": "Multiple pathogens detected",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 1)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "negative_all_three",
+          "label": "Negative for all three targets",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 1)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "incomplete_testing",
+          "label": "Incomplete or indeterminate testing",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 1)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "pending_only",
+          "label": "Pending only",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 1)",
+          "bar_width_percent": 0
+        },
+        {
+          "outcome_id": "untested",
+          "label": "Untested (ascertainment unavailable)",
+          "observed_display": "Not established",
+          "complete_display": "N/A",
+          "proportion_display": "Not established (N/A / 1)",
+          "bar_width_percent": null
+        },
+        {
+          "outcome_id": "unknown_unavailable",
+          "label": "Unknown or unavailable",
+          "observed_display": "1",
+          "complete_display": "1",
+          "proportion_display": "100% (1 / 1)",
+          "bar_width_percent": 100
+        },
+        {
+          "outcome_id": "linkage_excluded",
+          "label": "Linkage excluded",
+          "observed_display": "0",
+          "complete_display": "0",
+          "proportion_display": "0% (0 / 1)",
+          "bar_width_percent": 0
+        }
+      ],
+      "pixels_per_patient": 480,
+      "links": [
+        {
+          "source": "cohort",
+          "target": "follow_up:incomplete_follow_up",
+          "observed_patients": 1,
+          "ribbon_height_px": 480
+        },
+        {
+          "source": "follow_up:incomplete_follow_up",
+          "target": "outcome:unknown_unavailable",
+          "observed_patients": 1,
+          "ribbon_height_px": 480
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cohort",
+          "observed_patients": 1,
+          "height_px": 480
+        },
+        {
+          "id": "follow_up:incomplete_follow_up",
+          "observed_patients": 1,
+          "height_px": 480
+        },
+        {
+          "id": "outcome:unknown_unavailable",
+          "observed_patients": 1,
+          "height_px": 480
+        }
+      ]
+    }
+  ]
+}
