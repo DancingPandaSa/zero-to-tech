@@ -1,12 +1,11 @@
 "use client";
 
 import { useId } from "react";
-import { Detective } from "../Mascots.jsx";
 
 function YesNoQuestion({ t, question, value, onAnswer }) {
     const name = useId();
     return (
-        <fieldset className="gd-question" data-pop>
+        <fieldset className="gd-question">
             <legend className="gd-bubble">{question.text}</legend>
             <div className="gd-question__options">
                 {question.options.map((option) => (
@@ -24,7 +23,7 @@ function YesNoQuestion({ t, question, value, onAnswer }) {
 function NumberQuestion({ t, question, value, onDuration }) {
     const inputId = useId();
     return (
-        <div className="gd-question" data-pop>
+        <div className="gd-question">
             <p className="gd-bubble" id={`${inputId}-q`}>{question.text}</p>
             <label htmlFor={inputId} className="gd-question__number">
                 {t.daysLabel}
@@ -39,10 +38,7 @@ function NumberQuestion({ t, question, value, onDuration }) {
 export default function FollowUpQuestions({ t, questions, answers, durationDays, onAnswer, onDuration, onContinue, onSkip }) {
     return (
         <section className="gd-panel gd-followup" aria-labelledby="gd-followup-heading">
-            <div className="gd-followup__head">
-                <Detective mood="think" size={84} />
-                <h3 id="gd-followup-heading">② {t.questionsHeading}</h3>
-            </div>
+            <h2 id="gd-followup-heading">{t.questionsHeading}</h2>
             <form onSubmit={(event) => { event.preventDefault(); onContinue(); }}>
                 {questions.map((question) => question.kind === "number"
                     ? <NumberQuestion key={question.id} t={t} question={question} value={durationDays} onDuration={onDuration} />

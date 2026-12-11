@@ -18,3 +18,25 @@
 @media (max-width: 640px) {
     .state-panel { flex-direction: column; align-items: flex-start; }
 }
+
+/* Scientific appearance (Visual Pilot). Every rule needs .state-panel--scientific, which only the
+   appearance="scientific" prop adds, so the cartoon panels above are unaffected. Values: --gl-* tokens. */
+.state-panel--scientific {
+    align-items: flex-start; gap: var(--gl-space-3);
+    padding: var(--gl-space-4);
+    background: var(--gl-color-surface);
+    border: var(--gl-border); border-style: solid;
+    border-left: 3px solid var(--gl-color-input-border);
+    border-radius: var(--gl-radius-panel);
+    font-weight: 400; color: var(--gl-color-text);
+}
+.state-panel--scientific.state-panel--empty { background: var(--gl-color-subtle); }
+.state-panel--scientific.state-panel--error { background: var(--gl-color-alert-tint); border-left-color: var(--gl-color-alert); }
+.state-panel--scientific .state-panel__icon { width: 20px; height: 20px; margin-top: 1px; color: var(--gl-color-text-secondary); }
+.state-panel--scientific.state-panel--error .state-panel__icon { color: var(--gl-color-alert); }
+.state-panel--scientific.state-panel--error .state-panel__text { color: var(--gl-color-text); }   /* secondary grey is 4.39:1 on the alert tint */
+.state-panel--scientific .state-panel__title { font-family: var(--gl-font-sans); font-size: 15px; font-weight: 600; }
+.state-panel--scientific .state-panel__text { font-size: var(--gl-text-md); font-weight: 400; color: var(--gl-color-text-secondary); }
+@media (max-width: 640px) {
+    .state-panel--scientific { flex-direction: row; }
+}

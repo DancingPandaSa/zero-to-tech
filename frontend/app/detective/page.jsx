@@ -1,11 +1,12 @@
+import PageHeader from "../../components/PageHeader.jsx";
 import GermDetective from "../../components/GermDetective.jsx";
 import { detectiveData } from "../../data/pageData.js";
 
-// Germ Detective's own header is the hero here, so the page title is only for screen readers.
+// Visual Pilot Stage 3: Germ Detective in the Scientific Minimalism style (opted in by gl-scope).
 export default function DetectivePage() {
     return (
-        <div className="page">
-            <h1 className="visually-hidden">{detectiveData.title}</h1>
+        <div className="page gl-scope">
+            <PageHeader eyebrow={detectiveData.eyebrow} title={detectiveData.title} dek={detectiveData.dek} meta={detectiveData.meta} />
             <GermDetective />
         </div>
     );

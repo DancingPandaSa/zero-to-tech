@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { TEXT } from "../components/germ-detective/copy.js";
+import { detectiveData } from "../data/pageData.js";
 
 const rules = JSON.parse(readFileSync(new URL("../../docs/germ-detective/forbidden-copy.json", import.meta.url)));
 const patterns = rules.patterns.map((rule) => ({ ...rule, regex: new RegExp(rule.pattern, "i") }));
@@ -46,5 +47,12 @@ test("UI copy uses none of the forbidden wording", () => {
         for (const { id, regex, why } of patterns) {
             assert.ok(!regex.test(text), `${id} (${why}): "${text}"`);
         }
+    }
+});
+
+test("the Germ Detective page header uses none of the forbidden wording and is English only", () => {
+    for (const text of strings(detectiveData)) {
+        assert.doesNotMatch(text, /[^\u0000-\u024f\u2000-\u2bff]/u, text);
+        for (const { id, regex, why } of patterns) assert.ok(!regex.test(text), `${id} (${why}): "${text}"`);
     }
 });

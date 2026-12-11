@@ -4,11 +4,12 @@ import { siteData } from "../data/siteData.js";
 import "../css/reset.css";
 import "../css/tokens.css";
 import "../css/cartoon.css";
+import "../css/scientific.css";
 import "../css/layout.css";
 import "../css/responsive.css";
 
 export const metadata = {
-    title: `${siteData.title} — ${siteData.tagline}`,
+    title: siteData.title,
     description: siteData.description
 };
 

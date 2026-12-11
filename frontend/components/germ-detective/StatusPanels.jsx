@@ -1,45 +1,23 @@
-"use client";
+import StatePanel from "../StatePanel.jsx";
 
-import { useEffect, useRef } from "react";
-import { animate } from "animejs";
-import { prefersReducedMotion } from "../../lib/motion.js";
-import { Detective } from "../Mascots.jsx";
-
-// The detective paces back and forth with the magnifying glass while the backend works.
-export function DetectiveLoading({ t }) {
-    const walkerRef = useRef(null);
-    useEffect(() => {
-        if (prefersReducedMotion()) return undefined;
-        const animation = animate(walkerRef.current, {
-            translateX: [{ to: 60 }, { to: -60 }, { to: 0 }],
-            rotate: [{ to: 6 }, { to: -6 }, { to: 0 }],
-            duration: 2400,
-            ease: "inOutSine",
-            loop: true
-        });
-        return () => animation.cancel();
-    }, []);
-    return (
-        <div className="gd-panel gd-loading" role="status">
-            <div ref={walkerRef} className="gd-loading__walker"><Detective mood="search" size={110} /></div>
-            <p>{t.investigating}</p>
-        </div>
-    );
+// Loading and error states in the shared scientific panel (role status / alert comes from StatePanel).
+export function LoadingPanel({ t }) {
+    return <StatePanel appearance="scientific" kind="loading" title={t.investigating} />;
 }
 
+// The alert speaks the title and message only; the error code and request ID (for support) sit just below it,
+// still visible and readable, but not spoken as part of the alert.
 export function ErrorPanel({ t, error, onRetry }) {
     return (
-        <div className="gd-panel gd-error" role="alert">
-            <Detective mood="oops" size={96} />
-            <div>
-                <h3>{t.errorHeading}</h3>
+        <div className="gd-error">
+            <StatePanel appearance="scientific" kind="error" title={t.errorHeading}>
                 <p>{error.message}</p>
-                <p className="gd-error__meta">
-                    {t.errorCode}: <code>{error.code}</code>
-                    {error.requestId && <> · {t.requestId}: <code>{error.requestId}</code></>}
-                </p>
-                <button type="button" className="gd-button gd-button--primary" onClick={onRetry}>{t.retry}</button>
-            </div>
+            </StatePanel>
+            <p className="gd-error__meta">
+                {t.errorCode}: <code>{error.code}</code>
+                {error.requestId && <> · {t.requestId}: <code>{error.requestId}</code></>}
+            </p>
+            <button type="button" className="gd-button gd-button--primary" onClick={onRetry}>{t.retry}</button>
         </div>
     );
 }

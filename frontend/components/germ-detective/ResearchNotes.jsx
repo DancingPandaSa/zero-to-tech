@@ -13,7 +13,7 @@ const AXIS_TICKS = [0, 0.25, 0.5, 0.75, 1];
 
 function StatTile({ label, value, ci }) {
     return (
-        <div className="gd-stat" data-pop>
+        <div className="gd-stat">
             <p className="gd-stat__label">{label}</p>
             <p className="gd-stat__value">{value.toFixed(3).replace(/0$/, "")}</p>
             {ci && <p className="gd-stat__ci">95% CI {ci[0].toFixed(3)}–{ci[1].toFixed(3)}</p>}
@@ -22,10 +22,10 @@ function StatTile({ label, value, ci }) {
 }
 
 // Dumbbell rows: per score band, the average score vs. the share that really tested positive.
-function CalibrationChart({ t, rows }) {
+function CalibrationChart({ t, rows, labelId }) {
     const [active, setActive] = useState(null);
     return (
-        <figure className="gd-calibration">
+        <figure className="gd-calibration" aria-labelledby={labelId}>
             <ul className="gd-legend" aria-hidden="true">
                 <li><span className="gd-legend__dot gd-legend__dot--score" />{t.modelSaid}</li>
                 <li><span className="gd-legend__dot gd-legend__dot--observed" />{t.actually}</li>
@@ -38,7 +38,7 @@ function CalibrationChart({ t, rows }) {
                         `${t.modelSaid} ${formatRate(row.score)}, ${t.actually} ${formatRate(row.observed)}`;
                     return (
                         <div key={row.key} className={`gd-dumbbell ${active === row.key ? "is-active" : ""}`}
-                            tabIndex={0} aria-label={description}
+                            tabIndex={0} role="img" aria-label={description}
                             onPointerEnter={() => setActive(row.key)} onPointerLeave={() => setActive(null)}
                             onFocus={() => setActive(row.key)} onBlur={() => setActive(null)}>
                             <p className="gd-dumbbell__label">
@@ -66,8 +66,9 @@ function CalibrationChart({ t, rows }) {
                 {AXIS_TICKS.map((tick) => <span key={tick} style={{ left: `${tick * 100}%` }}>{tick * 100}%</span>)}
             </div>
             <details className="gd-table-view">
-                <summary>{t.showTable}</summary>
+                <summary>{t.showTable}<span className="gd-visually-hidden">: {t.calibrationHeading}</span></summary>
                 <table>
+                    <caption className="gd-visually-hidden">{t.calibrationHeading}</caption>
                     <thead><tr><th scope="col">{t.band}</th><th scope="col">n</th><th scope="col">{t.modelSaid}</th>
                         <th scope="col">{t.actually}</th><th scope="col">{t.gap}</th></tr></thead>
                     <tbody>
@@ -82,11 +83,11 @@ function CalibrationChart({ t, rows }) {
     );
 }
 
-function SeedStrip({ t, spread, paperAuroc }) {
+function SeedStrip({ t, spread, paperAuroc, labelId }) {
     const dots = stackDots(spread.aurocs, SEED_STACK_STEP);
     const levels = Math.max(...dots.map((dot) => dot.level)) + 1;
     return (
-        <figure className="gd-seeds">
+        <figure className="gd-seeds" aria-labelledby={labelId}>
             <div className="gd-seeds__track" style={{ height: `${levels * 12 + 28}px` }} aria-hidden="true">
                 <span className="gd-seeds__paper" style={{ left: `${toPercent(paperAuroc, AUROC_DOMAIN)}%` }}>{t.paperMarker}</span>
                 {dots.map((dot, index) => (
@@ -100,7 +101,7 @@ function SeedStrip({ t, spread, paperAuroc }) {
             </div>
             <figcaption className="gd-hint">{t.seedAxis}</figcaption>
             <details className="gd-table-view">
-                <summary>{t.showTable}</summary>
+                <summary>{t.showTable}<span className="gd-visually-hidden">: {t.seedHeading}</span></summary>
                 <p>{spread.aurocs.map((value) => value.toFixed(4)).join(" · ")}</p>
             </details>
         </figure>
@@ -114,7 +115,7 @@ function Takeaways({ t, rows }) {
     const pair = next ? [common, next].sort((a, b) => b.score - a.score).map(withText) : null;
     return (
         <>
-            <h4>{t.takeawaysHeading}</h4>
+            <h3>{t.takeawaysHeading}</h3>
             <ul className="gd-takeaways">
                 {pair && <li>{t.calibrationTakeaway(pair[0], pair[1])}</li>}
                 {t.takeaways.map((item) => <li key={item}>{item}</li>)}
@@ -136,17 +137,17 @@ function Body({ t, sourcesText, data }) {
             </div>
             <p className="gd-hint">{t.aurocHint}</p>
 
-            <h4>{t.calibrationHeading}</h4>
+            <h3 id="gd-calibration-heading">{t.calibrationHeading}</h3>
             <p>{t.calibrationIntro(data.test.n, data.test.dates)}</p>
-            <CalibrationChart t={t} rows={rows} />
+            <CalibrationChart t={t} rows={rows} labelId="gd-calibration-heading" />
 
-            <h4>{t.seedHeading}</h4>
+            <h3 id="gd-seeds-heading">{t.seedHeading}</h3>
             <p>{t.seedIntro(spread.seeds, spread.min.toFixed(2), spread.median.toFixed(2), spread.max.toFixed(2))}</p>
-            <SeedStrip t={t} spread={spread} paperAuroc={data.auroc.paper} />
+            <SeedStrip t={t} spread={spread} paperAuroc={data.auroc.paper} labelId="gd-seeds-heading" />
 
             <Takeaways t={t} rows={rows} />
             <p className="gd-hint">{t.modelCard}</p>
-            <SourceList t={sourcesText} sources={data.sources} />
+            <SourceList t={sourcesText} sources={data.sources} topic={t.heading} />
         </div>
     );
 }
@@ -168,7 +169,7 @@ export default function ResearchNotes({ t, loader }) {
     return (
         <section className="gd-panel gd-research" aria-labelledby="gd-research-heading">
             <details onToggle={onToggle}>
-                <summary><h3 id="gd-research-heading">⑦ {r.heading}</h3></summary>
+                <summary><h2 id="gd-research-heading">{r.heading}</h2></summary>
                 {state.error && (
                     <p className="gd-note" role="status">
                         {state.error.code === "RESEARCH_NOT_AVAILABLE" ? r.notGenerated : r.error} ({state.error.code})

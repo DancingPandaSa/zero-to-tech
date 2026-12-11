@@ -1,14 +1,13 @@
-import PageHeading from "../../components/PageHeading.jsx";
-import { Detective, Flasky } from "../../components/Mascots.jsx";
+import PageHeader from "../../components/PageHeader.jsx";
 import SurveillanceDashboard from "../../components/surveillance/SurveillanceDashboard.jsx";
+import { surveillanceData } from "../../data/pageData.js";
 
 export const metadata = { title: "Symptom Surveillance | Germ Lab" };
 
+// Visual Pilot Stage 2: Symptom Watch in the Scientific Minimalism style (opted in by gl-scope).
 export default function SurveillancePage() {
-    return <div className="page">
-        <PageHeading eyebrow="Symptom Surveillance" title="Symptom Watch!" tone="lavender"
-            subtitle="Follow the symptoms. Explore the evidence. A synthetic surveillance lab notebook."
-            mascots={<><Detective mood="search" size={96} /><Flasky size={80} /></>} />
+    return <div className="page gl-scope">
+        <PageHeader eyebrow={surveillanceData.eyebrow} title={surveillanceData.title} dek={surveillanceData.dek} meta={surveillanceData.meta} />
         <SurveillanceDashboard />
     </div>;
 }

@@ -1,0 +1,239 @@
+  [link] Skip to content
+    "Skip to content"
+  [banner]
+    [link] Germ Lab home
+      "Germ Lab"
+    [navigation] Main
+      [list]
+        [listitem · level 1]
+          [link] Virus Tracker
+            "Virus Tracker"
+        [listitem · level 1]
+          [link] Germ Detective
+            "Germ Detective"
+        [listitem · level 1]
+          [link] Infection Map
+            "Infection Map"
+        [listitem · level 1]
+          [link] Symptom Watch
+            "Symptom Watch"
+        [listitem · level 1]
+          [link] Research Lab
+            "Research Lab"
+  [main]
+    [sectionheader]
+        "GERM DETECTIVE"
+      [heading · level 1] Symptom analysis for learning
+        "Symptom analysis for learning"
+        "Describe how you feel in plain English. The tool shows the symptoms it detected, any warning signs it recognised, and sourced information about tests and prevention. It is for education only and does not diagnose illness."
+        "Educational · Not a diagnosis · English only"
+    [article]
+      [paragraph · live=polite]
+        "Analysis complete. 3 symptoms detected."
+      [alert · live=assertive] Get medical help now
+        [heading · level 2] Get medical help now
+          "Get medical help now"
+          "You described one or more emergency warning signs listed by the US CDC. Please get medical care right away: call your local emergency number (for example 119 in Taiwan, 911 in the US, 000 in Australia) or go to the nearest emergency department. Germ Detective cannot assess emergencies."
+          "Warning signs you described:"
+        [list]
+          [listitem · level 1]
+            "Shortness of breath"
+          [listitem · level 1]
+            "Chest pain or pressure"
+          [DisclosureTriangle · collapsed] Sources
+            "Sources"
+      [form]
+        [heading · level 2] Describe your symptoms
+          "Describe your symptoms"
+          "Describe how you feel"
+        [textbox] Describe how you feel
+            "I have a fever and shortness of breath and chest pain."
+        "Try an example:"
+        [button] I have a fever, cough and headache.
+          "I have a fever, cough and headache."
+        [button] I have a sore throat but no fever.
+          "I have a sore throat but no fever."
+        [button] My son has had a cough for two days.
+          "My son has had a cough for two days."
+          "Or tap the symptom cards (tap again to change):"
+        [list]
+          [listitem · level 1]
+            [button] Fever: not chosen
+              "Fever"
+          [listitem · level 1]
+            [button] Cough: not chosen
+              "Cough"
+          [listitem · level 1]
+            [button] Sore throat: not chosen
+              "Sore throat"
+          [listitem · level 1]
+            [button] Fatigue: not chosen
+              "Fatigue"
+          [listitem · level 1]
+            [button] Runny nose: not chosen
+              "Runny nose"
+          [listitem · level 1]
+            [button] Muscle pain: not chosen
+              "Muscle pain"
+          [listitem · level 1]
+            [button] Headache: not chosen
+              "Headache"
+          [listitem · level 1]
+            [button] Short of breath: not chosen
+              "Short of breath"
+        [button] Analyse symptoms
+          "Analyse symptoms"
+      [complementary] Please read: what this tool cannot do
+        [heading · level 2] Please read: what this tool cannot do
+          "Please read: what this tool cannot do"
+        [list]
+          [listitem · level 1]
+            "This tool can miss important symptoms, including emergency warning signs."
+          [listitem · level 1]
+            "It cannot reliably tell how urgent your situation is."
+          [listitem · level 1]
+            "Seeing no warning here does not rule out a serious condition. If you feel very unwell or are worried, contact a medical provider."
+          [listitem · level 1]
+            "It is for education and research only. It does not diagnose illness or replace a medical provider."
+          [listitem · level 1]
+            "Symptoms are read by simple English word rules, which can make mistakes. Check the detected symptoms and correct them if needed."
+          [listitem · level 1]
+            "Symptoms alone cannot reliably tell COVID-19 and influenza apart."
+          [listitem · level 1]
+            "No model in this project has been validated well enough to estimate your chance of infection, so no percentages are shown."
+      [region] Detected symptoms
+        [heading · level 2] Detected symptoms
+          "Detected symptoms"
+          "Select a symptom to correct it, then analyse again."
+        [list]
+          [listitem · level 1]
+            [button] Fever: Yes, read from “fever”
+              "Fever"
+          [listitem · level 1]
+            [button] Short of breath: Yes, read from “shortness of breath”
+              "Short of breath"
+          [listitem · level 1]
+            [button] Chest pain or pressure: Yes, read from “chest pain”
+              "Chest pain or pressure"
+          [listitem · level 1]
+            [button] Cough: Not mentioned
+              "Cough"
+          [listitem · level 1]
+            [button] Sore throat: Not mentioned
+              "Sore throat"
+          [listitem · level 1]
+            [button] Fatigue: Not mentioned
+              "Fatigue"
+          [listitem · level 1]
+            [button] Runny nose: Not mentioned
+              "Runny nose"
+          [listitem · level 1]
+            [button] Muscle pain: Not mentioned
+              "Muscle pain"
+          [listitem · level 1]
+            [button] Headache: Not mentioned
+              "Headache"
+      [region] Model estimates by virus
+        [heading · level 2] Model estimates by virus
+          "Model estimates by virus"
+        [list]
+          [listitem · level 1]
+            [heading · level 3] COVID-19
+              "COVID-19"
+              "Not available"
+              "No validated model for this virus yet."
+          [listitem · level 1]
+            [heading · level 3] Influenza A
+              "Influenza A"
+              "Not available"
+              "No validated model for this virus yet."
+          [listitem · level 1]
+            [heading · level 3] Influenza B
+              "Influenza B"
+              "Not available"
+              "No validated model for this virus yet."
+          [DisclosureTriangle · collapsed] Why is there no percentage?
+            "Why is there no percentage?"
+        [heading · level 3] When to get help right away
+          "When to get help right away"
+          "Emergency warning signs include trouble breathing, persistent chest pain or pressure, new confusion, and being unable to wake or stay awake. This list does not include all possible symptoms: contact a medical provider for any symptom that is severe or concerning to you."
+          [DisclosureTriangle · collapsed] Sources
+            "Sources"
+      [region] Test Explorer
+        [heading · level 2] Test Explorer
+          "Test Explorer"
+          "Tests you could talk about with a clinician. Tap a card to learn more."
+        [list]
+          [listitem · level 1]
+            [button · collapsed] COVID-19 antigen test Looks for proteins from the COVID-19 virus. Results usually come in 15–30 minutes.
+              "COVID-19 antigen test"
+              "Looks for proteins from the COVID-19 virus. Results usually come in 15–30 minutes."
+          [listitem · level 1]
+            [button · collapsed] Rapid influenza test (RIDT) Looks for influenza A and B proteins. Results in about 15 minutes.
+              "Rapid influenza test (RIDT)"
+              "Looks for influenza A and B proteins. Results in about 15 minutes."
+          [listitem · level 1]
+            [button · collapsed] PCR / NAAT (molecular test) Looks for the virus's genetic material. More likely to find the virus than antigen tests.
+              "PCR / NAAT (molecular test)"
+              "Looks for the virus's genetic material. More likely to find the virus than antigen tests."
+          [listitem · level 1]
+            [button · collapsed] Multiplex respiratory test Checks one sample for influenza, SARS-CoV-2 (COVID-19) and RSV at the same time.
+              "Multiplex respiratory test"
+              "Checks one sample for influenza, SARS-CoV-2 (COVID-19) and RSV at the same time."
+      [region] Prevention
+        [heading · level 2] Prevention
+          "Prevention"
+        [list]
+          [listitem · level 1]
+            [heading · level 3] Stay up to date on vaccines
+              "Stay up to date on vaccines"
+              "Keep up with recommended immunizations."
+              [DisclosureTriangle · collapsed] Sources
+                "Sources"
+          [listitem · level 1]
+            [heading · level 3] Wash your hands
+              "Wash your hands"
+              "Wash with soap. If soap and water are not available, use hand sanitizer with at least 60% alcohol."
+              [DisclosureTriangle · collapsed] Sources
+                "Sources"
+          [listitem · level 1]
+            [heading · level 3] Cover coughs and sneezes
+              "Cover coughs and sneezes"
+              "Cover your mouth and nose with a tissue when you cough or sneeze."
+              [DisclosureTriangle · collapsed] Sources
+                "Sources"
+          [listitem · level 1]
+            [heading · level 3] Clean touched surfaces
+              "Clean touched surfaces"
+              "Regularly clean things people touch often, like countertops, handrails and doorknobs."
+              [DisclosureTriangle · collapsed] Sources
+                "Sources"
+          [listitem · level 1]
+            [heading · level 3] Let fresh air in
+              "Let fresh air in"
+              "Open doors and windows or use exhaust fans, move activities outdoors when you can, and consider a portable HEPA air cleaner."
+              [DisclosureTriangle · collapsed] Sources
+                "Sources"
+          [listitem · level 1]
+            [heading · level 3] When you are sick
+              "When you are sick"
+              "Stay home and away from others. If you have risk factors for severe illness, seek health care promptly for treatment."
+              [DisclosureTriangle · collapsed] Sources
+                "Sources"
+          [listitem · level 1]
+            [heading · level 3] Extra layers of protection
+              "Extra layers of protection"
+              "Masks, physical distancing and testing can add protection."
+              [DisclosureTriangle · collapsed] Sources
+                "Sources"
+      [region] Research notes: why is there no percentage?
+          [DisclosureTriangle · collapsed] Research notes: why is there no percentage?
+            [heading · level 2] Research notes: why is there no percentage?
+              "Research notes: why is there no percentage?"
+      [sectionfooter]
+          "Educational project. Not a diagnosis and not medical advice."
+        [button] Start over
+          "Start over"
+  [contentinfo]
+      "Personal portfolio project · Synthetic data only · Educational use, not medical advice."
+    [alert · live=assertive]

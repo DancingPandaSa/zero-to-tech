@@ -1,35 +1,44 @@
+/* Site header (Scientific Minimalism). Shared by every page, so it only styles site-header and
+   site-brand. Values come from the --gl-* tokens in css/tokens.css. */
+
 .site-header {
-    max-width: 1200px;
-    margin: 20px auto 0;
-    padding: 14px 20px;
+    position: relative;   /* the narrow-screen menu panel is positioned against the header */
+    z-index: 20;
+    background: var(--gl-color-surface);
+    border-bottom: var(--gl-border);
+    font-family: var(--gl-font-sans);
+    color: var(--gl-color-text);
+}
+
+.site-header__inner {
+    max-width: 1200px;    /* same content width as <main> */
+    margin: 0 auto;
+    padding: 0 24px;
+    min-height: 56px;
+    display: flex;
+    align-items: stretch;
+    gap: var(--gl-space-5);
+}
+
+.site-brand {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    background: var(--color-surface);
-    border: var(--border);
-    border-radius: var(--border-radius-large);
-    box-shadow: var(--shadow-cartoon);
+    flex: none;
+    font-family: var(--gl-font-serif);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--gl-color-text);
+    text-decoration: none;
+    white-space: nowrap;
 }
 
-.site-brand { display: flex; align-items: center; gap: 12px; color: var(--color-ink); }
-.site-brand > span { display: flex; flex-direction: column; }
-.site-brand__title {
-    font-family: var(--font-heading);
-    font-size: clamp(26px, 4vw, 34px);
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: 0.02em;
-    text-shadow: 3px 3px 0 var(--color-accent);
+/* The header uses the new focus ring on every page. */
+.site-header :focus-visible {
+    outline: var(--gl-focus-ring);
+    outline-offset: 2px;
+    box-shadow: none;
 }
-.site-brand__tagline { font-weight: 700; font-size: 14px; color: var(--color-ink-muted); }
-.site-brand:hover .site-brand__logo { transform: rotate(-8deg); }
-.site-brand__logo { transition: transform 0.2s ease; flex-shrink: 0; }
 
-@media (max-width: 1240px) { .site-header { margin: 16px 16px 0; } }
-
-@media (prefers-reduced-motion: reduce) {
-    .site-brand__logo { transition: none; }
-    .site-brand:hover .site-brand__logo { transform: none; }
+@media (max-width: 768px) {
+    .site-header__inner { padding: 0 16px; }
 }

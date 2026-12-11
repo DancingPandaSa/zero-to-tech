@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildRequest, canInvestigate, initialState, reducer } from "../components/germ-detective/state.js";
+import { buildRequest, canInvestigate, correctedAnswer, initialState, reducer } from "../components/germ-detective/state.js";
+import { TEXT } from "../components/germ-detective/copy.js";
 
 const run = (actions, state = initialState()) => actions.reduce(reducer, state);
 const result = (questions = [], level = "none") =>
@@ -43,6 +44,16 @@ test("correcting a detected symptom flips it", () => {
         { type: "CORRECT_SYMPTOM", id: "cough", status: "absent" },
         { type: "CORRECT_SYMPTOM", id: "headache", status: "unknown" }]);
     assert.deepEqual(state.answers, { fever: "no", cough: "yes", headache: "yes" });
+});
+
+test("a correction is announced with the answer the reducer stores", () => {
+    for (const status of ["present", "absent", "uncertain", "unknown"]) {
+        const stored = run([{ type: "CORRECT_SYMPTOM", id: "fever", status }]).answers.fever;
+        assert.equal(correctedAnswer(status), stored, status);
+    }
+    assert.equal(TEXT.announceCorrection("Fever", TEXT.cardState[correctedAnswer("present")]),
+        "Fever changed to No. Select Update analysis to analyse again.");
+    assert.ok(TEXT.announceCorrection("Fever", "No").includes(TEXT.update), "names the button the user must press");
 });
 
 test("duration accepts whole days from 0 to 365 only", () => {

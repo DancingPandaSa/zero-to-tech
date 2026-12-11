@@ -1,0 +1,156 @@
+  [link] Skip to content
+    "Skip to content"
+  [banner]
+    [link] Germ Lab home
+      "Germ Lab"
+    [navigation] Main
+      [list]
+        [listitem · level 1]
+          [link] Virus Tracker
+            "Virus Tracker"
+        [listitem · level 1]
+          [link] Germ Detective
+            "Germ Detective"
+        [listitem · level 1]
+          [link] Infection Map
+            "Infection Map"
+        [listitem · level 1]
+          [link] Symptom Watch
+            "Symptom Watch"
+        [listitem · level 1]
+          [link] Research Lab
+            "Research Lab"
+  [main]
+    [sectionheader]
+        "VIRUS TRACKER"
+      [heading · level 1] COVID-19 and influenza laboratory results
+        "COVID-19 and influenza laboratory results"
+        "Positive and tested result items in a synthetic laboratory dataset built for learning. Result items are not people, and positivity is not an estimate of real infection."
+        "By specimen collection date · UTC+08:00 · Synthetic data"
+    [region] Filters
+        [Legend]
+          "Date range (inclusive)"
+          "Start date"
+          [Date] Start date
+                [spinbutton] Year Year
+                  "2026"
+                "/"
+                [spinbutton] Month Month
+                  "11"
+                "/"
+                [spinbutton] Day Day
+                  "28"
+            [button] Show date picker Show date picker
+          "End date"
+          [Date] End date
+                [spinbutton] Year Year
+                  "2026"
+                "/"
+                [spinbutton] Month Month
+                  "11"
+                "/"
+                [spinbutton] Day Day
+                  "30"
+            [button] Show date picker Show date picker
+        [button] All dates
+          "All dates"
+        "Data available"
+        "2026-06-01"
+        "to"
+        "2026-11-30"
+        ". Dates are specimen collection dates (UTC+08:00)."
+    [DescriptionList] Summary for the selected period
+        [term] COVID-19 positivity
+          "COVID-19 positivity"
+        [definition]
+          "0.0%"
+        [definition]
+          "0 positive of 12 test result items"
+        [term] Influenza A+B positivity
+          "Influenza A+B positivity"
+        [definition]
+          "13.3%"
+        [definition]
+          "4 positive of 30 test result items"
+        [term] Period
+          "Period"
+        [definition]
+          "3 days"
+        [definition]
+          "2026-11-28 to 2026-11-30"
+    [region] Positivity rate, daily
+      [heading · level 2] Positivity rate, daily
+        "Positivity rate, daily"
+        "Positive results / test result items, for each pathogen group"
+      "Daily"
+        [Legend]
+          "Series shown"
+          [checkbox · checked=true] COVID-19
+          "COVID-19"
+          [checkbox · checked=true] Influenza A+B
+          "Influenza A+B"
+      [region] Positivity rate chart (scrolls sideways on small screens)
+        [image] Daily positivity rate chart. Use the date slider below to view exact values.
+            "0"
+            "%"
+            "5"
+            "%"
+            "10"
+            "%"
+            "15"
+            "%"
+            "20"
+            "%"
+            "11/28"
+            "11/29"
+            "11/30"
+          [graphics-symbol] 2026-11-28 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-29 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-30 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-28 Influenza A+B: 20.00%
+          [graphics-symbol] 2026-11-29 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-11-30 Influenza A+B: 20.00%
+            "2026-11-30"
+            "COVID-19 0.00% · 0 positive / 5 tests"
+            "Influenza 20.00% · 2 positive / 10 tests"
+      [generic · live=polite]
+        [strong]
+          "2026-11-30"
+        "COVID-19"
+        "0.00% · 0 positive / 5 tests"
+        "Influenza"
+        "20.00% · 2 positive / 10 tests"
+      [slider] Select a date for positivity rates
+        "Drag the slider or use the arrow keys to select a date. Hover over the chart to view values."
+        "Lines break when no tests are available. Influenza A/B rates use pooled positive and test counts, not an average of percentages. Staff filtering is unavailable because this demo dataset has no staff identifiers."
+    [region] Test result items, daily
+      [heading · level 2] Test result items, daily
+        "Test result items, daily"
+        "Test result items, not unique patients. COVID-19 and influenza A/B are counted separately."
+      "Tests"
+      "Positive results"
+      [region] Daily testing chart (scrolls sideways on small screens)
+        [image] Daily test counts as bars and positive results as a line. Expand the table below for exact values.
+            "0"
+            "4"
+            "8"
+            "12"
+            "16"
+            "11/28"
+            "11/29"
+            "11/30"
+      [paragraph · live=polite]
+        "2026-11-30"
+        ":"
+        "15"
+        "tests,"
+        "2"
+        "positive"
+        [DisclosureTriangle · collapsed] Daily testing data (table)
+          "Daily testing data (table)"
+    [region]
+        [DisclosureTriangle · collapsed] Daily first-positive cases (table)
+          "Daily first-positive cases (table)"
+  [contentinfo]
+      "Personal portfolio project · Synthetic data only · Educational use, not medical advice."
+    [alert · live=assertive]

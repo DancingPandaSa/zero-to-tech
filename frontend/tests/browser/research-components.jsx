@@ -59,7 +59,7 @@ async function run() {
     });
     await test('Loading, error, empty and healthy states mount', async (node, render) => {
         const child = () => <p>Healthy section</p>;
-        for (const [state, text] of [[{loading:true},'Opening'],[{error:{message:'Test failure',requestId:'regression-id'}},'regression-id'],[{result:{data:{}}},'No research results'],[{result:{data:{ok:true}}},'Healthy section']]) {
+        for (const [state, text] of [[{loading:true},'Loading research results'],[{error:{message:'Test failure',requestId:'regression-id'}},'regression-id'],[{result:{data:{}}},'No research results'],[{result:{data:{ok:true}}},'Healthy section']]) {
             await render(<ResearchState state={state}>{child}</ResearchState>); assert(node.textContent.includes(text), 'State missing: ' + text);
         }
     });

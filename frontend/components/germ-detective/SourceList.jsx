@@ -1,9 +1,10 @@
 // Links to the pages a statement comes from, with the date shown on each page.
-export default function SourceList({ t, sources, wording }) {
+// `topic` is added to the summary for screen readers only, so the many "Sources" disclosures can be told apart.
+export default function SourceList({ t, sources, wording, topic }) {
     if (!sources?.length) return null;
     return (
         <details className="gd-sources">
-            <summary>{t.sources}</summary>
+            <summary>{t.sources}{topic && <span className="gd-visually-hidden">: {topic}</span>}</summary>
             <ul>
                 {sources.map((source) => (
                     <li key={source.url}>

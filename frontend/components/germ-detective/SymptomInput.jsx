@@ -1,7 +1,6 @@
 "use client";
 
-import { useId, useRef } from "react";
-import { squash } from "../../lib/motion.js";
+import { useId } from "react";
 import { SYMPTOM_CARDS } from "./copy.js";
 
 function SymptomPicker({ t, answers, onCycle, disabled }) {
@@ -17,7 +16,6 @@ function SymptomPicker({ t, answers, onCycle, disabled }) {
                             <button type="button" className={`gd-symptom-card gd-symptom-card--${answer}`}
                                 onClick={() => onCycle(card.id)} disabled={disabled}
                                 aria-label={`${label}: ${answer === "unset" ? t.cardUnsetSpoken : t.cardState[answer]}`}>
-                                <span className="gd-symptom-card__icon" aria-hidden="true">{card.icon}</span>
                                 <span className="gd-symptom-card__name">{label}</span>
                                 <span className="gd-symptom-card__state" aria-hidden="true">{t.cardState[answer]}</span>
                             </button>
@@ -31,18 +29,16 @@ function SymptomPicker({ t, answers, onCycle, disabled }) {
 
 export default function SymptomInput({ t, message, answers, busy, canSubmit, onMessage, onCycle, onSubmit }) {
     const inputId = useId();
-    const buttonRef = useRef(null);
 
     function handleSubmit(event) {
         event.preventDefault();
         if (!canSubmit) return;
-        squash(buttonRef.current);
         onSubmit();
     }
 
     return (
         <form className="gd-panel gd-input" onSubmit={handleSubmit}>
-            <h3>① {t.inputHeading}</h3>
+            <h2>{t.inputHeading}</h2>
             <label htmlFor={inputId} className="gd-input__label">{t.inputLabel}</label>
             <textarea id={inputId} className="gd-input__text" rows={3} maxLength={1000}
                 value={message} placeholder={t.inputPlaceholder} disabled={busy}
@@ -55,8 +51,8 @@ export default function SymptomInput({ t, message, answers, busy, canSubmit, onM
                 ))}
             </div>
             <SymptomPicker t={t} answers={answers} onCycle={onCycle} disabled={busy} />
-            <button ref={buttonRef} type="submit" className="gd-button gd-button--primary" disabled={!canSubmit}>
-                🔍 {busy ? t.investigating : t.investigate}
+            <button type="submit" className="gd-button gd-button--primary" disabled={!canSubmit}>
+                {busy ? t.investigating : t.investigate}
             </button>
         </form>
     );

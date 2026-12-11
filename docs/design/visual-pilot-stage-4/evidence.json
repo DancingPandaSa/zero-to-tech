@@ -1,0 +1,599 @@
+{
+ "stage": "Visual Pilot Stage 4: Research Lab",
+ "generated": "2026-12-11",
+ "baseline": {
+  "head": "71bd06da9f924d15b30cee18ea06cc491ddb343c",
+  "note": "Your Research Lab work was committed as 71bd06d before this stage; the before build is that state plus the approved Stage 1-3 working-tree changes."
+ },
+ "files": {
+  "modified": [
+   "frontend/app/research/page.jsx",
+   "frontend/components/research/AnomalyLab.jsx",
+   "frontend/components/research/BaselineLab.jsx",
+   "frontend/components/research/DataExplorer.jsx",
+   "frontend/components/research/ResearchLab.jsx",
+   "frontend/components/research/Shared.jsx",
+   "frontend/components/research/TimeMachine.jsx",
+   "frontend/css/research-lab.css",
+   "frontend/data/pageData.js",
+   "frontend/tests/browser/research-components.jsx",
+   "frontend/tests/scientific-design.test.js"
+  ],
+  "added": [
+   "frontend/components/research/Paper.jsx",
+   "frontend/components/research/copy.js"
+  ],
+  "removed": [],
+  "kept_unused": [
+   "frontend/components/research/ResearchMascot.jsx"
+  ]
+ },
+ "changed_by_you_during_stage": [
+  "backend/practice3.py",
+  "backend/practice_storage.py",
+  "backend/practice_history.db"
+ ],
+ "protected_hashes": [
+  {
+   "group": "source_and_coverage",
+   "files": 18,
+   "mismatched": [
+    "frontend/data/pageData.js",
+    "frontend/data/siteData.js"
+   ],
+   "missing": []
+  },
+  {
+   "group": "research_code_and_results",
+   "files": 188,
+   "mismatched": [],
+   "missing": []
+  },
+  {
+   "group": "practice",
+   "files": 6,
+   "mismatched": [
+    "backend/practice3.py",
+    "backend/practice_history.db",
+    "backend/practice_storage.py"
+   ],
+   "missing": []
+  },
+  {
+   "group": "phase55_existing_work",
+   "files": 17,
+   "mismatched": [],
+   "missing": []
+  },
+  {
+   "group": "configuration_and_dependencies",
+   "files": 8,
+   "mismatched": [],
+   "missing": []
+  },
+  {
+   "group": "frozen_v4",
+   "files": 7,
+   "mismatched": [],
+   "missing": []
+  },
+  {
+   "group": "frozen_manifests",
+   "files": 2,
+   "mismatched": [],
+   "missing": []
+  }
+ ],
+ "protected_hashes_note": "pageData.js and siteData.js are the approved pilot edits; the practice files are your own edits (no application code or test imports them).",
+ "tests": {
+  "frontend_unit": "70/70",
+  "mounted_research_regressions": "9/9",
+  "backend_pytest": "458 passed, 1 warning in 33.98s",
+  "git_diff_check": "clean"
+ },
+ "data_integrity": {
+  "flows": [
+   {
+    "flow": "explorer default",
+    "equal_except_moved_sentences": true,
+    "api_metadata_equal": true,
+    "tables": 4,
+    "rows": 380,
+    "cards": 4,
+    "charts": 1,
+    "heatmap": 0,
+    "bars": 5,
+    "markers": 0
+   },
+   {
+    "flow": "explorer cough rate",
+    "equal_except_moved_sentences": true,
+    "api_metadata_equal": true,
+    "tables": 4,
+    "rows": 380,
+    "cards": 4,
+    "charts": 1,
+    "heatmap": 0,
+    "bars": 5,
+    "markers": 0
+   },
+   {
+    "flow": "baseline default",
+    "equal_except_moved_sentences": true,
+    "api_metadata_equal": true,
+    "tables": 3,
+    "rows": 426,
+    "cards": 4,
+    "charts": 1,
+    "heatmap": 0,
+    "bars": 0,
+    "markers": 9
+   },
+   {
+    "flow": "baseline 56 days, 3 SD",
+    "equal_except_moved_sentences": true,
+    "api_metadata_equal": true,
+    "tables": 3,
+    "rows": 426,
+    "cards": 4,
+    "charts": 1,
+    "heatmap": 0,
+    "bars": 0,
+    "markers": 0
+   },
+   {
+    "flow": "baseline other series",
+    "equal_except_moved_sentences": true,
+    "api_metadata_equal": true,
+    "tables": 3,
+    "rows": 426,
+    "cards": 4,
+    "charts": 1,
+    "heatmap": 0,
+    "bars": 0,
+    "markers": 6
+   },
+   {
+    "flow": "time machine default",
+    "equal_except_moved_sentences": true,
+    "api_metadata_equal": true,
+    "tables": 6,
+    "rows": 483,
+    "cards": 4,
+    "charts": 3,
+    "heatmap": 30,
+    "bars": 8,
+    "markers": 0
+   },
+   {
+    "flow": "time machine lag +3, spearman",
+    "equal_except_moved_sentences": true,
+    "api_metadata_equal": true,
+    "tables": 6,
+    "rows": 483,
+    "cards": 4,
+    "charts": 3,
+    "heatmap": 30,
+    "bars": 8,
+    "markers": 0
+   },
+   {
+    "flow": "time machine availability basis, flu A, trailing mean",
+    "equal_except_moved_sentences": true,
+    "api_metadata_equal": true,
+    "tables": 6,
+    "rows": 483,
+    "cards": 4,
+    "charts": 3,
+    "heatmap": 30,
+    "bars": 8,
+    "markers": 0
+   },
+   {
+    "flow": "time machine lag -14, test positivity, flu B",
+    "equal_except_moved_sentences": true,
+    "api_metadata_equal": true,
+    "tables": 6,
+    "rows": 483,
+    "cards": 4,
+    "charts": 3,
+    "heatmap": 30,
+    "bars": 8,
+    "markers": 0
+   },
+   {
+    "flow": "anomaly default",
+    "equal_except_moved_sentences": true,
+    "api_metadata_equal": true,
+    "tables": 5,
+    "rows": 549,
+    "cards": 10,
+    "charts": 2,
+    "heatmap": 0,
+    "bars": 0,
+    "markers": 20
+   },
+   {
+    "flow": "anomaly development split",
+    "equal_except_moved_sentences": true,
+    "api_metadata_equal": true,
+    "tables": 5,
+    "rows": 548,
+    "cards": 10,
+    "charts": 2,
+    "heatmap": 0,
+    "bars": 0,
+    "markers": 14
+   },
+   {
+    "flow": "anomaly other configuration",
+    "equal_except_moved_sentences": true,
+    "api_metadata_equal": true,
+    "tables": 5,
+    "rows": 549,
+    "cards": 10,
+    "charts": 2,
+    "heatmap": 0,
+    "bars": 0,
+    "markers": 8
+   },
+   {
+    "flow": "anomaly zero-variance fixture",
+    "equal_except_moved_sentences": true,
+    "api_metadata_equal": true,
+    "tables": 5,
+    "rows": 549,
+    "cards": 10,
+    "charts": 2,
+    "heatmap": 0,
+    "bars": 0,
+    "markers": 4
+   }
+  ],
+  "total_table_rows": 6165,
+  "moved_sentences": {
+   "explorer default": {
+    "abstract": [
+     "Describes the synthetic dataset before any modelling: daily patient, symptom, test-volume and positivity series, their coverage and their day-of-week patterns."
+    ],
+    "methods": [
+     "For each series the API returns the daily complete value, a strict trailing seven-day mean, supported weekday summaries, feed coverage and the original denominators. Nothing is fitted or recalculated in the browser; the page draws the values the API returns."
+    ]
+   },
+   "baseline default": {
+    "abstract": [
+     "All 60 experimental configurations remain accessible. None is a preferred clinical threshold."
+    ],
+    "methods": [
+     "Preceding dates only. Every historical day must be supported. Threshold exceedances are not confirmed outbreaks."
+    ]
+   },
+   "time machine default": {
+    "abstract": [
+     "10,440 existing lag records. Positive k pairs symptom t with laboratory t+k; negative k means laboratory observations precede symptoms."
+    ],
+    "methods": [
+     "Pearson and Spearman coefficients are shown for every declared lag from −14 to +14 calendar days, each with its paired n. No maximum-lag selection."
+    ]
+   },
+   "anomaly default": {
+    "abstract": [
+     "22 frozen scenarios · 8 prespecified configurations. Benchmark ground truth is synthetic arithmetic intervention, not clinical outbreak labels."
+    ],
+    "methods": [
+     "No tuning or regeneration is performed. Null decisions are excluded from TP/FP/TN/FN. Event detection uses the inclusive labelled interval, with no grace period."
+    ]
+   }
+  }
+ },
+ "other_pages": {
+  "index@1440:direct": {
+   "elements": [
+    146,
+    146
+   ],
+   "identical": true
+  },
+  "index@1440:afterNavigation": {
+   "elements": [
+    146,
+    146
+   ],
+   "identical": true
+  },
+  "dashboard@1440:direct": {
+   "elements": [
+    735,
+    735
+   ],
+   "identical": true
+  },
+  "dashboard@1440:afterNavigation": {
+   "elements": [
+    735,
+    735
+   ],
+   "identical": true
+  },
+  "detective@1440:direct": {
+   "elements": [
+    257,
+    257
+   ],
+   "identical": true
+  },
+  "detective@1440:afterNavigation": {
+   "elements": [
+    257,
+    257
+   ],
+   "identical": true
+  },
+  "surveillance@1440:direct": {
+   "elements": [
+    1141,
+    1141
+   ],
+   "identical": true
+  },
+  "surveillance@1440:afterNavigation": {
+   "elements": [
+    1141,
+    1141
+   ],
+   "identical": true
+  },
+  "map@1440:direct": {
+   "elements": [
+    74,
+    74
+   ],
+   "identical": true
+  },
+  "map@1440:afterNavigation": {
+   "elements": [
+    74,
+    74
+   ],
+   "identical": true
+  },
+  "index@390:direct": {
+   "elements": [
+    146,
+    146
+   ],
+   "identical": true
+  },
+  "index@390:afterNavigation": {
+   "elements": [
+    146,
+    146
+   ],
+   "identical": true
+  },
+  "dashboard@390:direct": {
+   "elements": [
+    735,
+    735
+   ],
+   "identical": true
+  },
+  "dashboard@390:afterNavigation": {
+   "elements": [
+    735,
+    735
+   ],
+   "identical": true
+  },
+  "detective@390:direct": {
+   "elements": [
+    257,
+    257
+   ],
+   "identical": true
+  },
+  "detective@390:afterNavigation": {
+   "elements": [
+    257,
+    257
+   ],
+   "identical": true
+  },
+  "surveillance@390:direct": {
+   "elements": [
+    1122,
+    1122
+   ],
+   "identical": true
+  },
+  "surveillance@390:afterNavigation": {
+   "elements": [
+    1122,
+    1122
+   ],
+   "identical": true
+  },
+  "map@390:direct": {
+   "elements": [
+    74,
+    74
+   ],
+   "identical": true
+  },
+  "map@390:afterNavigation": {
+   "elements": [
+    74,
+    74
+   ],
+   "identical": true
+  }
+ },
+ "other_pages_note": "Computed styles of every element in <main>, body and footer, on a direct load and after client-side navigation from the Research Lab, at 1440 and 390 px.",
+ "accessibility": {
+  "contrast": {
+   "Data Explorer": {
+    "checked": 1838,
+    "failures": 0,
+    "lowest": {
+     "text": "Precomputed, versioned analyses of a syn",
+     "cls": "gl-page-header__dek",
+     "ratio": 4.67,
+     "need": 4.5
+    }
+   },
+   "Baseline Lab": {
+    "checked": 2670,
+    "failures": 0,
+    "lowest": {
+     "text": "Precomputed, versioned analyses of a syn",
+     "cls": "gl-page-header__dek",
+     "ratio": 4.67,
+     "need": 4.5
+    }
+   },
+   "Time Machine": {
+    "checked": 1926,
+    "failures": 0,
+    "lowest": {
+     "text": "Precomputed, versioned analyses of a syn",
+     "cls": "gl-page-header__dek",
+     "ratio": 4.67,
+     "need": 4.5
+    }
+   },
+   "Anomaly Lab": {
+    "checked": 2780,
+    "failures": 0,
+    "lowest": {
+     "text": "Precomputed, versioned analyses of a syn",
+     "cls": "gl-page-header__dek",
+     "ratio": 4.67,
+     "need": 4.5
+    }
+   }
+  },
+  "keyboard": {
+   "Data Explorer": {
+    "stops": 13,
+    "unringed": 0,
+    "unnamed": 0
+   },
+   "Baseline Lab": {
+    "stops": 15,
+    "unringed": 0,
+    "unnamed": 0
+   },
+   "Time Machine": {
+    "stops": 25,
+    "unringed": 0,
+    "unnamed": 0
+   },
+   "Anomaly Lab": {
+    "stops": 19,
+    "unringed": 0,
+    "unnamed": 0
+   }
+  },
+  "touch": {
+   "Data Explorer@390": {
+    "controls": 13,
+    "under44": 0,
+    "linksUnder24": 0,
+    "horizontalOverflow": false
+   },
+   "Baseline Lab@390": {
+    "controls": 15,
+    "under44": 0,
+    "linksUnder24": 0,
+    "horizontalOverflow": false
+   },
+   "Time Machine@390": {
+    "controls": 25,
+    "under44": 0,
+    "linksUnder24": 0,
+    "horizontalOverflow": false
+   },
+   "Anomaly Lab@390": {
+    "controls": 19,
+    "under44": 0,
+    "linksUnder24": 0,
+    "horizontalOverflow": false
+   },
+   "Data Explorer@375": {
+    "controls": 13,
+    "under44": 0,
+    "linksUnder24": 0,
+    "horizontalOverflow": false
+   },
+   "Baseline Lab@375": {
+    "controls": 15,
+    "under44": 0,
+    "linksUnder24": 0,
+    "horizontalOverflow": false
+   },
+   "Time Machine@375": {
+    "controls": 25,
+    "under44": 0,
+    "linksUnder24": 0,
+    "horizontalOverflow": false
+   },
+   "Anomaly Lab@375": {
+    "controls": 19,
+    "under44": 0,
+    "linksUnder24": 0,
+    "horizontalOverflow": false
+   }
+  },
+  "headings_time_machine": [
+   "H1 Synthetic surveillance research",
+   "H2 1Abstract",
+   "H2 2Methods",
+   "H2 3Data provenance",
+   "H2 4Results",
+   "H3 Lag-aligned time-series overlay",
+   "H3 Cross-correlation across every declared lag",
+   "H3 Valid observation pairs per lag",
+   "H3 Symptom-to-pathogen heatmap · lag 0",
+   "H3 Reporting delay distribution",
+   "H2 5Definitions",
+   "H2 6Reproducibility",
+   "H2 7Limitations"
+  ],
+  "chart_colours": {
+   "primary": "#355C7D (7.05:1)",
+   "reference_dashed": "#8A8F99 (3.25:1)",
+   "threshold_dashed": "#9A5B22 (5.39:1)",
+   "symptom": "#20242C (15.55:1)",
+   "detection_marker": "#B3261E (6.54:1)",
+   "band_fill": "#EED9AE",
+   "weakest_cvd_pair": "primary vs detection marker, protan dE 14.3 (target 8)"
+  },
+  "console_errors": []
+ },
+ "layout": [
+  "after Data Explorer 1440 {\"width\":1440,\"scrollWidth\":1440,\"height\":3428,\"overflow\":[],\"errors\":[]}",
+  "after Baseline Lab 1440 {\"width\":1440,\"scrollWidth\":1440,\"height\":2976,\"overflow\":[],\"errors\":[]}",
+  "after Time Machine 1440 {\"width\":1440,\"scrollWidth\":1440,\"height\":6135,\"overflow\":[],\"errors\":[]}",
+  "after Anomaly Lab 1440 {\"width\":1440,\"scrollWidth\":1440,\"height\":4133,\"overflow\":[],\"errors\":[]}",
+  "after Data Explorer 768 {\"width\":768,\"scrollWidth\":768,\"height\":3466,\"overflow\":[],\"errors\":[]}",
+  "after Baseline Lab 768 {\"width\":768,\"scrollWidth\":768,\"height\":3042,\"overflow\":[],\"errors\":[]}",
+  "after Time Machine 768 {\"width\":768,\"scrollWidth\":768,\"height\":6221,\"overflow\":[],\"errors\":[]}",
+  "after Anomaly Lab 768 {\"width\":768,\"scrollWidth\":768,\"height\":4271,\"overflow\":[],\"errors\":[]}",
+  "after Data Explorer 390 {\"width\":390,\"scrollWidth\":390,\"height\":4838,\"overflow\":[],\"errors\":[]}",
+  "after Baseline Lab 390 {\"width\":390,\"scrollWidth\":390,\"height\":4223,\"overflow\":[],\"errors\":[]}",
+  "after Time Machine 390 {\"width\":390,\"scrollWidth\":390,\"height\":8890,\"overflow\":[],\"errors\":[]}",
+  "after Anomaly Lab 390 {\"width\":390,\"scrollWidth\":390,\"height\":5989,\"overflow\":[],\"errors\":[]}",
+  "after Data Explorer 375 {\"width\":375,\"scrollWidth\":375,\"height\":4858,\"overflow\":[],\"errors\":[]}",
+  "after Baseline Lab 375 {\"width\":375,\"scrollWidth\":375,\"height\":4345,\"overflow\":[],\"errors\":[]}",
+  "after Time Machine 375 {\"width\":375,\"scrollWidth\":375,\"height\":8977,\"overflow\":[],\"errors\":[]}",
+  "after Anomaly Lab 375 {\"width\":375,\"scrollWidth\":375,\"height\":6032,\"overflow\":[],\"errors\":[]}",
+  "before Data Explorer 1440 {\"width\":1440,\"scrollWidth\":1440,\"height\":2160,\"overflow\":[],\"errors\":[]}",
+  "before Baseline Lab 1440 {\"width\":1440,\"scrollWidth\":1440,\"height\":1830,\"overflow\":[],\"errors\":[]}",
+  "before Time Machine 1440 {\"width\":1440,\"scrollWidth\":1440,\"height\":4992,\"overflow\":[],\"errors\":[]}",
+  "before Anomaly Lab 1440 {\"width\":1440,\"scrollWidth\":1440,\"height\":2870,\"overflow\":[],\"errors\":[]}",
+  "before Data Explorer 390 {\"width\":390,\"scrollWidth\":390,\"height\":3032,\"overflow\":[],\"errors\":[]}",
+  "before Baseline Lab 390 {\"width\":390,\"scrollWidth\":390,\"height\":2867,\"overflow\":[],\"errors\":[]}",
+  "before Time Machine 390 {\"width\":390,\"scrollWidth\":390,\"height\":7620,\"overflow\":[],\"errors\":[]}",
+  "before Anomaly Lab 390 {\"width\":390,\"scrollWidth\":390,\"height\":4568,\"overflow\":[],\"errors\":[]}"
+ ]
+}

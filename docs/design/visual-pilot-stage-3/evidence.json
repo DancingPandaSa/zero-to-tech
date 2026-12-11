@@ -1,0 +1,454 @@
+{
+ "stage": "Visual Pilot Stage 3: Germ Detective",
+ "generated": "2026-12-10",
+ "baseline": "Stage 2 build (approved); same backend (port 8031, local) for both builds",
+ "files": {
+  "changed": [
+   "frontend/app/detective/page.jsx",
+   "frontend/components/GermDetective.jsx",
+   "frontend/components/germ-detective/DetectedSymptoms.jsx",
+   "frontend/components/germ-detective/FollowUpQuestions.jsx",
+   "frontend/components/germ-detective/KnowledgeSections.jsx",
+   "frontend/components/germ-detective/PredictionResults.jsx",
+   "frontend/components/germ-detective/ResearchNotes.jsx",
+   "frontend/components/germ-detective/SafetyNotice.jsx",
+   "frontend/components/germ-detective/StatusPanels.jsx",
+   "frontend/components/germ-detective/SymptomInput.jsx",
+   "frontend/components/germ-detective/TriageBanner.jsx",
+   "frontend/components/germ-detective/copy.js",
+   "frontend/css/germ-detective.css",
+   "frontend/data/pageData.js",
+   "frontend/tests/copyRules.test.js",
+   "frontend/tests/scientific-design.test.js"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "existing_uncommitted_work": {
+  "files": 11,
+  "byte_identical": 11,
+  "research_lab_source_changed": false
+ },
+ "protected_hashes": [
+  {
+   "group": "source_and_coverage",
+   "files": 18,
+   "mismatched": [
+    "frontend/data/pageData.js",
+    "frontend/data/siteData.js"
+   ]
+  },
+  {
+   "group": "research_code_and_results",
+   "files": 188,
+   "mismatched": []
+  },
+  {
+   "group": "practice",
+   "files": 6,
+   "mismatched": []
+  },
+  {
+   "group": "phase55_existing_work",
+   "files": 17,
+   "mismatched": []
+  },
+  {
+   "group": "configuration_and_dependencies",
+   "files": 8,
+   "mismatched": []
+  },
+  {
+   "group": "frozen_v4",
+   "files": 7,
+   "mismatched": []
+  },
+  {
+   "group": "frozen_manifests",
+   "files": 2,
+   "mismatched": []
+  }
+ ],
+ "protected_hashes_note": "pageData.js and siteData.js were already mismatched before Stage 3 (approved Stage 1 data decisions); Stage 3 adds detectiveData to pageData.js.",
+ "tests": {
+  "frontend_npm": "65/65",
+  "backend_pytest": "458 passed",
+  "mounted_research_regressions": "9/9",
+  "reproducibility": {
+   "surveillance": 15,
+   "baselines": 18,
+   "leadlag": 18,
+   "anomalies": 94,
+   "result": "PASS"
+  },
+  "build": "OK",
+  "git_diff_check": "clean"
+ },
+ "data_integrity": {
+  "method": "Both builds driven through the same flows with the real controls; every displayed data value extracted and compared as JSON. Decoration (emoji, mascots, nicknames, step glyphs) and the approved heading wording excluded.",
+  "flows": [
+   {
+    "name": "idle (tests, tips, research loaded)",
+    "identical": true,
+    "bytes": 4407
+   },
+   {
+    "name": "example 1 fever+cough+headache: answer follow-ups and continue",
+    "identical": true,
+    "bytes": 16037
+   },
+   {
+    "name": "example 1: skip follow-ups",
+    "identical": true,
+    "bytes": 10053
+   },
+   {
+    "name": "example 2 sore throat, no fever: answer and continue",
+    "identical": true,
+    "bytes": 16001
+   },
+   {
+    "name": "example 2: skip",
+    "identical": true,
+    "bytes": 10031
+   },
+   {
+    "name": "example 3 son coughing two days: answer and continue",
+    "identical": true,
+    "bytes": 16042
+   },
+   {
+    "name": "example 3: skip",
+    "identical": true,
+    "bytes": 10065
+   },
+   {
+    "name": "warning signs: shortness of breath and chest pain",
+    "identical": true,
+    "bytes": 5490
+   },
+   {
+    "name": "warning sign: confusion, cannot stay awake",
+    "identical": true,
+    "bytes": 5570
+   },
+   {
+    "name": "cards only: first card yes, second card no",
+    "identical": true,
+    "bytes": 10021
+   },
+   {
+    "name": "example 1, then correct first clue and update",
+    "identical": true,
+    "bytes": 21174
+   },
+   {
+    "name": "synthetic estimates (fetch stub): ok 0.2345, insufficient data, not available",
+    "identical": true,
+    "bytes": 10038
+   }
+  ],
+  "note": "The model registry approves no model, so every real response shows 'Not available'. One flow rewrites the real response's predictions in the page to synthetic values (0.2345 ok, insufficient data) to exercise the percentage meter: visible text '23%', spoken value '23%', bar width 23.45% in both builds."
+ },
+ "other_pages": {
+  "index@1440:direct": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "index@1440:afterNavigation": {
+   "main_identical": false,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "map@1440:direct": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "map@1440:afterNavigation": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "research@1440:direct": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "research@1440:afterNavigation": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "dashboard@1440:direct": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "dashboard@1440:afterNavigation": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "surveillance@1440:direct": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "surveillance@1440:afterNavigation": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "index@390:direct": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "index@390:afterNavigation": {
+   "main_identical": false,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "map@390:direct": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "map@390:afterNavigation": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "research@390:direct": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "research@390:afterNavigation": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "dashboard@390:direct": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "dashboard@390:afterNavigation": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "surveillance@390:direct": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  },
+  "surveillance@390:afterNavigation": {
+   "main_identical": true,
+   "body_identical": true,
+   "footer_identical": true
+  }
+ },
+ "other_pages_note": "Only difference: home after navigating from Germ Detective. The old stylesheet's unscoped .gd-virus rule animated the home mascots (gd-bob) once Germ Detective's CSS had loaded. Now home matches its direct load.",
+ "accessibility": {
+  "contrast": {
+   "idle": {
+    "elements_checked": 171,
+    "failures": 0,
+    "lowest": [
+     {
+      "class": "gl-page-header__dek",
+      "ratio": 4.67,
+      "background": "rgb(247,248,250)"
+     },
+     {
+      "class": "gl-page-header__meta",
+      "ratio": 4.67,
+      "background": "rgb(247,248,250)"
+     },
+     {
+      "class": "gd-hint",
+      "ratio": 4.67,
+      "background": "rgb(247,248,250)"
+     }
+    ]
+   },
+   "followUp": {
+    "elements_checked": 219,
+    "failures": 0,
+    "lowest": [
+     {
+      "class": "gl-page-header__dek",
+      "ratio": 4.67,
+      "background": "rgb(247,248,250)"
+     },
+     {
+      "class": "gl-page-header__meta",
+      "ratio": 4.67,
+      "background": "rgb(247,248,250)"
+     },
+     {
+      "class": "gd-hint",
+      "ratio": 4.67,
+      "background": "rgb(247,248,250)"
+     }
+    ]
+   },
+   "emergency": {
+    "elements_checked": 247,
+    "failures": 0,
+    "lowest": [
+     {
+      "class": "gl-page-header__dek",
+      "ratio": 4.67,
+      "background": "rgb(247,248,250)"
+     },
+     {
+      "class": "gl-page-header__meta",
+      "ratio": 4.67,
+      "background": "rgb(247,248,250)"
+     },
+     {
+      "class": "gd-hint",
+      "ratio": 4.67,
+      "background": "rgb(247,248,250)"
+     }
+    ]
+   }
+  },
+  "keyboard": {
+   "followUp": {
+    "stops": 90,
+    "unringed": 0,
+    "unnamed": 0
+   },
+   "emergency": {
+    "stops": 90,
+    "unringed": 0,
+    "unnamed": 0
+   }
+  },
+  "touch_targets": {
+   "idle@390": {
+    "controls": 28,
+    "under_44px": [],
+    "links": 9,
+    "links_under_24px": 0,
+    "horizontal_overflow": false
+   },
+   "followUp@390": {
+    "controls": 52,
+    "under_44px": [
+     "input:radio",
+     "input:radio",
+     "input:radio",
+     "input:radio",
+     "input:radio",
+     "input:radio"
+    ],
+    "links": 9,
+    "links_under_24px": 0,
+    "horizontal_overflow": false
+   },
+   "emergency@390": {
+    "controls": 41,
+    "under_44px": [],
+    "links": 15,
+    "links_under_24px": 0,
+    "horizontal_overflow": false
+   },
+   "idle@375": {
+    "controls": 28,
+    "under_44px": [],
+    "links": 9,
+    "links_under_24px": 0,
+    "horizontal_overflow": false
+   },
+   "followUp@375": {
+    "controls": 52,
+    "under_44px": [
+     "input:radio",
+     "input:radio",
+     "input:radio",
+     "input:radio",
+     "input:radio",
+     "input:radio"
+    ],
+    "links": 9,
+    "links_under_24px": 0,
+    "horizontal_overflow": false
+   },
+   "emergency@375": {
+    "controls": 41,
+    "under_44px": [],
+    "links": 15,
+    "links_under_24px": 0,
+    "horizontal_overflow": false
+   }
+  },
+  "touch_note": "The 18 px radio inputs sit inside 44 px label.gd-option targets; the label is the hit area.",
+  "headings": [
+   "H1 Symptom analysis for learning",
+   "H2 Get medical help now",
+   "H2 Describe your symptoms",
+   "H2 Please read: what this tool cannot do",
+   "H2 Detected symptoms",
+   "H2 Model estimates by virus",
+   "H3 COVID-19",
+   "H3 Influenza A",
+   "H3 Influenza B",
+   "H3 When to get help right away",
+   "H2 Test Explorer",
+   "H2 Prevention",
+   "H3 Stay up to date on vaccines",
+   "H3 Wash your hands",
+   "H3 Cover coughs and sneezes",
+   "H3 Clean touched surfaces",
+   "H3 Let fresh air in",
+   "H3 When you are sick",
+   "H3 Extra layers of protection",
+   "H2 Research notes: why is there no percentage?",
+   "H3 Does a score match reality?",
+   "H3 Retrain it 20 times, get 20 answers",
+   "H3 So the detective shows “Not available”"
+  ],
+  "alerts": [
+   "gd-triage"
+  ],
+  "live_regions": [
+   "gd-visually-hidden:polite"
+  ],
+  "research_chart_colours": [
+   "Research notes chart colours on the Stage 3 surfaces",
+   "  score #5a9be6: contrast on white 2.89, on subtle (active row) 2.65",
+   "  observed #1d4f91: contrast on white 8.14, on subtle (active row) 7.46",
+   "  grid #EDEEF1 on white 1.16 (recessive by design); bar #8A8F99 on white 3.25",
+   "  score vs observed dE x100: {'normal': 24.8, 'protan': 25.4, 'deutan': 24.9, 'tritan': 23.9}"
+  ],
+  "not_performed": [
+   "screen-reader session",
+   "physical-device test"
+  ]
+ },
+ "layout": {
+  "widths": [
+   1440,
+   1280,
+   901,
+   899,
+   768,
+   390,
+   375
+  ],
+  "states": [
+   "idle",
+   "follow-up",
+   "emergency result (research notes open)"
+  ],
+  "horizontal_overflow": "none",
+  "console_errors": "none"
+ }
+}

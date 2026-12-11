@@ -26,7 +26,7 @@ export default function DetectedSymptoms({ t, result, corrected, onCorrect, onUp
 
     return (
         <section className="gd-panel gd-clues" aria-labelledby="gd-clues-heading">
-            <h3 id="gd-clues-heading">③ {t.cluesHeading}</h3>
+            <h2 id="gd-clues-heading">{t.cluesHeading}</h2>
             {!hasClues && <p className="gd-note">{t.noClues}</p>}
             <p className="gd-hint">{t.cluesHint}</p>
             <ul className="gd-clue-grid">
@@ -36,9 +36,9 @@ export default function DetectedSymptoms({ t, result, corrected, onCorrect, onUp
                         : finding.source === "answer" ? t.fromAnswer : "";
                     const tags = contextTags(finding, t);
                     return (
-                        <li key={id} data-pop>
+                        <li key={id}>
                             <button type="button" className={`gd-clue gd-clue--${finding.status}`}
-                                onClick={() => onCorrect(id, finding.status)}
+                                onClick={() => onCorrect(id, finding.status, label)}
                                 aria-label={`${label}: ${t.status[finding.status]}${tags.length ? ` (${tags.join(", ")})` : ""}${where ? `, ${where}` : ""}`}>
                                 <span className="gd-clue__mark" aria-hidden="true">{STATUS_MARK[finding.status]}</span>
                                 <span className="gd-clue__name">{label}</span>

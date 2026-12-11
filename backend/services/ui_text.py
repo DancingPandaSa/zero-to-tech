@@ -26,7 +26,7 @@ SAFETY_NOTICE = [
 
 LIMITATIONS = SAFETY_NOTICE + [
     "Symptoms are read by simple English word rules, which can make mistakes. "
-    "Check the clues and correct them if needed.",
+    "Check the detected symptoms and correct them if needed.",
     "Symptoms alone cannot reliably tell COVID-19 and influenza apart.",
     "No model in this project has been validated well enough to estimate your chance of infection, "
     "so no percentages are shown.",

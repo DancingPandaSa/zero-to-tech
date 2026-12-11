@@ -28,6 +28,11 @@ function withAnswer(answers, id, value) {
     return next;
 }
 
+// Correcting a detected symptom flips what the detective read: present ↔ absent; anything else becomes "yes".
+export function correctedAnswer(status) {
+    return status === "present" ? "no" : "yes";
+}
+
 export function reducer(state, action) {
     switch (action.type) {
         case "SET_MESSAGE":
@@ -39,8 +44,7 @@ export function reducer(state, action) {
         case "ANSWER":
             return { ...state, answers: withAnswer(state.answers, action.id, action.value) };
         case "CORRECT_SYMPTOM": {
-            // Flip what the detective read: present ↔ absent; anything else becomes "yes".
-            const value = action.status === "present" ? "no" : "yes";
+            const value = correctedAnswer(action.status);
             return { ...state, answers: withAnswer(state.answers, action.id, value) };
         }
         case "SET_DURATION": {

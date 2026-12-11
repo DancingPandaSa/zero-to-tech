@@ -14,7 +14,6 @@ export default function CohortSankey({ layout, onInspect }) {
                     return <path key={link.id} data-flow-source={link.source} data-flow-target={link.target} data-patients={link.value} d={link.path} fill={outcomeColor(link.target)} className="co-flow" tabIndex={0} role="button"
                         aria-label={`${detail.label}: ${countText(link.value)} observed patients`}
                         onPointerEnter={() => onInspect(detail)} onFocus={() => onInspect(detail)} onClick={() => onInspect(detail)} onKeyDown={(event) => activate(event, detail)}>
-                        <title>{detail.label}: {countText(link.value)} observed patients</title>
                     </path>;
                 })}
                 {layout.nodes.map((node) => {
@@ -22,7 +21,6 @@ export default function CohortSankey({ layout, onInspect }) {
                     const detail = { kind: "node", label: node.label, count: node.observed_count, outcomeId: node.layer === "outcome" ? node.id.replace("outcome:", "") : null };
                     return <g key={node.id} tabIndex={0} role="button" aria-label={`${node.label}: ${countText(node.observed_count)} observed patients`}
                         onPointerEnter={() => onInspect(detail)} onFocus={() => onInspect(detail)} onClick={() => onInspect(detail)} onKeyDown={(event) => activate(event, detail)}>
-                        <title>{node.label}: {countText(node.observed_count)} observed patients</title>
                         <rect data-node-id={node.id} data-patients={node.observed_count} x={node.x} y={node.y} width={node.width} height={node.height} fill={outcomeColor(node.id)} />
                         <text className="co-node-label" x={node.x + node.width + 10} y={node.y + node.height / 2 - lines.length * 8} aria-hidden="true">
                             {lines.map((line, index) => <tspan key={index} x={node.x + node.width + 10} dy={index === 0 ? 0 : 16}>{line}</tspan>)}

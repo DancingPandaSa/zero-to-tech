@@ -1,8 +1,7 @@
 "use client";
 
-import AnimatedNumber from "../AnimatedNumber.jsx";
 import { VIRUSES } from "./copy.js";
-import { VirusMascot } from "../Mascots.jsx";
+import { formatNumber } from "../../lib/format.js";
 
 // A value is drawn only when the backend returns one from an approved model.
 // null never becomes an empty bar, because an empty bar reads as "0%".
@@ -10,16 +9,12 @@ function SuspectCard({ t, virus, prediction }) {
     const name = virus.label;
     const hasValue = prediction.status === "ok" && typeof prediction.value === "number";
     return (
-        <li className={`gd-suspect gd-suspect--${virus.mascot}`} data-pop>
-            <div className="gd-suspect__mascot">
-                <VirusMascot mascot={virus.mascot} size={84} />
-                {!hasValue && <span className="gd-suspect__mask" aria-hidden="true">?</span>}
-            </div>
-            <h4>{name} <span className="gd-suspect__nick">“{virus.nickname}”</span></h4>
+        <li className="gd-suspect">
+            <h3>{name}</h3>
             {hasValue ? (
                 <div className="gd-meter">
                     <p className="gd-meter__label">{t.modelEstimate}</p>
-                    <p className="gd-meter__value"><AnimatedNumber value={prediction.value * 100} suffix="%" /></p>
+                    <p className="gd-meter__value">{formatNumber(prediction.value * 100, 0, "%")}</p>
                     <div className="gd-meter__track" aria-hidden="true">
                         <div className="gd-meter__fill" style={{ width: `${prediction.value * 100}%` }} />
                     </div>
@@ -38,14 +33,14 @@ function SuspectCard({ t, virus, prediction }) {
 export default function PredictionResults({ t, predictions }) {
     return (
         <section className="gd-panel gd-suspects" aria-labelledby="gd-suspects-heading">
-            <h3 id="gd-suspects-heading">④ {t.suspectsHeading}</h3>
+            <h2 id="gd-suspects-heading">{t.suspectsHeading}</h2>
             <ul className="gd-suspect-row">
                 {VIRUSES.map((virus) => (
                     <SuspectCard key={virus.id} t={t} virus={virus} prediction={predictions[virus.id]} />
                 ))}
             </ul>
             <details className="gd-note-card">
-                <summary>✏️ {t.whyNoPercent}</summary>
+                <summary>{t.whyNoPercent}</summary>
                 {t.whyNoPercentBody.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </details>
         </section>
