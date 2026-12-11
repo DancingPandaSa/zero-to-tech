@@ -1,4 +1,4 @@
-.research-lab { display: grid; gap: 24px; min-width: 0; }
+.research-lab { --color-influenza-line: #B4501A; display: grid; gap: 24px; min-width: 0; }
 .rl-notice { border: var(--border); border-radius: var(--border-radius); background: var(--color-butter); padding: 18px; line-height: 1.6; }
 .rl-notice strong { display: block; font-size: 1.15rem; }
 .rl-tabs { display: flex; flex-wrap: wrap; gap: 12px; }

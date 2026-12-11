@@ -1,6 +1,5 @@
 """Select frozen results for display; no fitting, scoring or source mutation."""
 from datetime import date, timedelta
-import hashlib
 import logging
 from errors import ApiError
 from repositories import research_lab_repository as repository
@@ -23,17 +22,43 @@ def selected(mapping, key):
     return mapping[key]
 
 
-def _catalog():
-    descriptive=repository.artifact('descriptive')['series']
-    baseline=repository.artifact('baselines')['series']
-    data=repository.benchmark()
-    return {'sections':['explorer','baseline','time-machine','anomaly'],
-        'explorer_series':[{'id':k,'label':v['label'],'unit':v['unit']} for k,v in descriptive.items()],
-        'symptom_series':[{'id':k,'label':v['label'],'unit':v['unit']} for k,v in baseline.items()],
-        'baseline_configurations':repository.artifact('baseline_comparison'),
-        'lag_record_count':len(repository.artifact('lag')['results']),
-        'scenarios':[{'id':s['scenario_id'],'split':s['split'],'kind':s['kind']} for s in data['observations.json']['scenarios']],
-        'method_configurations':data['configurations.json']}
+def _catalog(request_id):
+    # Each menu depends only on its own section's validated artifacts.
+    data = {'sections':['explorer','baseline','time-machine','anomaly'],
+        'explorer_series':[], 'symptom_series':[], 'time_series':[],
+        'baseline_configurations':[], 'lag_record_count':None,
+        'scenarios':[], 'method_configurations':[], 'section_availability':{}}
+    keys = []
+    benchmark_loaded = False
+    for section in data['sections']:
+        try:
+            section_keys = SECTIONS[section][1]
+            for key in section_keys:
+                repository.artifact(key)
+            if section == 'explorer':
+                source = repository.artifact('descriptive')['series']
+                data['explorer_series'] = _choices(source)
+            elif section == 'baseline':
+                data['symptom_series'] = _choices(repository.artifact('baselines')['series'])
+                data['baseline_configurations'] = repository.artifact('baseline_comparison')
+            elif section == 'time-machine':
+                data['time_series'] = _choices({k:v for k,v in repository.artifact('prepared')['series'].items() if k.startswith('symptom.')})
+                data['lag_record_count'] = len(repository.artifact('lag')['results'])
+            else:
+                benchmark = repository.benchmark()
+                data['scenarios'] = [{'id':s['scenario_id'],'split':s['split'],'kind':s['kind']} for s in benchmark['observations.json']['scenarios']]
+                data['method_configurations'] = benchmark['configurations.json']
+                benchmark_loaded = True
+            keys.extend(section_keys)
+            data['section_availability'][section] = {'status':'available'}
+        except (OSError, ValueError, KeyError, TypeError):
+            logging.getLogger('germ_lab.research_lab').exception('stage=catalog section=%s status=unavailable request_id=%s', section, request_id)
+            data['section_availability'][section] = {'status':'unavailable', 'message':'This section’s validated research artifacts are unavailable.'}
+    return data, keys, benchmark_loaded
+
+
+def _choices(source):
+    return [{'id':k,'label':v['label'],'unit':v['unit']} for k,v in source.items()]
 
 
 def _explorer(q):
@@ -42,7 +67,7 @@ def _explorer(q):
     return {'overview':audit['source_validation']['profile'],'period':audit['date_semantics'],
         'coverage':{'symptom':audit['symptom_coverage_days'],'laboratory':audit['laboratory_coverage_days']},
         'series_id':q.series,'series':entry,'dates':[r['date'] for r in repository.artifact('daily')['days']],
-        'measures':[{ 'date':r['date'],'coverage':r['symptom_coverage'] if entry['path'][0]=='symptoms' else r['laboratory_coverage'],'measure':_leaf(r,entry['path']) } for r in repository.artifact('daily')['days']],
+        'measures':[{ 'date':r['date'],'coverage':r['laboratory_coverage'] if q.series.startswith('laboratory.') else r['symptom_coverage'],'measure':_leaf(r,entry['path']) } for r in repository.artifact('daily')['days']],
         'symptom_distributions':[{'id':k,'description':v['description']} for k,v in catalog.items() if k.startswith('symptom.') and k.endswith('.patients')]}
 
 
@@ -105,17 +130,18 @@ SECTIONS={'catalog':(_catalog,[]),'explorer':(_explorer,['audit','daily','descri
 def response(section,q,request_id):
     try:
         handler,keys=SECTIONS[section]
-        data=handler() if section=='catalog' else handler(q)
-        provenance=[]
-        for key in keys:
-            phase,name=repository.FILES[key]
-            digest=hashlib.sha256((repository.ROOT/'docs/surveillance'/phase/name).read_bytes()).hexdigest()
-            provenance.append({'artifact':phase+'/'+name,'sha256':digest})
-        if section in ('catalog','anomaly'):
-            provenance.append({'artifact':'anomaly-benchmark-v1/manifest.json','sha256':hashlib.sha256((repository.ROOT/'backend/research/data/anomaly_benchmark/v1/manifest.json').read_bytes()).hexdigest()})
+        if section == 'catalog':
+            data, keys, benchmark_loaded = handler(request_id)
+        else:
+            data = handler(q)
+            benchmark_loaded = section == 'anomaly'
+        provenance = [repository.artifact_provenance(key) for key in keys]
+        if benchmark_loaded:
+            provenance.extend(repository.benchmark_provenance())
+        availability = 'partial' if section == 'catalog' and any(v['status'] != 'available' for v in data['section_availability'].values()) else 'available'
         return {'request_id':request_id,'metadata':{'phase':{'catalog':'5.1–5.4','explorer':'5.1','baseline':'5.2','time-machine':'5.3','anomaly':'5.4'}[section],
             'version':'controlled-anomalies-v1' if section=='anomaly' else 'surveillance-research-v1',
-            'definitions':DEFINITIONS,'limitations':[NOTICE,'Retrospective symptom availability lacks verified ingestion history.','Frozen benchmark scores do not establish clinical performance.'],'provenance':provenance},'data':data}
+            'availability':availability, 'definitions':DEFINITIONS + ['Artifact cache: process-local validated snapshots; restart or explicit cache reset loads a replacement bundle. Provenance identifies returned bytes, not later disk edits.'],'limitations':[NOTICE,'Retrospective symptom availability lacks verified ingestion history.','Frozen benchmark scores do not establish clinical performance.'],'provenance':provenance},'data':data}
     except ApiError:
         raise
     except (OSError,ValueError,KeyError,TypeError,StopIteration) as error:

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useResearch } from "./useResearch.js";
-import { ResearchState } from "./Shared.jsx";
+import { ResearchState, ResearchSection } from "./Shared.jsx";
 import "../../css/research-lab.css";
 const Explorer=dynamic(() => import("./DataExplorer.jsx"));
 const Baseline=dynamic(() => import("./BaselineLab.jsx"));
@@ -16,6 +16,6 @@ export default function ResearchLab() {
     return <div className="research-lab">
         <aside className="rl-notice" aria-label="Research limitations"><strong>Research, with limits.</strong> Synthetic educational data only. This is not a validated clinical prediction, forecasting or outbreak early-warning system.</aside>
         <nav className="rl-tabs" aria-label="Research sections">{SECTIONS.map(([id,label]) => <button type="button" key={id} aria-pressed={section === id} onClick={() => setSection(id)}>{label}</button>)}</nav>
-        <ResearchState state={state}>{catalog => <section className="cartoon-card rl-section" aria-label={SECTIONS.find(s => s[0] === section)[1]}><h2>{SECTIONS.find(s => s[0] === section)[1]}</h2><Current key={section} catalog={catalog} /></section>}</ResearchState>
+        <ResearchState state={state}>{catalog => <section className="cartoon-card rl-section" aria-label={SECTIONS.find(s => s[0] === section)[1]}><h2>{SECTIONS.find(s => s[0] === section)[1]}</h2><ResearchSection available={catalog.section_availability?.[section]}><Current key={section} catalog={catalog} /></ResearchSection></section>}</ResearchState>
     </div>;
 }

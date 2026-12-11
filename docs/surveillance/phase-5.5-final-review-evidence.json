@@ -1,0 +1,186 @@
+{
+  "review": "Phase 5.5 final engineering and research review",
+  "date": "2026-12-07",
+  "timezone": "Asia/Taipei",
+  "source_modifications_permitted": false,
+  "test_commands": [
+    {
+      "cwd": "backend",
+      "command": "../.venv/bin/python -m pytest -q",
+      "exit_code": 0,
+      "passed": 449,
+      "warnings": 1,
+      "elapsed_seconds": 40.98
+    },
+    {
+      "cwd": "frontend",
+      "command": "npm test",
+      "exit_code": 0,
+      "passed": 47,
+      "failed": 0
+    },
+    {
+      "cwd": "frontend",
+      "command": "NEXT_PUBLIC_API_URL=http://127.0.0.1:8011 npm run build",
+      "exit_code": 0,
+      "production_export_succeeded": true
+    }
+  ],
+  "reproduction": [
+    {
+      "cwd": "backend",
+      "command": "../.venv/bin/python -m research.surveillance --check",
+      "exit_code": 0,
+      "artifacts": 15
+    },
+    {
+      "cwd": "backend",
+      "command": "../.venv/bin/python -m research.baselines --check",
+      "exit_code": 0,
+      "artifacts": 18
+    },
+    {
+      "cwd": "backend",
+      "command": "../.venv/bin/python -m research.leadlag --check",
+      "exit_code": 0,
+      "artifacts": 18
+    },
+    {
+      "cwd": "backend",
+      "command": "../.venv/bin/python -m research.anomalies --check",
+      "exit_code": 0,
+      "artifacts": 94
+    }
+  ],
+  "integrity": {
+    "frozen_v4": {
+      "services/symptom_extractor.py": {
+        "sha256": "371df74805e82b04620362c859c0d2adccb8c36724f1a4d0a06d6c3985270b1e",
+        "matches": true
+      },
+      "services/symptom_lexicon.py": {
+        "sha256": "66eb1d8d1909fedda863319c00f87c46efef78d71c76cf9ce0ef74e3b4a71216",
+        "matches": true
+      },
+      "services/nlp/__init__.py": {
+        "sha256": "ee443de66e8c1eccd692bbcef5d22f8e4db10c9a9c5b1351d9a01b7cc6342166",
+        "matches": true
+      },
+      "services/nlp/text.py": {
+        "sha256": "1c4a47f97fd853cf1d389805ef2a8eda44ea62870f6f86b67f3dc6a3a8336f5e",
+        "matches": true
+      },
+      "services/nlp/status.py": {
+        "sha256": "7a0696a0c9e60d88f50f3e2f156fc14b7c9673d32feaef0903528076cddeea03",
+        "matches": true
+      },
+      "services/nlp/context.py": {
+        "sha256": "dce64422c83df511ad6aa16e06ea883f95823f46ae9665e5ed37401f3edbb5c8",
+        "matches": true
+      },
+      "services/nlp/measurements.py": {
+        "sha256": "8cedd3c95f54f411f43d5b0c5cef455374550ecee268af8a58a889481b42f7d9",
+        "matches": true
+      }
+    },
+    "source_dataset": {
+      "encounters.json": true,
+      "symptoms.json": true,
+      "laboratory_results.json": true
+    },
+    "coverage_event_sha256_matches": true,
+    "research_outputs": {
+      "5.1": {
+        "checked": 14,
+        "mismatches": []
+      },
+      "5.2": {
+        "checked": 17,
+        "mismatches": []
+      },
+      "5.3": {
+        "checked": 17,
+        "mismatches": []
+      },
+      "5.4": {
+        "checked": 93,
+        "mismatches": []
+      }
+    },
+    "benchmark_files": {
+      "observations.json": true,
+      "labels.json": true,
+      "configurations.json": true
+    },
+    "benchmark_algorithm_hashes": {
+      "backend/research/anomalies/algorithms.py": true,
+      "backend/research/anomalies/benchmark.py": true,
+      "backend/research/anomalies/configuration.py": true,
+      "backend/research/anomalies/labels.py": true
+    },
+    "review_start_file_count": 960,
+    "changed_existing_files_during_review": []
+  },
+  "probes": {
+    "visit_coverage": {
+      "date": "2026-07-12",
+      "series": [
+        "visits.patients",
+        "visits.encounters"
+      ],
+      "outer_coverage": "complete",
+      "nested_measure_coverage": "missing",
+      "source_visit_coverage": "missing",
+      "source_laboratory_coverage": "complete",
+      "value": null
+    },
+    "warm_cache_temporary_copy": {
+      "original_response_value": 2,
+      "mutated_copy_value": 999,
+      "second_response_value": 2,
+      "provenance_matches_mutated_copy": true,
+      "provenance_matches_validated_manifest": false,
+      "original_repository_files_modified": false
+    },
+    "catalog_failure_isolation": {
+      "injection": "process-local benchmark loader ValueError",
+      "catalog_status": 503,
+      "explorer_unique_patients": 600
+    },
+    "hidden_markers_source_arithmetic": {
+      "date": "2026-06-19",
+      "fever_14_day_h2_exceedance_value": 3,
+      "all_series_hidden_y_domain": [
+        0,
+        1
+      ],
+      "marker_y": -346,
+      "browser_reproduction_performed": false
+    }
+  },
+  "contrast_on_FFFDF7": {
+    "ink_292722": 14.667,
+    "muted_6B6458": 5.752,
+    "covid_2b6e3f": 6.063,
+    "influenza_A_e8833a": 2.668,
+    "influenza_B_9F4F16": 5.728,
+    "blue_286C89": 5.74
+  },
+  "screenshots_visually_reviewed": [
+    "desktop-explorer-chart.jpg",
+    "tablet-768.png",
+    "mobile-320-chart.png",
+    "mobile-375-unavailable.png"
+  ],
+  "new_browser_or_screen_reader_checks": false,
+  "findings": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 6,
+    "Low": 3
+  },
+  "remediation_performed": false,
+  "new_dependencies": false,
+  "commit_or_push": false,
+  "phase_6_started": false
+}

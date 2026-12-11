@@ -1,0 +1,116 @@
+{
+  "synthetic": true,
+  "passed": true,
+  "catalog": {
+    "baseline_configurations": 60,
+    "lag_records": 10440,
+    "scenarios": 22,
+    "method_configurations": 8
+  },
+  "examples": {
+    "first_fever_value": 2,
+    "baseline_28_day_h2": {
+      "series": "symptom.fever.patients",
+      "window": 28,
+      "multiplier": 2,
+      "days": 183,
+      "evaluable_days": 62,
+      "unavailable_days": 121,
+      "exceedances": 5,
+      "exceedance_proportion": 0.08064516129032258,
+      "proportion_numerator": 5,
+      "proportion_denominator": 62,
+      "zero_sd_baselines": 0,
+      "current_unavailable": 4,
+      "insufficient_history": 28,
+      "incomplete_history": 90
+    },
+    "lag_plus_one": {
+      "symptom": "symptom.fever.patients",
+      "laboratory": "laboratory.COVID19.positive_patients",
+      "mode": "raw",
+      "lag": 1,
+      "evidence": "complete_feed_source_snapshot",
+      "n_pairs": 161,
+      "pearson": -0.02011556764590088,
+      "spearman": -0.010355725230786967,
+      "reason": null
+    },
+    "unavailable_benchmark": {
+      "scenario_id": "evaluation-zero_variance",
+      "split": "evaluation",
+      "kind": "zero_variance",
+      "configuration": {
+        "id": "ewma_w28_l02",
+        "method": "ewma",
+        "window": 28,
+        "lambda": 0.2,
+        "threshold": 3
+      },
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "evaluable_days": 0,
+      "unavailable_days": 180,
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "event_detection_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "all_event_detection_fraction": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "unavailable_events": 1,
+      "events": [
+        {
+          "event_id": "evaluation-zero_variance-0",
+          "start_date": "2030-04-01",
+          "end_date": "2030-04-20",
+          "evaluable_days": 0,
+          "unavailable_days": 20,
+          "detected": null,
+          "first_detection_date": null,
+          "delay_calendar_days": null
+        }
+      ]
+    }
+  },
+  "chart_fields": {
+    "explorer": "series.values[0]",
+    "baseline": [
+      "points[].value",
+      "points[].mean",
+      "points[].thresholds[2].upper"
+    ],
+    "time_machine": [
+      "current.pearson",
+      "current.n_pairs",
+      "overlay[].laboratory_date"
+    ],
+    "anomaly": "evaluation.*"
+  },
+  "browser_reconciliation": {
+    "baseline_28_day": "5 / 62; 121 unavailable",
+    "time_lag_plus_one": "Pearson -0.0201; n=161; first lab date 2026-06-02"
+  },
+  "full_responses": "api-examples.json",
+  "census_test": "test_research_lab_api.py checks all 31 explorer series, 60 baselines, 10440 lag records and 176 benchmark results."
+}

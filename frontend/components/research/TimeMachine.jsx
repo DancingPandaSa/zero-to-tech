@@ -7,7 +7,7 @@ export default function TimeMachine({catalog}) {
     const [series,setSeries]=useState("symptom.fever.patients"),[pathogen,setPathogen]=useState("COVID19"),[measure,setMeasure]=useState("positive_patients"),[basis,setBasis]=useState("collection"),[method,setMethod]=useState("pearson"),[mode,setMode]=useState("raw"),[lag,setLag]=useState(0);
     const state=useResearch("time-machine",{series,pathogen,measure,date_basis:basis,method,mode,lag});
     return <><p>{catalog.lag_record_count.toLocaleString("en-US")} existing lag records. Positive k pairs symptom t with laboratory t+k; negative k means laboratory observations precede symptoms.</p><div className="rl-filters">
-        <Select label="Symptom & count/rate" value={series} onChange={setSeries} options={catalog.symptom_series} />
+        <Select label="Symptom & count/rate" value={series} onChange={setSeries} options={catalog.time_series ?? catalog.symptom_series} />
         <Select label="Pathogen" value={pathogen} onChange={setPathogen} options={[{id:"COVID19",label:"COVID-19"},{id:"FLU_A",label:"Influenza A"},{id:"FLU_B",label:"Influenza B"}]} />
         <Select label="Laboratory date definition" value={basis} onChange={setBasis} options={[{id:"collection",label:"Specimen collection date"},{id:"availability",label:"First result availability (observed only)"}]} />
         {basis === "collection" && <Select label="Laboratory signal" value={measure} onChange={setMeasure} options={[{id:"positive_patients",label:"Distinct positive patients"},{id:"test_positivity",label:"Definitive test-item positivity"},{id:"definitive_items",label:"Definitive test volume"}]} />}

@@ -33,7 +33,7 @@ class ResearchMetadata(BaseModel):
     phase: str
     version: str
     synthetic: bool = True
-    availability: Literal['available'] = 'available'
+    availability: Literal['available','partial'] = 'available'
     definitions: list[str]
     limitations: list[str]
     provenance: list[Provenance]

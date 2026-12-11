@@ -57,6 +57,10 @@ def test_all_lag_records_accessible_and_convention_preserved():
         data=get('time-machine',series=symptom,pathogen=lab.split('.')[1],measure=lab.split('.')[2] if basis=='collection' else 'positive_patients',date_basis=basis,mode=mode)
         expected=[r for r in source if r['symptom']==symptom and r['laboratory']==lab and r['mode']==mode]
         assert data['curve']==expected
+        assert len(data['heatmap'])==30
+        for cell in data['heatmap']:
+            source_cell=next(r for r in source if r['symptom']==cell['symptom'] and r['laboratory']==('notification.'+cell['pathogen']+'.first_positive_items' if basis=='availability' else 'laboratory.'+cell['pathogen']+'.'+lab.split('.')[2]) and r['mode']==mode and r['lag']==0)
+            assert cell['value']==source_cell['pearson'] and cell['n_pairs']==source_cell['n_pairs']
         total+=len(data['curve'])
     assert total==10440
     for lag,expected_day in [(1,'2026-06-02'),(-1,'2026-05-31')]:
