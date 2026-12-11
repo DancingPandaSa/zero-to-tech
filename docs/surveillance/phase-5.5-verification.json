@@ -1,0 +1,79 @@
+{
+  "phase": "5.5",
+  "backend_tests": {
+    "passed": 449,
+    "warnings": 1,
+    "warning": "Existing OpenTelemetry deprecation"
+  },
+  "frontend_tests": {
+    "passed": 47
+  },
+  "production_build": {
+    "passed": true,
+    "route": "/research",
+    "configuration_files_changed": false,
+    "verification_api_url": "http://127.0.0.1:8011"
+  },
+  "api_source_census": {
+    "explorer_series": 31,
+    "baseline_configurations": 60,
+    "lag_records": 10440,
+    "benchmark_scenarios": 22,
+    "benchmark_configurations": 8,
+    "benchmark_results": 176,
+    "passed": true
+  },
+  "browser_checks": {
+    "desktop": true,
+    "tablet_css_width": 768,
+    "mobile_css_widths": [
+      375,
+      320
+    ],
+    "narrow_label_overlap_fixed_and_rechecked": true,
+    "availability_date_observed_only_notice": true,
+    "zero_variance_displays_na": true,
+    "existing_page_navigation": true,
+    "scope": "Native browser and responsive emulation; no physical-device or exhaustive screen-reader audit"
+  },
+  "preservation": {
+    "baseline_files": 928,
+    "unchanged_protected_files": 922,
+    "authorized_existing_shared_files": [
+      "backend/main.py",
+      "frontend/css/nav.css",
+      "frontend/data/siteData.js",
+      "frontend/lib/api.js"
+    ],
+    "external_practice_changes_left_intact": [
+      "backend/practice3.py",
+      "backend/practice_history.json"
+    ],
+    "unexpected_changes": [],
+    "original_datasets_coverage_previous_research_unchanged": true,
+    "next_config_unchanged": true,
+    "frozen_v4_hash_matches": {
+      "services/symptom_extractor.py": true,
+      "services/symptom_lexicon.py": true,
+      "services/nlp/__init__.py": true,
+      "services/nlp/text.py": true,
+      "services/nlp/status.py": true,
+      "services/nlp/context.py": true,
+      "services/nlp/measurements.py": true
+    },
+    "frozen_benchmark_manifest_checks_passed": true
+  },
+  "screenshots": {
+    "desktop-baseline.jpg": "96cc931e684874a8480ab526dda62f05a81960946634bbf8ec19b0c2c896e310",
+    "desktop-explorer-chart.jpg": "a11cbf7ede7e9f3d3ab6a46f9f5784814a02105ac938d4c2d435196690b124cd",
+    "desktop-explorer.jpg": "25a2835e3f7f93649be88ffe3118b5d4a5f2de80cbffc013fc3e05aa80dfaf36",
+    "mobile-320-chart.png": "f47c7a646a0be8b07360ad88ae2658d0a324c6083df648cd8e7bd3d6b8ec31f8",
+    "mobile-375-overview.png": "70128d3b2d7a5c1744d4bf8ab17606cacafd9002c424d2704f6eb5cb703f54aa",
+    "mobile-375-unavailable.png": "4451436d572c0d61ddd9df6c35cfa4b1d351f9c55ddbe6f6b1087966ef9e138a",
+    "tablet-768-overview.jpg": "7b55c898439821dacd3774f30913df607d26ee1c6a74b34e28e0519740f372f1",
+    "tablet-768.png": "19cb5e26e54d2116a3fd8f4352204d2bc30c40be1442a8903677ff28aeebb104"
+  },
+  "new_dependencies": false,
+  "commit_or_push_by_this_task": false,
+  "phase_6_started": false
+}

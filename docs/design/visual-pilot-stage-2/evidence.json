@@ -1,0 +1,482 @@
+{
+ "stage": "Visual Pilot Stage 2 (Symptom Watch)",
+ "generated": "2026-12-10",
+ "baseline": "Stage 1 build (approved 2026-12-10) and the working tree at the start of Stage 2",
+ "files": {
+  "added": [],
+  "modified": [
+   "frontend/app/surveillance/page.jsx",
+   "frontend/components/KpiStrip.jsx",
+   "frontend/components/surveillance/CohortOutcomes.jsx",
+   "frontend/components/surveillance/CohortSummary.jsx",
+   "frontend/components/surveillance/CohortVisualization.jsx",
+   "frontend/components/surveillance/SurveillanceDashboard.jsx",
+   "frontend/components/surveillance/SurveillanceTrend.jsx",
+   "frontend/components/surveillance/SymptomDistribution.jsx",
+   "frontend/components/surveillance/SymptomSnapshot.jsx",
+   "frontend/css/bi.css",
+   "frontend/css/cohort-outcomes.css",
+   "frontend/css/scientific.css",
+   "frontend/css/surveillance.css",
+   "frontend/data/pageData.js",
+   "frontend/tests/scientific-design.test.js"
+  ],
+  "removed": []
+ },
+ "existing_uncommitted_work": {
+  "user_diffs_from_before_stage_1": "11 of 11 byte-identical",
+  "note": "Diffs that changed during Stage 2 (css/bi.css, data/pageData.js) are Stage 1 pilot edits, not user work."
+ },
+ "protected_hashes": {
+  "source_and_coverage": {
+   "files": 18,
+   "mismatched": [
+    "frontend/data/pageData.js",
+    "frontend/data/siteData.js"
+   ]
+  },
+  "research_code_and_results": {
+   "files": 188,
+   "mismatched": []
+  },
+  "practice": {
+   "files": 6,
+   "mismatched": []
+  },
+  "phase55_existing_work": {
+   "files": 17,
+   "mismatched": []
+  },
+  "configuration_and_dependencies": {
+   "files": 8,
+   "mismatched": []
+  },
+  "frozen_v4": {
+   "files": 7,
+   "mismatched": []
+  },
+  "frozen_manifests": {
+   "files": 2,
+   "mismatched": []
+  }
+ },
+ "tests": {
+  "frontend_npm_test": "64 pass / 0 fail (64 tests; 3 new or replaced in Stage 2)",
+  "backend_pytest": "458 passed, 1 warning in 34.87s",
+  "mounted_browser_regressions": "PASS: mounted React regressions",
+  "research_reproducibility": [
+   "== research.surveillance",
+   "PASS: 15 deterministic research artifacts; synthetic only, no predictive claims.",
+   "exit 0",
+   "== research.baselines",
+   "PASS: 18 artifacts; mode=check",
+   "exit 0",
+   "== research.leadlag",
+   "PASS: 18 synthetic lead-lag artifacts; mode=check",
+   "exit 0",
+   "== research.anomalies",
+   "PASS: 94 controlled-benchmark artifacts; mode=check",
+   "exit 0"
+  ],
+  "build": "success",
+  "git_diff_check": "clean"
+ },
+ "data_integrity": {
+  "method": "Same backend; Stage 1 build vs Stage 2 build at 1440 px; states driven through the real controls; compared every trend path d, marker (position, radius, hollow/filled), hover title, axis label, readout, table row, KPI (label, value, detail, comparison), distribution bar (aria-label, width, value), Sankey flow (d, count, label) and node rect, outcome bar, coverage text, cohort scope text and legend state.",
+  "states": {
+   "default": {
+    "identical": true,
+    "sizes": {
+     "paths": 5,
+     "circles": 5,
+     "tableRows": 98,
+     "kpis": 9,
+     "cohortKpis": 7,
+     "flows": 11,
+     "coBars": 0,
+     "unavailable": 0
+    },
+    "kpiSample": [
+     [
+      "Fever",
+      "1",
+      "Unique patients",
+      "0 vs previous day (0.0%)"
+     ],
+     [
+      "Cough",
+      "2",
+      "Unique patients",
+      "0 vs previous day (0.0%)"
+     ]
+    ]
+   },
+   "visit type: emergency (applied)": {
+    "identical": true,
+    "sizes": {
+     "paths": 5,
+     "circles": 5,
+     "tableRows": 98,
+     "kpis": 9,
+     "cohortKpis": 7,
+     "flows": 11,
+     "coBars": 0,
+     "unavailable": 0
+    },
+    "kpiSample": [
+     [
+      "Fever",
+      "0",
+      "Unique patients",
+      "0 vs previous day · no percentage baseline"
+     ],
+     [
+      "Cough",
+      "1",
+      "Unique patients",
+      "+1 vs previous day · no percentage baseline"
+     ]
+    ]
+   },
+   "selected day 2026-11-20 (partial symptom feed, applied)": {
+    "identical": true,
+    "sizes": {
+     "paths": 5,
+     "circles": 5,
+     "tableRows": 98,
+     "kpis": 9,
+     "cohortKpis": 7,
+     "flows": 11,
+     "coBars": 0,
+     "unavailable": 9
+    },
+    "kpiSample": [
+     [
+      "Fever",
+      "—",
+      "1 observed · partial coverage",
+      "Previous-day comparison unavailable"
+     ],
+     [
+      "Cough",
+      "—",
+      "1 observed · partial coverage",
+      "Previous-day comparison unavailable"
+     ]
+    ]
+   },
+   "daily counts + 90D window": {
+    "identical": true,
+    "sizes": {
+     "paths": 5,
+     "circles": 29,
+     "tableRows": 218,
+     "kpis": 9,
+     "cohortKpis": 7,
+     "flows": 11,
+     "coBars": 0,
+     "unavailable": 9
+    },
+    "kpiSample": [
+     [
+      "Fever",
+      "—",
+      "1 observed · partial coverage",
+      "Previous-day comparison unavailable"
+     ],
+     [
+      "Cough",
+      "—",
+      "1 observed · partial coverage",
+      "Previous-day comparison unavailable"
+     ]
+    ]
+   },
+   "all symptom series + All window": {
+    "identical": true,
+    "sizes": {
+     "paths": 10,
+     "circles": 61,
+     "tableRows": 404,
+     "kpis": 9,
+     "cohortKpis": 7,
+     "flows": 11,
+     "coBars": 0,
+     "unavailable": 9
+    },
+    "kpiSample": [
+     [
+      "Fever",
+      "—",
+      "1 observed · partial coverage",
+      "Previous-day comparison unavailable"
+     ],
+     [
+      "Cough",
+      "—",
+      "1 observed · partial coverage",
+      "Previous-day comparison unavailable"
+     ]
+    ]
+   },
+   "cohort: Fever (applied)": {
+    "identical": true,
+    "sizes": {
+     "paths": 10,
+     "circles": 61,
+     "tableRows": 404,
+     "kpis": 9,
+     "cohortKpis": 7,
+     "flows": 11,
+     "coBars": 0,
+     "unavailable": 9
+    },
+    "kpiSample": [
+     [
+      "Fever",
+      "—",
+      "1 observed · partial coverage",
+      "Previous-day comparison unavailable"
+     ],
+     [
+      "Cough",
+      "—",
+      "1 observed · partial coverage",
+      "Previous-day comparison unavailable"
+     ]
+    ]
+   },
+   "cohort: bar mode": {
+    "identical": true,
+    "sizes": {
+     "paths": 10,
+     "circles": 61,
+     "tableRows": 404,
+     "kpis": 9,
+     "cohortKpis": 7,
+     "flows": 0,
+     "coBars": 10,
+     "unavailable": 9
+    },
+    "kpiSample": [
+     [
+      "Fever",
+      "—",
+      "1 observed · partial coverage",
+      "Previous-day comparison unavailable"
+     ],
+     [
+      "Cough",
+      "—",
+      "1 observed · partial coverage",
+      "Previous-day comparison unavailable"
+     ]
+    ]
+   }
+  }
+ },
+ "other_pages": {
+  "method": "Computed styles of every element in <main>, 1440 and 390, direct load and after client navigation from Symptom Watch.",
+  "identical": {
+   "index@1440:direct": true,
+   "index@1440:afterNavigation": true,
+   "detective@1440:direct": true,
+   "detective@1440:afterNavigation": true,
+   "map@1440:direct": true,
+   "map@1440:afterNavigation": true,
+   "research@1440:direct": true,
+   "research@1440:afterNavigation": true,
+   "dashboard@1440:direct": false,
+   "dashboard@1440:afterNavigation": false,
+   "index@390:direct": true,
+   "index@390:afterNavigation": true,
+   "detective@390:direct": true,
+   "detective@390:afterNavigation": true,
+   "map@390:direct": true,
+   "map@390:afterNavigation": true,
+   "research@390:direct": true,
+   "research@390:afterNavigation": true,
+   "dashboard@390:direct": false,
+   "dashboard@390:afterNavigation": false
+  },
+  "virus_tracker_difference": "one property: dl.gl-kpi background-color #E4E6EB -> #FFFFFF (dividers now drawn per item; visual result unchanged)"
+ },
+ "accessibility": {
+  "touch_targets_390": {
+   "total": 61,
+   "under44": []
+  },
+  "keyboard_stops_checked": 60,
+  "unringed": [],
+  "unnamed": [],
+  "names": {
+   "charts": [
+    "img: Symptom trends. Gaps mean unavailable complete counts. Use the shared date-range navigator or touch a point to read exact values.",
+    "img: Laboratory-positive patient trends. Gaps mean unavailable complete counts. Use the shared date-range navigator or touch a point to read exact values."
+   ],
+   "regions": [
+    "Symptom distribution table",
+    "Symptom trends. Use the shared range navigator to explore dates.",
+    "Symptom trends data table",
+    "Laboratory-positive patient trends. Use the shared range navigator to explore dates.",
+    "Laboratory-positive patient trends data table",
+    "Pathogen numerators and denominators",
+    "Cohort Sankey diagram, scroll horizontally to see every column",
+    "Cohort outcome data table",
+    "Sankey flow data table"
+   ],
+   "kpiLists": [
+    "Symptom counts for 2026-11-30",
+    "Observed cohort summary"
+   ],
+   "live": 3,
+   "pressed": 19,
+   "headings": [
+    "H1 Symptom and laboratory surveillance",
+    "H2 Page filters",
+    "H2 Daily symptom snapshot",
+    "H2 Daily symptom distribution",
+    "H2 Chart display window",
+    "H2 Symptom trends",
+    "H2 Laboratory-positive patient trends",
+    "H2 Symptom-to-laboratory outcomes"
+   ]
+  },
+  "contrast": [
+   "PASS 9.30:1 (needs 3.0) Fever line/node on white",
+   "PASS 8.52:1 (needs 3.0) Fever bar on subtle track",
+   "PASS 5.35:1 (needs 3.0) Cough line/node on white",
+   "PASS 4.90:1 (needs 3.0) Cough bar on subtle track",
+   "PASS 3.94:1 (needs 3.0) Sore throat line/node on white",
+   "PASS 3.61:1 (needs 3.0) Sore throat bar on subtle track",
+   "PASS 8.89:1 (needs 3.0) Runny nose line/node on white",
+   "PASS 8.15:1 (needs 3.0) Runny nose bar on subtle track",
+   "PASS 8.58:1 (needs 3.0) Headache line/node on white",
+   "PASS 7.86:1 (needs 3.0) Headache bar on subtle track",
+   "PASS 3.39:1 (needs 3.0) Fatigue line/node on white",
+   "PASS 3.10:1 (needs 3.0) Fatigue bar on subtle track",
+   "PASS 15.55:1 (needs 3.0) Shortness of breath line/node on white",
+   "PASS 14.26:1 (needs 3.0) Shortness of breath bar on subtle track",
+   "PASS 3.54:1 (needs 3.0) COVID-19 line/node on white",
+   "PASS 3.25:1 (needs 3.0) COVID-19 bar on subtle track",
+   "PASS 3.57:1 (needs 3.0) Influenza A line/node on white",
+   "PASS 3.27:1 (needs 3.0) Influenza A bar on subtle track",
+   "PASS 6.18:1 (needs 3.0) Influenza B line/node on white",
+   "PASS 5.67:1 (needs 3.0) Influenza B bar on subtle track",
+   "PASS 4.97:1 (needs 3.0) Other outcomes (secondary grey) line/node on white",
+   "PASS 4.55:1 (needs 3.0) Other outcomes (secondary grey) bar on subtle track",
+   "PASS 4.55:1 (needs 4.5) Tag text on subtle",
+   "PASS 4.97:1 (needs 4.5) Hidden-series legend text on white",
+   "PASS 14.26:1 (needs 4.5) Readout text on subtle",
+   "PASS 6.54:1 (needs 4.5) Alert text on white",
+   "PASS 13.83:1 (needs 4.5) Pressed button text on accent tint",
+   "PASS 7.05:1 (needs 3.0) Pressed button border on white",
+   "PASS 15.55:1 (needs 4.5) Sankey node label on white halo",
+   "PASS 4.97:1 (needs 4.5) Sankey node count on white halo"
+  ]
+ },
+ "layout": {
+  "surveillance@1440": {
+   "scrollWidth": 1440,
+   "width": 1440,
+   "overflow": [],
+   "errors": []
+  },
+  "surveillance@1280": {
+   "scrollWidth": 1280,
+   "width": 1280,
+   "overflow": [],
+   "errors": []
+  },
+  "surveillance@901": {
+   "scrollWidth": 901,
+   "width": 901,
+   "overflow": [],
+   "errors": []
+  },
+  "surveillance@899": {
+   "scrollWidth": 899,
+   "width": 899,
+   "overflow": [],
+   "errors": []
+  },
+  "surveillance@768": {
+   "scrollWidth": 768,
+   "width": 768,
+   "overflow": [],
+   "errors": []
+  },
+  "surveillance@390": {
+   "scrollWidth": 390,
+   "width": 390,
+   "overflow": [],
+   "errors": []
+  },
+  "surveillance@375": {
+   "scrollWidth": 375,
+   "width": 375,
+   "overflow": [],
+   "errors": []
+  },
+  "index@1440": {
+   "scrollWidth": 1440,
+   "width": 1440,
+   "overflow": [],
+   "errors": []
+  },
+  "index@390": {
+   "scrollWidth": 390,
+   "width": 390,
+   "overflow": [],
+   "errors": []
+  },
+  "dashboard@1440": {
+   "scrollWidth": 1440,
+   "width": 1440,
+   "overflow": [],
+   "errors": []
+  },
+  "dashboard@390": {
+   "scrollWidth": 390,
+   "width": 390,
+   "overflow": [],
+   "errors": []
+  },
+  "research@1440": {
+   "scrollWidth": 1440,
+   "width": 1440,
+   "overflow": [],
+   "errors": []
+  },
+  "research@390": {
+   "scrollWidth": 390,
+   "width": 390,
+   "overflow": [],
+   "errors": []
+  },
+  "detective@1440": {
+   "scrollWidth": 1440,
+   "width": 1440,
+   "overflow": [],
+   "errors": []
+  },
+  "detective@390": {
+   "scrollWidth": 390,
+   "width": 390,
+   "overflow": [],
+   "errors": []
+  },
+  "map@1440": {
+   "scrollWidth": 1440,
+   "width": 1440,
+   "overflow": [],
+   "errors": []
+  },
+  "map@390": {
+   "scrollWidth": 390,
+   "width": 390,
+   "overflow": [],
+   "errors": []
+  }
+ }
+}

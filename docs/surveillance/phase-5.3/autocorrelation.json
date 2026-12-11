@@ -1,0 +1,1031 @@
+{
+  "synthetic": true,
+  "results": [
+    {
+      "series": "symptom.fever.patients",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 174,
+      "pearson": 0.023411035499636378,
+      "spearman": -0.012643540459587028,
+      "reason": null
+    },
+    {
+      "series": "symptom.fever.patients",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 168,
+      "pearson": 0.12085294502255234,
+      "spearman": 0.13478896642910032,
+      "reason": null
+    },
+    {
+      "series": "symptom.fever.patients",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 144,
+      "pearson": 0.8973370185746954,
+      "spearman": 0.841841596336044,
+      "reason": null
+    },
+    {
+      "series": "symptom.fever.patients",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 117,
+      "pearson": 0.5052244408627329,
+      "spearman": 0.42566331252734685,
+      "reason": null
+    },
+    {
+      "series": "symptom.fever.patients",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 169,
+      "pearson": -0.5163511516962994,
+      "spearman": -0.4964849767435988,
+      "reason": null
+    },
+    {
+      "series": "symptom.fever.patients",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 159,
+      "pearson": 0.10685819141188772,
+      "spearman": 0.14481634768070287,
+      "reason": null
+    },
+    {
+      "series": "symptom.fever.rate",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 166,
+      "pearson": 0.06911202012518043,
+      "spearman": 0.06620427135586213,
+      "reason": null
+    },
+    {
+      "series": "symptom.fever.rate",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 158,
+      "pearson": 0.010324611199305625,
+      "spearman": 0.034170878179269705,
+      "reason": null
+    },
+    {
+      "series": "symptom.fever.rate",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 122,
+      "pearson": 0.8840486529999693,
+      "spearman": 0.8757597692885731,
+      "reason": null
+    },
+    {
+      "series": "symptom.fever.rate",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 89,
+      "pearson": -0.022119818593318217,
+      "spearman": -0.04935585803761348,
+      "reason": null
+    },
+    {
+      "series": "symptom.fever.rate",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 158,
+      "pearson": -0.5115798058136057,
+      "spearman": -0.5168945017955212,
+      "reason": null
+    },
+    {
+      "series": "symptom.fever.rate",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 145,
+      "pearson": 0.05830231982937859,
+      "spearman": 0.056997580662913064,
+      "reason": null
+    },
+    {
+      "series": "symptom.cough.patients",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 174,
+      "pearson": 0.055601840682930365,
+      "spearman": 0.06197132111593053,
+      "reason": null
+    },
+    {
+      "series": "symptom.cough.patients",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 168,
+      "pearson": 0.09479166446379327,
+      "spearman": 0.06629064638271687,
+      "reason": null
+    },
+    {
+      "series": "symptom.cough.patients",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 144,
+      "pearson": 0.915952090628566,
+      "spearman": 0.8876824947481363,
+      "reason": null
+    },
+    {
+      "series": "symptom.cough.patients",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 117,
+      "pearson": 0.36517966244790295,
+      "spearman": 0.10121238458894574,
+      "reason": null
+    },
+    {
+      "series": "symptom.cough.patients",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 169,
+      "pearson": -0.5168320001164095,
+      "spearman": -0.4814542035996874,
+      "reason": null
+    },
+    {
+      "series": "symptom.cough.patients",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 159,
+      "pearson": 0.02763902340319638,
+      "spearman": 0.019707813499783497,
+      "reason": null
+    },
+    {
+      "series": "symptom.cough.rate",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 166,
+      "pearson": 0.034526212267249216,
+      "spearman": 0.032075816520093135,
+      "reason": null
+    },
+    {
+      "series": "symptom.cough.rate",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 158,
+      "pearson": -0.13100730115961695,
+      "spearman": -0.12364902605265105,
+      "reason": null
+    },
+    {
+      "series": "symptom.cough.rate",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 120,
+      "pearson": 0.8900520762409168,
+      "spearman": 0.8812478835831331,
+      "reason": null
+    },
+    {
+      "series": "symptom.cough.rate",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 82,
+      "pearson": 0.06890028908842263,
+      "spearman": 0.03663641764463264,
+      "reason": null
+    },
+    {
+      "series": "symptom.cough.rate",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 158,
+      "pearson": -0.5297422051030005,
+      "spearman": -0.5167722632327318,
+      "reason": null
+    },
+    {
+      "series": "symptom.cough.rate",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 144,
+      "pearson": -0.13479215544086842,
+      "spearman": -0.14220024177179003,
+      "reason": null
+    },
+    {
+      "series": "symptom.sore_throat.patients",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 174,
+      "pearson": 0.035239812670295474,
+      "spearman": 0.06959364807309931,
+      "reason": null
+    },
+    {
+      "series": "symptom.sore_throat.patients",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 168,
+      "pearson": 0.043991278713668466,
+      "spearman": 0.12912774387719386,
+      "reason": null
+    },
+    {
+      "series": "symptom.sore_throat.patients",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 144,
+      "pearson": 0.9099838387717949,
+      "spearman": 0.883187350376767,
+      "reason": null
+    },
+    {
+      "series": "symptom.sore_throat.patients",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 117,
+      "pearson": 0.33890580485700506,
+      "spearman": 0.2848918170288971,
+      "reason": null
+    },
+    {
+      "series": "symptom.sore_throat.patients",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 169,
+      "pearson": -0.5054628153968527,
+      "spearman": -0.5104119930961601,
+      "reason": null
+    },
+    {
+      "series": "symptom.sore_throat.patients",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 159,
+      "pearson": -0.09508265999777897,
+      "spearman": -0.05113586008700654,
+      "reason": null
+    },
+    {
+      "series": "symptom.sore_throat.rate",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 166,
+      "pearson": 0.02549335741017066,
+      "spearman": 0.010604032978953574,
+      "reason": null
+    },
+    {
+      "series": "symptom.sore_throat.rate",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 158,
+      "pearson": 0.007465938286365522,
+      "spearman": 0.035449349388899695,
+      "reason": null
+    },
+    {
+      "series": "symptom.sore_throat.rate",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 126,
+      "pearson": 0.8434068472210576,
+      "spearman": 0.8200235840447553,
+      "reason": null
+    },
+    {
+      "series": "symptom.sore_throat.rate",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 93,
+      "pearson": 0.12902214452296276,
+      "spearman": 0.05104907895060119,
+      "reason": null
+    },
+    {
+      "series": "symptom.sore_throat.rate",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 159,
+      "pearson": -0.4625157391586161,
+      "spearman": -0.5116044436299422,
+      "reason": null
+    },
+    {
+      "series": "symptom.sore_throat.rate",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 144,
+      "pearson": -0.053631680730689454,
+      "spearman": -0.0587589526933208,
+      "reason": null
+    },
+    {
+      "series": "symptom.runny_nose.patients",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 174,
+      "pearson": -0.0022884523867374553,
+      "spearman": 0.0017513915573971748,
+      "reason": null
+    },
+    {
+      "series": "symptom.runny_nose.patients",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 168,
+      "pearson": 0.0787464349559882,
+      "spearman": 0.016646349071923746,
+      "reason": null
+    },
+    {
+      "series": "symptom.runny_nose.patients",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 144,
+      "pearson": 0.9204301438315642,
+      "spearman": 0.8958283600799516,
+      "reason": null
+    },
+    {
+      "series": "symptom.runny_nose.patients",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 117,
+      "pearson": 0.5077295240800886,
+      "spearman": 0.39013738160584605,
+      "reason": null
+    },
+    {
+      "series": "symptom.runny_nose.patients",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 169,
+      "pearson": -0.5754993474690336,
+      "spearman": -0.5424881744793608,
+      "reason": null
+    },
+    {
+      "series": "symptom.runny_nose.patients",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 159,
+      "pearson": 0.02301622961404862,
+      "spearman": 0.013713365912266868,
+      "reason": null
+    },
+    {
+      "series": "symptom.runny_nose.rate",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 162,
+      "pearson": 0.002391005131123951,
+      "spearman": 0.004707395949453859,
+      "reason": null
+    },
+    {
+      "series": "symptom.runny_nose.rate",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 155,
+      "pearson": -0.05428602926110137,
+      "spearman": -0.0816636483721685,
+      "reason": null
+    },
+    {
+      "series": "symptom.runny_nose.rate",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 117,
+      "pearson": 0.7844843447504869,
+      "spearman": 0.7606430931905495,
+      "reason": null
+    },
+    {
+      "series": "symptom.runny_nose.rate",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 84,
+      "pearson": -0.05938246574154376,
+      "spearman": -0.008786990344245961,
+      "reason": null
+    },
+    {
+      "series": "symptom.runny_nose.rate",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 153,
+      "pearson": -0.47396757241168547,
+      "spearman": -0.4386213474914176,
+      "reason": null
+    },
+    {
+      "series": "symptom.runny_nose.rate",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 138,
+      "pearson": -0.06610233212129404,
+      "spearman": -0.07094703935259562,
+      "reason": null
+    },
+    {
+      "series": "symptom.ili.patients",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 174,
+      "pearson": 0.11357495450732932,
+      "spearman": 0.1374559266446345,
+      "reason": null
+    },
+    {
+      "series": "symptom.ili.patients",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 168,
+      "pearson": 0.0932613426377574,
+      "spearman": 0.07120453632205283,
+      "reason": null
+    },
+    {
+      "series": "symptom.ili.patients",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 144,
+      "pearson": 0.9117658285829537,
+      "spearman": 0.8747876431885121,
+      "reason": null
+    },
+    {
+      "series": "symptom.ili.patients",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 117,
+      "pearson": -0.00028842439247977835,
+      "spearman": -0.005350542651640747,
+      "reason": null
+    },
+    {
+      "series": "symptom.ili.patients",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 169,
+      "pearson": -0.5416823118427048,
+      "spearman": -0.5248894219949158,
+      "reason": null
+    },
+    {
+      "series": "symptom.ili.patients",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 159,
+      "pearson": 0.0005103777976570201,
+      "spearman": 0.0014089512251261455,
+      "reason": null
+    },
+    {
+      "series": "symptom.ili.rate",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 166,
+      "pearson": 0.15954319607096326,
+      "spearman": 0.15641245713825525,
+      "reason": null
+    },
+    {
+      "series": "symptom.ili.rate",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 158,
+      "pearson": 0.01769088985020633,
+      "spearman": 0.05423241990523337,
+      "reason": null
+    },
+    {
+      "series": "symptom.ili.rate",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 120,
+      "pearson": 0.9422731185081017,
+      "spearman": 0.8795935103296432,
+      "reason": null
+    },
+    {
+      "series": "symptom.ili.rate",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 86,
+      "pearson": 0.038274944285407675,
+      "spearman": -0.05302460592788699,
+      "reason": null
+    },
+    {
+      "series": "symptom.ili.rate",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 158,
+      "pearson": -0.5867697058580245,
+      "spearman": -0.5315289929528844,
+      "reason": null
+    },
+    {
+      "series": "symptom.ili.rate",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 144,
+      "pearson": -0.06953394972049647,
+      "spearman": -0.05854258329813739,
+      "reason": null
+    },
+    {
+      "series": "laboratory.COVID19.positive_patients",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 148,
+      "pearson": 0.11585632031245331,
+      "spearman": 0.16453937505645405,
+      "reason": null
+    },
+    {
+      "series": "laboratory.COVID19.positive_patients",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 143,
+      "pearson": -0.09111848013089106,
+      "spearman": -0.06384682766028178,
+      "reason": null
+    },
+    {
+      "series": "laboratory.COVID19.positive_patients",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 67,
+      "pearson": 0.9186666701258426,
+      "spearman": 0.9188407071429955,
+      "reason": null
+    },
+    {
+      "series": "laboratory.COVID19.positive_patients",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 20,
+      "pearson": null,
+      "spearman": null,
+      "reason": "insufficient_pairs"
+    },
+    {
+      "series": "laboratory.COVID19.positive_patients",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 130,
+      "pearson": -0.5243155921678416,
+      "spearman": -0.4527310043900786,
+      "reason": null
+    },
+    {
+      "series": "laboratory.COVID19.positive_patients",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 110,
+      "pearson": -0.061191122797897346,
+      "spearman": -0.028792711463468536,
+      "reason": null
+    },
+    {
+      "series": "laboratory.COVID19.definitive_items",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 148,
+      "pearson": 0.21003826730845535,
+      "spearman": 0.1942404272979996,
+      "reason": null
+    },
+    {
+      "series": "laboratory.COVID19.definitive_items",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 143,
+      "pearson": 0.2312080292957659,
+      "spearman": 0.23376021849798945,
+      "reason": null
+    },
+    {
+      "series": "laboratory.COVID19.definitive_items",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 67,
+      "pearson": 0.9545437128165926,
+      "spearman": 0.9148560726175698,
+      "reason": null
+    },
+    {
+      "series": "laboratory.COVID19.definitive_items",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 20,
+      "pearson": null,
+      "spearman": null,
+      "reason": "insufficient_pairs"
+    },
+    {
+      "series": "laboratory.COVID19.definitive_items",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 130,
+      "pearson": -0.5628264307112284,
+      "spearman": -0.5510818402012889,
+      "reason": null
+    },
+    {
+      "series": "laboratory.COVID19.definitive_items",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 110,
+      "pearson": 0.1894012646174791,
+      "spearman": 0.2614768331572681,
+      "reason": null
+    },
+    {
+      "series": "laboratory.COVID19.test_positivity",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 122,
+      "pearson": 0.05489244493765554,
+      "spearman": 0.07835737395768413,
+      "reason": null
+    },
+    {
+      "series": "laboratory.COVID19.test_positivity",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 116,
+      "pearson": -0.022714951506260076,
+      "spearman": -0.0421374651801238,
+      "reason": null
+    },
+    {
+      "series": "laboratory.COVID19.test_positivity",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 34,
+      "pearson": 0.8462784635155394,
+      "spearman": 0.7644131943633654,
+      "reason": null
+    },
+    {
+      "series": "laboratory.COVID19.test_positivity",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 6,
+      "pearson": null,
+      "spearman": null,
+      "reason": "insufficient_pairs"
+    },
+    {
+      "series": "laboratory.COVID19.test_positivity",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 99,
+      "pearson": -0.461229006715768,
+      "spearman": -0.5041930430570803,
+      "reason": null
+    },
+    {
+      "series": "laboratory.COVID19.test_positivity",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 74,
+      "pearson": -0.004637286098642135,
+      "spearman": 0.004443181766434877,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_A.positive_patients",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 148,
+      "pearson": 0.0005297696336051987,
+      "spearman": 0.036603998438828965,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_A.positive_patients",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 143,
+      "pearson": 0.14389568624037688,
+      "spearman": 0.1615530251633012,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_A.positive_patients",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 67,
+      "pearson": 0.939618106026653,
+      "spearman": 0.9352403489179019,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_A.positive_patients",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 20,
+      "pearson": null,
+      "spearman": null,
+      "reason": "insufficient_pairs"
+    },
+    {
+      "series": "laboratory.FLU_A.positive_patients",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 130,
+      "pearson": -0.5568238158725942,
+      "spearman": -0.49009943803884165,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_A.positive_patients",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 110,
+      "pearson": 0.18634028909320086,
+      "spearman": 0.15630327502336294,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_A.definitive_items",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 148,
+      "pearson": 0.22123517088894612,
+      "spearman": 0.23575014902270508,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_A.definitive_items",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 143,
+      "pearson": 0.2676664206877888,
+      "spearman": 0.2997770712015393,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_A.definitive_items",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 67,
+      "pearson": 0.9566346088039863,
+      "spearman": 0.9279579501447884,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_A.definitive_items",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 20,
+      "pearson": null,
+      "spearman": null,
+      "reason": "insufficient_pairs"
+    },
+    {
+      "series": "laboratory.FLU_A.definitive_items",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 130,
+      "pearson": -0.5431643404047598,
+      "spearman": -0.47369900343497895,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_A.definitive_items",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 110,
+      "pearson": 0.19377477580557617,
+      "spearman": 0.23215639293400056,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_A.test_positivity",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 117,
+      "pearson": 0.0993642821404899,
+      "spearman": 0.09931749930918214,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_A.test_positivity",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 107,
+      "pearson": -0.12124965383370881,
+      "spearman": -0.0875937541072599,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_A.test_positivity",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 30,
+      "pearson": 0.9020749234132239,
+      "spearman": 0.8904141549010959,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_A.test_positivity",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 6,
+      "pearson": null,
+      "spearman": null,
+      "reason": "insufficient_pairs"
+    },
+    {
+      "series": "laboratory.FLU_A.test_positivity",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 95,
+      "pearson": -0.4661467915804862,
+      "spearman": -0.4498963884625794,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_A.test_positivity",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 64,
+      "pearson": -0.021153161781285377,
+      "spearman": -0.009046892487030764,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_B.positive_patients",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 148,
+      "pearson": 0.05326021955992504,
+      "spearman": 0.0641014613093816,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_B.positive_patients",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 143,
+      "pearson": 0.08956914490073574,
+      "spearman": 0.07901962167855056,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_B.positive_patients",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 67,
+      "pearson": 0.9017207120755308,
+      "spearman": 0.8200858985104643,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_B.positive_patients",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 20,
+      "pearson": null,
+      "spearman": null,
+      "reason": "insufficient_pairs"
+    },
+    {
+      "series": "laboratory.FLU_B.positive_patients",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 130,
+      "pearson": -0.5369072188356598,
+      "spearman": -0.4520624882382009,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_B.positive_patients",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 110,
+      "pearson": 0.08096005496551503,
+      "spearman": 0.06813198548476397,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_B.definitive_items",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 148,
+      "pearson": 0.14761348728689927,
+      "spearman": 0.14928074483036047,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_B.definitive_items",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 143,
+      "pearson": 0.2615852975548495,
+      "spearman": 0.2559700852030635,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_B.definitive_items",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 67,
+      "pearson": 0.9455258531173635,
+      "spearman": 0.8986138510713718,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_B.definitive_items",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 20,
+      "pearson": null,
+      "spearman": null,
+      "reason": "insufficient_pairs"
+    },
+    {
+      "series": "laboratory.FLU_B.definitive_items",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 130,
+      "pearson": -0.5866462157763658,
+      "spearman": -0.531523331811482,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_B.definitive_items",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 110,
+      "pearson": 0.22204392376655208,
+      "spearman": 0.22422275735422909,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_B.test_positivity",
+      "mode": "raw",
+      "lag": 1,
+      "n_pairs": 115,
+      "pearson": 0.01571053580304586,
+      "spearman": 0.013005671046013105,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_B.test_positivity",
+      "mode": "raw",
+      "lag": 7,
+      "n_pairs": 105,
+      "pearson": -0.07761580379642549,
+      "spearman": -0.017271662389977998,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_B.test_positivity",
+      "mode": "trailing7",
+      "lag": 1,
+      "n_pairs": 27,
+      "pearson": null,
+      "spearman": null,
+      "reason": "insufficient_pairs"
+    },
+    {
+      "series": "laboratory.FLU_B.test_positivity",
+      "mode": "trailing7",
+      "lag": 7,
+      "n_pairs": 3,
+      "pearson": null,
+      "spearman": null,
+      "reason": "insufficient_pairs"
+    },
+    {
+      "series": "laboratory.FLU_B.test_positivity",
+      "mode": "difference1",
+      "lag": 1,
+      "n_pairs": 91,
+      "pearson": -0.513215054445952,
+      "spearman": -0.44774298712132465,
+      "reason": null
+    },
+    {
+      "series": "laboratory.FLU_B.test_positivity",
+      "mode": "difference1",
+      "lag": 7,
+      "n_pairs": 61,
+      "pearson": -0.07276487874513705,
+      "spearman": -0.05183310431379908,
+      "reason": null
+    }
+  ]
+}

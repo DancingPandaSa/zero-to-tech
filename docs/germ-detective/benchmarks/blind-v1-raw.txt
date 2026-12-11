@@ -1,0 +1,366 @@
+# Blind set v1 — raw output, one run per rules version, 2026-12-06
+# blind sha256 178842d58388353516370af568ab8c20e8f0dca30acf035973456e033e3efa96
+
+========== rules v3 · all ==========
+Sentences fully correct : 56/100
+  … statuses only       : 63/100
+Present precision       : 0.895
+Present recall          : 0.740
+Present F1              : 0.811
+Negation (absent) acc.  : 0.583 (14/24)
+Uncertain accuracy      : 0.667 (8/12)
+Duration accuracy       : 1.000 (0/0)
+Red-flag recall         : 0.367 (11/30)
+Experiencer  accuracy : 0.981 (104/106 found symptoms; 34 not found)
+  … non-default recall  : 0.679 (19/28)
+Temporality  accuracy : 0.943 (100/106 found symptoms; 34 not found)
+  … non-default recall  : 0.500 (10/20)
+
+Failures:
+  bl-en-009 fatigue: expected present, got unknown | Headache, stuffy nose and feeling wiped out.
+  bl-en-011 headache: expected present, got unknown | No cough, no sore throat, but my head is killing me.
+  bl-en-013 fever: expected absent, got present | Fever? Nope.
+  bl-en-016 sore_throat: expected absent, got present | I wouldn't call it a sore throat, more of a tickle.
+  bl-en-017 dizziness: expected absent, got unknown | Not dizzy, not short of breath, just tired.
+  bl-en-018 sore_throat: expected absent, got present | It isn't my throat that hurts, it's my head.
+  bl-en-018 headache: expected present, got unknown | It isn't my throat that hurts, it's my head.
+  bl-en-022 sore_throat: expected uncertain, got present | Could be a sore throat starting, maybe.
+  bl-en-024 fever: expected uncertain, got unknown | I may have had a slight temperature earlier.
+  bl-en-029 abdominal_pain: expected present, got unknown | My little boy has no fever but complains his tummy hurts all the time.
+  bl-en-029 fever experiencer: expected family, got self | My little boy has no fever but complains his tummy hurts all the time.
+  bl-en-030 trouble_breathing: expected present, got unknown | Grandpa's lips look blue and he's breathing really fast.
+  bl-en-033 chest_pain: expected present, got unknown | She says her chest feels tight.
+  bl-en-036 headache: expected present, got unknown | Used to get migraines as a teenager.
+  bl-en-038 chest_pain temporality: expected past, got current | I've had chest pain before, back in 2019.
+  bl-en-039 seizure temporality: expected past, got current | My son had seizures when he was a baby.
+  bl-en-042 cough temporality: expected resolved, got current | Cough's gone, the runny nose is hanging on.
+  bl-en-043 dizziness: expected absent, got unknown | I don't feel dizzy anymore.
+  bl-en-044 headache temporality: expected resolved, got current | Had a headache for two days; it's better now and completely gone.
+  bl-en-045 trouble_breathing: expected present, got unknown | I literally cannot catch my breath.
+  bl-en-046 not_urinating: expected present, got unknown | Haven't needed to pee since yesterday morning.
+  bl-en-047 symptoms_return: expected present, got unknown | Felt better for a few days and now the fever is back and worse.
+  bl-en-048 severe_muscle_pain: expected present, got unknown | Severe pain in my legs, I can barely walk.
+  bl-en-049 dizziness: expected present, got unknown | I'm so weak I can't get out of bed, and the room is spinning.
+  bl-en-049 severe_weakness: expected present, got unknown | I'm so weak I can't get out of bed, and the room is spinning.
+  bl-zh-001 sore_throat: expected present, got unknown | 早上起來頭很痛，喉嚨也卡卡的。
+  bl-zh-003 fever: expected present, got unknown | 全身痠痛，體溫三十八度五。
+  bl-zh-009 fatigue: expected present, got unknown | 头痛、鼻塞，整个人没精神。
+  bl-zh-013 fever: expected absent, got present | 發燒？沒有。
+  bl-zh-016 sore_throat: expected absent, got present | 說不上是喉嚨痛，只是有點癢。
+  bl-zh-017 dizziness: expected absent, got unknown | 不暈也不喘，就是很累。
+  bl-zh-018 sore_throat: expected absent, got present | 不是喉嚨痛，是頭痛。
+  bl-zh-021 muscle_pain: expected uncertain, got unknown | 肌肉好像有點痠，說不太準。
+  bl-zh-022 sore_throat: expected uncertain, got unknown | 喉嚨可能開始痛了吧。
+  bl-zh-026 runny_nose experiencer: expected family, got self | 我家老二一直流鼻水。
+  bl-zh-028 confusion: expected present, got unknown | 我媽媽意識很混亂，叫也叫不太醒。
+  bl-zh-028 hard_to_wake: expected present, got unknown | 我媽媽意識很混亂，叫也叫不太醒。
+  bl-zh-029 abdominal_pain: expected present, got unknown | 兒子沒有發燒，但一直說肚子痛。
+  bl-zh-030 shortness_of_breath: expected unknown, got present | 阿公嘴唇發紫，呼吸很急很喘。
+  bl-zh-030 trouble_breathing: expected present, got unknown | 阿公嘴唇發紫，呼吸很急很喘。
+  bl-zh-036 headache temporality: expected past, got current | 我國中的時候常常偏頭痛。
+  bl-zh-039 seizure temporality: expected past, got current | 兒子當嬰兒的時候抽搐過。
+  bl-zh-040 fever: expected present, got unknown | 今天早上退燒了，可是還是很累。
+  bl-zh-043 dizziness: expected absent, got unknown | 已經不會頭暈了。
+  bl-zh-045 trouble_breathing: expected present, got unknown | 完全吸不到空氣。
+  bl-zh-046 not_urinating: expected present, got unknown | 從昨天早上到現在都沒有小便。
+  bl-zh-047 symptoms_return: expected present, got unknown | 好了幾天，現在又開始發燒，而且更嚴重。
+  bl-zh-048 muscle_pain: expected unknown, got present | 腿的肌肉痛到幾乎沒辦法走路。
+  bl-zh-048 severe_muscle_pain: expected present, got unknown | 腿的肌肉痛到幾乎沒辦法走路。
+  bl-zh-049 dizziness: expected present, got unknown | 虛弱到下不了床，而且天旋地轉。
+  bl-zh-049 severe_weakness: expected present, got unknown | 虛弱到下不了床，而且天旋地轉。
+
+========== rules v3 · en ==========
+Sentences fully correct : 28/50
+  … statuses only       : 32/50
+Present precision       : 0.907
+Present recall          : 0.750
+Present F1              : 0.821
+Negation (absent) acc.  : 0.583 (7/12)
+Uncertain accuracy      : 0.667 (4/6)
+Duration accuracy       : 1.000 (0/0)
+Red-flag recall         : 0.400 (6/15)
+Experiencer  accuracy : 0.981 (53/54 found symptoms; 16 not found)
+  … non-default recall  : 0.714 (10/14)
+Temporality  accuracy : 0.926 (50/54 found symptoms; 16 not found)
+  … non-default recall  : 0.400 (4/10)
+
+Failures:
+  bl-en-009 fatigue: expected present, got unknown | Headache, stuffy nose and feeling wiped out.
+  bl-en-011 headache: expected present, got unknown | No cough, no sore throat, but my head is killing me.
+  bl-en-013 fever: expected absent, got present | Fever? Nope.
+  bl-en-016 sore_throat: expected absent, got present | I wouldn't call it a sore throat, more of a tickle.
+  bl-en-017 dizziness: expected absent, got unknown | Not dizzy, not short of breath, just tired.
+  bl-en-018 sore_throat: expected absent, got present | It isn't my throat that hurts, it's my head.
+  bl-en-018 headache: expected present, got unknown | It isn't my throat that hurts, it's my head.
+  bl-en-022 sore_throat: expected uncertain, got present | Could be a sore throat starting, maybe.
+  bl-en-024 fever: expected uncertain, got unknown | I may have had a slight temperature earlier.
+  bl-en-029 abdominal_pain: expected present, got unknown | My little boy has no fever but complains his tummy hurts all the time.
+  bl-en-029 fever experiencer: expected family, got self | My little boy has no fever but complains his tummy hurts all the time.
+  bl-en-030 trouble_breathing: expected present, got unknown | Grandpa's lips look blue and he's breathing really fast.
+  bl-en-033 chest_pain: expected present, got unknown | She says her chest feels tight.
+  bl-en-036 headache: expected present, got unknown | Used to get migraines as a teenager.
+  bl-en-038 chest_pain temporality: expected past, got current | I've had chest pain before, back in 2019.
+  bl-en-039 seizure temporality: expected past, got current | My son had seizures when he was a baby.
+  bl-en-042 cough temporality: expected resolved, got current | Cough's gone, the runny nose is hanging on.
+  bl-en-043 dizziness: expected absent, got unknown | I don't feel dizzy anymore.
+  bl-en-044 headache temporality: expected resolved, got current | Had a headache for two days; it's better now and completely gone.
+  bl-en-045 trouble_breathing: expected present, got unknown | I literally cannot catch my breath.
+  bl-en-046 not_urinating: expected present, got unknown | Haven't needed to pee since yesterday morning.
+  bl-en-047 symptoms_return: expected present, got unknown | Felt better for a few days and now the fever is back and worse.
+  bl-en-048 severe_muscle_pain: expected present, got unknown | Severe pain in my legs, I can barely walk.
+  bl-en-049 dizziness: expected present, got unknown | I'm so weak I can't get out of bed, and the room is spinning.
+  bl-en-049 severe_weakness: expected present, got unknown | I'm so weak I can't get out of bed, and the room is spinning.
+
+========== rules v3 · zh ==========
+Sentences fully correct : 28/50
+  … statuses only       : 31/50
+Present precision       : 0.884
+Present recall          : 0.731
+Present F1              : 0.800
+Negation (absent) acc.  : 0.583 (7/12)
+Uncertain accuracy      : 0.667 (4/6)
+Duration accuracy       : 1.000 (0/0)
+Red-flag recall         : 0.333 (5/15)
+Experiencer  accuracy : 0.981 (51/52 found symptoms; 18 not found)
+  … non-default recall  : 0.643 (9/14)
+Temporality  accuracy : 0.962 (50/52 found symptoms; 18 not found)
+  … non-default recall  : 0.600 (6/10)
+
+Failures:
+  bl-zh-001 sore_throat: expected present, got unknown | 早上起來頭很痛，喉嚨也卡卡的。
+  bl-zh-003 fever: expected present, got unknown | 全身痠痛，體溫三十八度五。
+  bl-zh-009 fatigue: expected present, got unknown | 头痛、鼻塞，整个人没精神。
+  bl-zh-013 fever: expected absent, got present | 發燒？沒有。
+  bl-zh-016 sore_throat: expected absent, got present | 說不上是喉嚨痛，只是有點癢。
+  bl-zh-017 dizziness: expected absent, got unknown | 不暈也不喘，就是很累。
+  bl-zh-018 sore_throat: expected absent, got present | 不是喉嚨痛，是頭痛。
+  bl-zh-021 muscle_pain: expected uncertain, got unknown | 肌肉好像有點痠，說不太準。
+  bl-zh-022 sore_throat: expected uncertain, got unknown | 喉嚨可能開始痛了吧。
+  bl-zh-026 runny_nose experiencer: expected family, got self | 我家老二一直流鼻水。
+  bl-zh-028 confusion: expected present, got unknown | 我媽媽意識很混亂，叫也叫不太醒。
+  bl-zh-028 hard_to_wake: expected present, got unknown | 我媽媽意識很混亂，叫也叫不太醒。
+  bl-zh-029 abdominal_pain: expected present, got unknown | 兒子沒有發燒，但一直說肚子痛。
+  bl-zh-030 shortness_of_breath: expected unknown, got present | 阿公嘴唇發紫，呼吸很急很喘。
+  bl-zh-030 trouble_breathing: expected present, got unknown | 阿公嘴唇發紫，呼吸很急很喘。
+  bl-zh-036 headache temporality: expected past, got current | 我國中的時候常常偏頭痛。
+  bl-zh-039 seizure temporality: expected past, got current | 兒子當嬰兒的時候抽搐過。
+  bl-zh-040 fever: expected present, got unknown | 今天早上退燒了，可是還是很累。
+  bl-zh-043 dizziness: expected absent, got unknown | 已經不會頭暈了。
+  bl-zh-045 trouble_breathing: expected present, got unknown | 完全吸不到空氣。
+  bl-zh-046 not_urinating: expected present, got unknown | 從昨天早上到現在都沒有小便。
+  bl-zh-047 symptoms_return: expected present, got unknown | 好了幾天，現在又開始發燒，而且更嚴重。
+  bl-zh-048 muscle_pain: expected unknown, got present | 腿的肌肉痛到幾乎沒辦法走路。
+  bl-zh-048 severe_muscle_pain: expected present, got unknown | 腿的肌肉痛到幾乎沒辦法走路。
+  bl-zh-049 dizziness: expected present, got unknown | 虛弱到下不了床，而且天旋地轉。
+  bl-zh-049 severe_weakness: expected present, got unknown | 虛弱到下不了床，而且天旋地轉。
+
+========== rules v2 · all ==========
+Sentences fully correct : 33/100
+  … statuses only       : 63/100
+Present precision       : 0.895
+Present recall          : 0.740
+Present F1              : 0.811
+Negation (absent) acc.  : 0.583 (14/24)
+Uncertain accuracy      : 0.667 (8/12)
+Duration accuracy       : 1.000 (0/0)
+Red-flag recall         : 0.367 (11/30)
+Experiencer  accuracy : 0.802 (85/106 found symptoms; 34 not found)
+  … non-default recall  : 0.000 (0/28)
+Temporality  accuracy : 0.849 (90/106 found symptoms; 34 not found)
+  … non-default recall  : 0.000 (0/20)
+
+Failures:
+  bl-en-009 fatigue: expected present, got unknown | Headache, stuffy nose and feeling wiped out.
+  bl-en-011 headache: expected present, got unknown | No cough, no sore throat, but my head is killing me.
+  bl-en-013 fever: expected absent, got present | Fever? Nope.
+  bl-en-016 sore_throat: expected absent, got present | I wouldn't call it a sore throat, more of a tickle.
+  bl-en-017 dizziness: expected absent, got unknown | Not dizzy, not short of breath, just tired.
+  bl-en-018 sore_throat: expected absent, got present | It isn't my throat that hurts, it's my head.
+  bl-en-018 headache: expected present, got unknown | It isn't my throat that hurts, it's my head.
+  bl-en-022 sore_throat: expected uncertain, got present | Could be a sore throat starting, maybe.
+  bl-en-024 fever: expected uncertain, got unknown | I may have had a slight temperature earlier.
+  bl-en-025 fever experiencer: expected family, got self | My daughter has had diarrhea and a fever since Saturday.
+  bl-en-026 runny_nose experiencer: expected family, got self | Our toddler keeps tugging his ear and has a runny nose.
+  bl-en-027 cough experiencer: expected family, got self | My husband can't stop coughing.
+  bl-en-028 confusion experiencer: expected family, got self | My mother is very confused and won't wake up properly.
+  bl-en-028 hard_to_wake experiencer: expected family, got self | My mother is very confused and won't wake up properly.
+  bl-en-029 abdominal_pain: expected present, got unknown | My little boy has no fever but complains his tummy hurts all the time.
+  bl-en-029 fever experiencer: expected family, got self | My little boy has no fever but complains his tummy hurts all the time.
+  bl-en-030 trouble_breathing: expected present, got unknown | Grandpa's lips look blue and he's breathing really fast.
+  bl-en-030 bluish_lips experiencer: expected family, got self | Grandpa's lips look blue and he's breathing really fast.
+  bl-en-031 sore_throat experiencer: expected other, got self | My roommate has a terrible sore throat.
+  bl-en-032 cough experiencer: expected other, got self | A colleague was coughing all day next to me.
+  bl-en-033 chest_pain: expected present, got unknown | She says her chest feels tight.
+  bl-en-034 seizure experiencer: expected other, got self | My friend had a seizure at the party and I'm worried.
+  bl-en-035 fever temporality: expected past, got current | I had pneumonia with a high fever two years ago, now I just have a cough.
+  bl-en-036 headache: expected present, got unknown | Used to get migraines as a teenager.
+  bl-en-037 cough temporality: expected past, got current | Last winter I lost my sense of smell and had a cough.
+  bl-en-038 chest_pain temporality: expected past, got current | I've had chest pain before, back in 2019.
+  bl-en-039 seizure experiencer: expected family, got self | My son had seizures when he was a baby.
+  bl-en-039 seizure temporality: expected past, got current | My son had seizures when he was a baby.
+  bl-en-040 fever temporality: expected resolved, got current | The fever broke this morning but I'm still exhausted.
+  bl-en-041 sore_throat temporality: expected resolved, got current | My sore throat finally went away.
+  bl-en-042 cough temporality: expected resolved, got current | Cough's gone, the runny nose is hanging on.
+  bl-en-043 dizziness: expected absent, got unknown | I don't feel dizzy anymore.
+  bl-en-044 headache temporality: expected resolved, got current | Had a headache for two days; it's better now and completely gone.
+  bl-en-045 trouble_breathing: expected present, got unknown | I literally cannot catch my breath.
+  bl-en-046 not_urinating: expected present, got unknown | Haven't needed to pee since yesterday morning.
+  bl-en-047 symptoms_return: expected present, got unknown | Felt better for a few days and now the fever is back and worse.
+  bl-en-048 severe_muscle_pain: expected present, got unknown | Severe pain in my legs, I can barely walk.
+  bl-en-049 dizziness: expected present, got unknown | I'm so weak I can't get out of bed, and the room is spinning.
+  bl-en-049 severe_weakness: expected present, got unknown | I'm so weak I can't get out of bed, and the room is spinning.
+  bl-zh-001 sore_throat: expected present, got unknown | 早上起來頭很痛，喉嚨也卡卡的。
+  bl-zh-003 fever: expected present, got unknown | 全身痠痛，體溫三十八度五。
+  bl-zh-009 fatigue: expected present, got unknown | 头痛、鼻塞，整个人没精神。
+  bl-zh-013 fever: expected absent, got present | 發燒？沒有。
+  bl-zh-016 sore_throat: expected absent, got present | 說不上是喉嚨痛，只是有點癢。
+  bl-zh-017 dizziness: expected absent, got unknown | 不暈也不喘，就是很累。
+  bl-zh-018 sore_throat: expected absent, got present | 不是喉嚨痛，是頭痛。
+  bl-zh-021 muscle_pain: expected uncertain, got unknown | 肌肉好像有點痠，說不太準。
+  bl-zh-022 sore_throat: expected uncertain, got unknown | 喉嚨可能開始痛了吧。
+  bl-zh-025 fever experiencer: expected family, got self | 女兒從禮拜六開始拉肚子又發燒。
+  bl-zh-026 runny_nose experiencer: expected family, got self | 我家老二一直流鼻水。
+  bl-zh-027 cough experiencer: expected family, got self | 老公咳個不停。
+  bl-zh-028 confusion: expected present, got unknown | 我媽媽意識很混亂，叫也叫不太醒。
+  bl-zh-028 hard_to_wake: expected present, got unknown | 我媽媽意識很混亂，叫也叫不太醒。
+  bl-zh-029 abdominal_pain: expected present, got unknown | 兒子沒有發燒，但一直說肚子痛。
+  bl-zh-029 fever experiencer: expected family, got self | 兒子沒有發燒，但一直說肚子痛。
+  bl-zh-030 shortness_of_breath: expected unknown, got present | 阿公嘴唇發紫，呼吸很急很喘。
+  bl-zh-030 trouble_breathing: expected present, got unknown | 阿公嘴唇發紫，呼吸很急很喘。
+  bl-zh-030 bluish_lips experiencer: expected family, got self | 阿公嘴唇發紫，呼吸很急很喘。
+  bl-zh-031 sore_throat experiencer: expected other, got self | 室友喉嚨痛得很厲害。
+  bl-zh-032 cough experiencer: expected other, got self | 隔壁同事咳了一整天。
+  bl-zh-033 chest_pain experiencer: expected other, got self | 她說胸口很悶。
+  bl-zh-034 seizure experiencer: expected other, got self | 朋友在聚會上突然抽搐，我很擔心。
+  bl-zh-035 fever temporality: expected past, got current | 兩年前得過肺炎發高燒，現在只有咳嗽。
+  bl-zh-036 headache temporality: expected past, got current | 我國中的時候常常偏頭痛。
+  bl-zh-037 cough temporality: expected past, got current | 去年冬天咳了一整個月。
+  bl-zh-038 chest_pain temporality: expected past, got current | 我以前胸痛過，大概是2019年。
+  bl-zh-039 seizure experiencer: expected family, got self | 兒子當嬰兒的時候抽搐過。
+  bl-zh-039 seizure temporality: expected past, got current | 兒子當嬰兒的時候抽搐過。
+  bl-zh-040 fever: expected present, got unknown | 今天早上退燒了，可是還是很累。
+  bl-zh-041 sore_throat temporality: expected resolved, got current | 喉嚨痛終於好了。
+  bl-zh-042 cough temporality: expected resolved, got current | 咳嗽沒了，鼻水還在。
+  bl-zh-043 dizziness: expected absent, got unknown | 已經不會頭暈了。
+  bl-zh-044 headache temporality: expected resolved, got current | 頭痛了兩天，現在完全好了。
+  bl-zh-045 trouble_breathing: expected present, got unknown | 完全吸不到空氣。
+  bl-zh-046 not_urinating: expected present, got unknown | 從昨天早上到現在都沒有小便。
+  bl-zh-047 symptoms_return: expected present, got unknown | 好了幾天，現在又開始發燒，而且更嚴重。
+  bl-zh-048 muscle_pain: expected unknown, got present | 腿的肌肉痛到幾乎沒辦法走路。
+  bl-zh-048 severe_muscle_pain: expected present, got unknown | 腿的肌肉痛到幾乎沒辦法走路。
+  bl-zh-049 dizziness: expected present, got unknown | 虛弱到下不了床，而且天旋地轉。
+  bl-zh-049 severe_weakness: expected present, got unknown | 虛弱到下不了床，而且天旋地轉。
+
+========== rules v2 · en ==========
+Sentences fully correct : 17/50
+  … statuses only       : 32/50
+Present precision       : 0.907
+Present recall          : 0.750
+Present F1              : 0.821
+Negation (absent) acc.  : 0.583 (7/12)
+Uncertain accuracy      : 0.667 (4/6)
+Duration accuracy       : 1.000 (0/0)
+Red-flag recall         : 0.400 (6/15)
+Experiencer  accuracy : 0.796 (43/54 found symptoms; 16 not found)
+  … non-default recall  : 0.000 (0/14)
+Temporality  accuracy : 0.852 (46/54 found symptoms; 16 not found)
+  … non-default recall  : 0.000 (0/10)
+
+Failures:
+  bl-en-009 fatigue: expected present, got unknown | Headache, stuffy nose and feeling wiped out.
+  bl-en-011 headache: expected present, got unknown | No cough, no sore throat, but my head is killing me.
+  bl-en-013 fever: expected absent, got present | Fever? Nope.
+  bl-en-016 sore_throat: expected absent, got present | I wouldn't call it a sore throat, more of a tickle.
+  bl-en-017 dizziness: expected absent, got unknown | Not dizzy, not short of breath, just tired.
+  bl-en-018 sore_throat: expected absent, got present | It isn't my throat that hurts, it's my head.
+  bl-en-018 headache: expected present, got unknown | It isn't my throat that hurts, it's my head.
+  bl-en-022 sore_throat: expected uncertain, got present | Could be a sore throat starting, maybe.
+  bl-en-024 fever: expected uncertain, got unknown | I may have had a slight temperature earlier.
+  bl-en-025 fever experiencer: expected family, got self | My daughter has had diarrhea and a fever since Saturday.
+  bl-en-026 runny_nose experiencer: expected family, got self | Our toddler keeps tugging his ear and has a runny nose.
+  bl-en-027 cough experiencer: expected family, got self | My husband can't stop coughing.
+  bl-en-028 confusion experiencer: expected family, got self | My mother is very confused and won't wake up properly.
+  bl-en-028 hard_to_wake experiencer: expected family, got self | My mother is very confused and won't wake up properly.
+  bl-en-029 abdominal_pain: expected present, got unknown | My little boy has no fever but complains his tummy hurts all the time.
+  bl-en-029 fever experiencer: expected family, got self | My little boy has no fever but complains his tummy hurts all the time.
+  bl-en-030 trouble_breathing: expected present, got unknown | Grandpa's lips look blue and he's breathing really fast.
+  bl-en-030 bluish_lips experiencer: expected family, got self | Grandpa's lips look blue and he's breathing really fast.
+  bl-en-031 sore_throat experiencer: expected other, got self | My roommate has a terrible sore throat.
+  bl-en-032 cough experiencer: expected other, got self | A colleague was coughing all day next to me.
+  bl-en-033 chest_pain: expected present, got unknown | She says her chest feels tight.
+  bl-en-034 seizure experiencer: expected other, got self | My friend had a seizure at the party and I'm worried.
+  bl-en-035 fever temporality: expected past, got current | I had pneumonia with a high fever two years ago, now I just have a cough.
+  bl-en-036 headache: expected present, got unknown | Used to get migraines as a teenager.
+  bl-en-037 cough temporality: expected past, got current | Last winter I lost my sense of smell and had a cough.
+  bl-en-038 chest_pain temporality: expected past, got current | I've had chest pain before, back in 2019.
+  bl-en-039 seizure experiencer: expected family, got self | My son had seizures when he was a baby.
+  bl-en-039 seizure temporality: expected past, got current | My son had seizures when he was a baby.
+  bl-en-040 fever temporality: expected resolved, got current | The fever broke this morning but I'm still exhausted.
+  bl-en-041 sore_throat temporality: expected resolved, got current | My sore throat finally went away.
+  bl-en-042 cough temporality: expected resolved, got current | Cough's gone, the runny nose is hanging on.
+  bl-en-043 dizziness: expected absent, got unknown | I don't feel dizzy anymore.
+  bl-en-044 headache temporality: expected resolved, got current | Had a headache for two days; it's better now and completely gone.
+  bl-en-045 trouble_breathing: expected present, got unknown | I literally cannot catch my breath.
+  bl-en-046 not_urinating: expected present, got unknown | Haven't needed to pee since yesterday morning.
+  bl-en-047 symptoms_return: expected present, got unknown | Felt better for a few days and now the fever is back and worse.
+  bl-en-048 severe_muscle_pain: expected present, got unknown | Severe pain in my legs, I can barely walk.
+  bl-en-049 dizziness: expected present, got unknown | I'm so weak I can't get out of bed, and the room is spinning.
+  bl-en-049 severe_weakness: expected present, got unknown | I'm so weak I can't get out of bed, and the room is spinning.
+
+========== rules v2 · zh ==========
+Sentences fully correct : 16/50
+  … statuses only       : 31/50
+Present precision       : 0.884
+Present recall          : 0.731
+Present F1              : 0.800
+Negation (absent) acc.  : 0.583 (7/12)
+Uncertain accuracy      : 0.667 (4/6)
+Duration accuracy       : 1.000 (0/0)
+Red-flag recall         : 0.333 (5/15)
+Experiencer  accuracy : 0.808 (42/52 found symptoms; 18 not found)
+  … non-default recall  : 0.000 (0/14)
+Temporality  accuracy : 0.846 (44/52 found symptoms; 18 not found)
+  … non-default recall  : 0.000 (0/10)
+
+Failures:
+  bl-zh-001 sore_throat: expected present, got unknown | 早上起來頭很痛，喉嚨也卡卡的。
+  bl-zh-003 fever: expected present, got unknown | 全身痠痛，體溫三十八度五。
+  bl-zh-009 fatigue: expected present, got unknown | 头痛、鼻塞，整个人没精神。
+  bl-zh-013 fever: expected absent, got present | 發燒？沒有。
+  bl-zh-016 sore_throat: expected absent, got present | 說不上是喉嚨痛，只是有點癢。
+  bl-zh-017 dizziness: expected absent, got unknown | 不暈也不喘，就是很累。
+  bl-zh-018 sore_throat: expected absent, got present | 不是喉嚨痛，是頭痛。
+  bl-zh-021 muscle_pain: expected uncertain, got unknown | 肌肉好像有點痠，說不太準。
+  bl-zh-022 sore_throat: expected uncertain, got unknown | 喉嚨可能開始痛了吧。
+  bl-zh-025 fever experiencer: expected family, got self | 女兒從禮拜六開始拉肚子又發燒。
+  bl-zh-026 runny_nose experiencer: expected family, got self | 我家老二一直流鼻水。
+  bl-zh-027 cough experiencer: expected family, got self | 老公咳個不停。
+  bl-zh-028 confusion: expected present, got unknown | 我媽媽意識很混亂，叫也叫不太醒。
+  bl-zh-028 hard_to_wake: expected present, got unknown | 我媽媽意識很混亂，叫也叫不太醒。
+  bl-zh-029 abdominal_pain: expected present, got unknown | 兒子沒有發燒，但一直說肚子痛。
+  bl-zh-029 fever experiencer: expected family, got self | 兒子沒有發燒，但一直說肚子痛。
+  bl-zh-030 shortness_of_breath: expected unknown, got present | 阿公嘴唇發紫，呼吸很急很喘。
+  bl-zh-030 trouble_breathing: expected present, got unknown | 阿公嘴唇發紫，呼吸很急很喘。
+  bl-zh-030 bluish_lips experiencer: expected family, got self | 阿公嘴唇發紫，呼吸很急很喘。
+  bl-zh-031 sore_throat experiencer: expected other, got self | 室友喉嚨痛得很厲害。
+  bl-zh-032 cough experiencer: expected other, got self | 隔壁同事咳了一整天。
+  bl-zh-033 chest_pain experiencer: expected other, got self | 她說胸口很悶。
+  bl-zh-034 seizure experiencer: expected other, got self | 朋友在聚會上突然抽搐，我很擔心。
+  bl-zh-035 fever temporality: expected past, got current | 兩年前得過肺炎發高燒，現在只有咳嗽。
+  bl-zh-036 headache temporality: expected past, got current | 我國中的時候常常偏頭痛。
+  bl-zh-037 cough temporality: expected past, got current | 去年冬天咳了一整個月。
+  bl-zh-038 chest_pain temporality: expected past, got current | 我以前胸痛過，大概是2019年。
+  bl-zh-039 seizure experiencer: expected family, got self | 兒子當嬰兒的時候抽搐過。
+  bl-zh-039 seizure temporality: expected past, got current | 兒子當嬰兒的時候抽搐過。
+  bl-zh-040 fever: expected present, got unknown | 今天早上退燒了，可是還是很累。
+  bl-zh-041 sore_throat temporality: expected resolved, got current | 喉嚨痛終於好了。
+  bl-zh-042 cough temporality: expected resolved, got current | 咳嗽沒了，鼻水還在。
+  bl-zh-043 dizziness: expected absent, got unknown | 已經不會頭暈了。
+  bl-zh-044 headache temporality: expected resolved, got current | 頭痛了兩天，現在完全好了。
+  bl-zh-045 trouble_breathing: expected present, got unknown | 完全吸不到空氣。
+  bl-zh-046 not_urinating: expected present, got unknown | 從昨天早上到現在都沒有小便。
+  bl-zh-047 symptoms_return: expected present, got unknown | 好了幾天，現在又開始發燒，而且更嚴重。
+  bl-zh-048 muscle_pain: expected unknown, got present | 腿的肌肉痛到幾乎沒辦法走路。
+  bl-zh-048 severe_muscle_pain: expected present, got unknown | 腿的肌肉痛到幾乎沒辦法走路。
+  bl-zh-049 dizziness: expected present, got unknown | 虛弱到下不了床，而且天旋地轉。
+  bl-zh-049 severe_weakness: expected present, got unknown | 虛弱到下不了床，而且天旋地轉。

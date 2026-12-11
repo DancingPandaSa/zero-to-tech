@@ -1,0 +1,476 @@
+  [link] Skip to content
+    "Skip to content"
+  [banner]
+    [link] Germ Lab home
+      "Germ Lab"
+    [navigation] Main
+      [list]
+        [listitem · level 1]
+          [link] Virus Tracker
+            "Virus Tracker"
+        [listitem · level 1]
+          [link] Germ Detective
+            "Germ Detective"
+        [listitem · level 1]
+          [link] Infection Map
+            "Infection Map"
+        [listitem · level 1]
+          [link] Symptom Watch
+            "Symptom Watch"
+        [listitem · level 1]
+          [link] Research Lab
+            "Research Lab"
+  [main]
+    [sectionheader]
+        "VIRUS TRACKER"
+      [heading · level 1] COVID-19 and influenza laboratory results
+        "COVID-19 and influenza laboratory results"
+        "Positive and tested result items in a synthetic laboratory dataset built for learning. Result items are not people, and positivity is not an estimate of real infection."
+        "By specimen collection date · UTC+08:00 · Synthetic data"
+    [region] Filters
+        [Legend]
+          "Date range (inclusive)"
+          "Start date"
+          [Date] Start date
+                [spinbutton] Year Year
+                  "2026"
+                "/"
+                [spinbutton] Month Month
+                  "06"
+                "/"
+                [spinbutton] Day Day
+                  "01"
+            [button] Show date picker Show date picker
+          "End date"
+          [Date] End date
+                [spinbutton] Year Year
+                  "2026"
+                "/"
+                [spinbutton] Month Month
+                  "11"
+                "/"
+                [spinbutton] Day Day
+                  "30"
+            [button] Show date picker Show date picker
+        [button] All dates
+          "All dates"
+        "Data available"
+        "2026-06-01"
+        "to"
+        "2026-11-30"
+        ". Dates are specimen collection dates (UTC+08:00)."
+    [DescriptionList] Summary for the selected period
+        [term] COVID-19 positivity
+          "COVID-19 positivity"
+        [definition]
+          "7.7%"
+        [definition]
+          "35 positive of 454 test result items"
+        [term] Influenza A+B positivity
+          "Influenza A+B positivity"
+        [definition]
+          "7.6%"
+        [definition]
+          "79 positive of 1,034 test result items"
+        [term] Period
+          "Period"
+        [definition]
+          "183 days"
+        [definition]
+          "2026-06-01 to 2026-11-30"
+    [region] Positivity rate, daily
+      [heading · level 2] Positivity rate, daily
+        "Positivity rate, daily"
+        "Positive results / test result items, for each pathogen group"
+      "Daily"
+        [Legend]
+          "Series shown"
+          [checkbox · checked=true] COVID-19
+          "COVID-19"
+          [checkbox · checked=true] Influenza A+B
+          "Influenza A+B"
+      [region] Positivity rate chart (scrolls sideways on small screens)
+        [image] Daily positivity rate chart. Use the date slider below to view exact values.
+            "0"
+            "%"
+            "25"
+            "%"
+            "50"
+            "%"
+            "75"
+            "%"
+            "100"
+            "%"
+            "06/01"
+            "06/28"
+            "07/25"
+            "08/21"
+            "09/17"
+            "10/14"
+            "11/10"
+            "11/30"
+          [graphics-symbol] 2026-06-01 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-02 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-04 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-05 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-07 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-09 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-10 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-11 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-13 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-14 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-15 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-16 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-17 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-19 COVID-19: 100.00%
+          [graphics-symbol] 2026-06-21 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-24 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-25 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-26 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-27 COVID-19: 50.00%
+          [graphics-symbol] 2026-06-28 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-30 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-01 COVID-19: 33.33%
+          [graphics-symbol] 2026-07-02 COVID-19: 25.00%
+          [graphics-symbol] 2026-07-03 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-04 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-05 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-06 COVID-19: 50.00%
+          [graphics-symbol] 2026-07-07 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-08 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-09 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-10 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-11 COVID-19: 66.67%
+          [graphics-symbol] 2026-07-12 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-13 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-14 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-16 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-17 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-18 COVID-19: 16.67%
+          [graphics-symbol] 2026-07-19 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-21 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-22 COVID-19: 50.00%
+          [graphics-symbol] 2026-07-23 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-24 COVID-19: 100.00%
+          [graphics-symbol] 2026-07-25 COVID-19: 100.00%
+          [graphics-symbol] 2026-07-26 COVID-19: 33.33%
+          [graphics-symbol] 2026-07-27 COVID-19: 20.00%
+          [graphics-symbol] 2026-07-28 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-29 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-30 COVID-19: 0.00%
+          [graphics-symbol] 2026-07-31 COVID-19: 0.00%
+          [graphics-symbol] 2026-08-01 COVID-19: 0.00%
+          [graphics-symbol] 2026-08-03 COVID-19: 0.00%
+          [graphics-symbol] 2026-08-05 COVID-19: 0.00%
+          [graphics-symbol] 2026-08-06 COVID-19: 0.00%
+          [graphics-symbol] 2026-08-07 COVID-19: 0.00%
+          [graphics-symbol] 2026-08-08 COVID-19: 0.00%
+          [graphics-symbol] 2026-08-09 COVID-19: 100.00%
+          [graphics-symbol] 2026-08-10 COVID-19: 100.00%
+          [graphics-symbol] 2026-08-11 COVID-19: 25.00%
+          [graphics-symbol] 2026-08-12 COVID-19: 0.00%
+          [graphics-symbol] 2026-08-13 COVID-19: 0.00%
+          [graphics-symbol] 2026-08-14 COVID-19: 0.00%
+          [graphics-symbol] 2026-08-15 COVID-19: 40.00%
+          [graphics-symbol] 2026-08-16 COVID-19: 40.00%
+          [graphics-symbol] 2026-08-17 COVID-19: 0.00%
+          [graphics-symbol] 2026-08-18 COVID-19: 50.00%
+          [graphics-symbol] 2026-08-19 COVID-19: 14.29%
+          [graphics-symbol] 2026-08-20 COVID-19: 25.00%
+          [graphics-symbol] 2026-08-21 COVID-19: 100.00%
+          [graphics-symbol] 2026-08-22 COVID-19: 50.00%
+          [graphics-symbol] 2026-08-25 COVID-19: 0.00%
+          [graphics-symbol] 2026-08-27 COVID-19: 0.00%
+          [graphics-symbol] 2026-08-29 COVID-19: 0.00%
+          [graphics-symbol] 2026-08-30 COVID-19: 0.00%
+          [graphics-symbol] 2026-08-31 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-01 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-02 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-03 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-04 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-05 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-07 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-08 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-09 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-10 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-11 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-12 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-13 COVID-19: 14.29%
+          [graphics-symbol] 2026-09-14 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-15 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-16 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-17 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-18 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-20 COVID-19: 50.00%
+          [graphics-symbol] 2026-09-21 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-22 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-23 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-24 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-25 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-26 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-27 COVID-19: 0.00%
+          [graphics-symbol] 2026-09-30 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-01 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-02 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-03 COVID-19: 16.67%
+          [graphics-symbol] 2026-10-04 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-05 COVID-19: 28.57%
+          [graphics-symbol] 2026-10-06 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-07 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-08 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-09 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-10 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-11 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-13 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-15 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-16 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-18 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-19 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-20 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-21 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-22 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-23 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-24 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-26 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-27 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-28 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-29 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-30 COVID-19: 0.00%
+          [graphics-symbol] 2026-10-31 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-01 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-02 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-03 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-04 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-05 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-06 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-07 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-08 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-09 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-10 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-11 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-12 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-13 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-14 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-16 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-17 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-18 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-19 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-20 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-21 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-22 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-23 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-24 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-25 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-26 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-27 COVID-19: 25.00%
+          [graphics-symbol] 2026-11-28 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-29 COVID-19: 0.00%
+          [graphics-symbol] 2026-11-30 COVID-19: 0.00%
+          [graphics-symbol] 2026-06-01 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-02 Influenza A+B: 50.00%
+          [graphics-symbol] 2026-06-04 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-05 Influenza A+B: 50.00%
+          [graphics-symbol] 2026-06-07 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-09 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-10 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-11 Influenza A+B: 16.67%
+          [graphics-symbol] 2026-06-13 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-14 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-15 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-16 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-17 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-19 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-21 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-24 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-25 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-26 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-27 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-28 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-06-30 Influenza A+B: 50.00%
+          [graphics-symbol] 2026-07-01 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-02 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-03 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-04 Influenza A+B: 25.00%
+          [graphics-symbol] 2026-07-05 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-06 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-07 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-08 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-09 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-10 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-11 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-12 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-14 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-16 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-17 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-18 Influenza A+B: 16.67%
+          [graphics-symbol] 2026-07-19 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-20 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-21 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-22 Influenza A+B: 16.67%
+          [graphics-symbol] 2026-07-23 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-24 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-25 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-26 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-27 Influenza A+B: 12.50%
+          [graphics-symbol] 2026-07-28 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-29 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-07-31 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-01 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-02 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-03 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-04 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-05 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-06 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-07 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-08 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-09 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-10 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-11 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-12 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-13 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-14 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-15 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-16 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-17 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-18 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-19 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-20 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-21 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-22 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-24 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-25 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-27 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-29 Influenza A+B: 7.14%
+          [graphics-symbol] 2026-08-30 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-08-31 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-01 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-02 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-03 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-04 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-05 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-06 Influenza A+B: 50.00%
+          [graphics-symbol] 2026-09-07 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-08 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-09 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-10 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-11 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-12 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-13 Influenza A+B: 6.25%
+          [graphics-symbol] 2026-09-14 Influenza A+B: 66.67%
+          [graphics-symbol] 2026-09-15 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-16 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-18 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-19 Influenza A+B: 25.00%
+          [graphics-symbol] 2026-09-20 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-21 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-22 Influenza A+B: 16.67%
+          [graphics-symbol] 2026-09-23 Influenza A+B: 7.14%
+          [graphics-symbol] 2026-09-24 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-25 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-27 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-28 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-09-30 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-10-02 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-10-03 Influenza A+B: 6.25%
+          [graphics-symbol] 2026-10-04 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-10-05 Influenza A+B: 14.29%
+          [graphics-symbol] 2026-10-06 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-10-07 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-10-09 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-10-10 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-10-11 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-10-13 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-10-14 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-10-15 Influenza A+B: 10.00%
+          [graphics-symbol] 2026-10-16 Influenza A+B: 10.00%
+          [graphics-symbol] 2026-10-18 Influenza A+B: 10.00%
+          [graphics-symbol] 2026-10-19 Influenza A+B: 25.00%
+          [graphics-symbol] 2026-10-20 Influenza A+B: 16.67%
+          [graphics-symbol] 2026-10-21 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-10-22 Influenza A+B: 7.14%
+          [graphics-symbol] 2026-10-23 Influenza A+B: 25.00%
+          [graphics-symbol] 2026-10-24 Influenza A+B: 50.00%
+          [graphics-symbol] 2026-10-26 Influenza A+B: 12.50%
+          [graphics-symbol] 2026-10-27 Influenza A+B: 10.00%
+          [graphics-symbol] 2026-10-28 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-10-29 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-10-30 Influenza A+B: 33.33%
+          [graphics-symbol] 2026-10-31 Influenza A+B: 50.00%
+          [graphics-symbol] 2026-11-01 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-11-03 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-11-04 Influenza A+B: 40.00%
+          [graphics-symbol] 2026-11-05 Influenza A+B: 50.00%
+          [graphics-symbol] 2026-11-06 Influenza A+B: 16.67%
+          [graphics-symbol] 2026-11-07 Influenza A+B: 50.00%
+          [graphics-symbol] 2026-11-08 Influenza A+B: 7.14%
+          [graphics-symbol] 2026-11-09 Influenza A+B: 33.33%
+          [graphics-symbol] 2026-11-10 Influenza A+B: 10.00%
+          [graphics-symbol] 2026-11-11 Influenza A+B: 16.67%
+          [graphics-symbol] 2026-11-12 Influenza A+B: 20.00%
+          [graphics-symbol] 2026-11-13 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-11-14 Influenza A+B: 8.33%
+          [graphics-symbol] 2026-11-15 Influenza A+B: 50.00%
+          [graphics-symbol] 2026-11-16 Influenza A+B: 12.50%
+          [graphics-symbol] 2026-11-17 Influenza A+B: 50.00%
+          [graphics-symbol] 2026-11-18 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-11-19 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-11-20 Influenza A+B: 30.00%
+          [graphics-symbol] 2026-11-21 Influenza A+B: 25.00%
+          [graphics-symbol] 2026-11-22 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-11-23 Influenza A+B: 28.57%
+          [graphics-symbol] 2026-11-24 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-11-25 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-11-26 Influenza A+B: 20.00%
+          [graphics-symbol] 2026-11-27 Influenza A+B: 28.57%
+          [graphics-symbol] 2026-11-28 Influenza A+B: 20.00%
+          [graphics-symbol] 2026-11-29 Influenza A+B: 0.00%
+          [graphics-symbol] 2026-11-30 Influenza A+B: 20.00%
+            "2026-08-31"
+            "COVID-19 0.00% · 0 positive / 6 tests"
+            "Influenza 0.00% · 0 positive / 12 tests"
+      [generic · live=polite]
+        [strong]
+          "2026-08-31"
+        "COVID-19"
+        "0.00% · 0 positive / 6 tests"
+        "Influenza"
+        "0.00% · 0 positive / 12 tests"
+      [slider] Select a date for positivity rates
+        "Drag the slider or use the arrow keys to select a date. Hover over the chart to view values."
+        "Lines break when no tests are available. Influenza A/B rates use pooled positive and test counts, not an average of percentages. Staff filtering is unavailable because this demo dataset has no staff identifiers."
+    [region] Test result items, daily
+      [heading · level 2] Test result items, daily
+        "Test result items, daily"
+        "Test result items, not unique patients. COVID-19 and influenza A/B are counted separately."
+      "Tests"
+      "Positive results"
+      [region] Daily testing chart (scrolls sideways on small screens)
+        [image] Daily test counts as bars and positive results as a line. Expand the table below for exact values.
+            "0"
+            "7"
+            "14"
+            "21"
+            "28"
+            "06/01"
+            "06/28"
+            "07/25"
+            "08/21"
+            "09/17"
+            "10/14"
+            "11/10"
+            "11/30"
+      [paragraph · live=polite]
+        "2026-08-31"
+        ":"
+        "18"
+        "tests,"
+        "0"
+        "positive"
+        [DisclosureTriangle · collapsed] Daily testing data (table)
+          "Daily testing data (table)"
+    [region]
+        [DisclosureTriangle · collapsed] Daily first-positive cases (table)
+          "Daily first-positive cases (table)"
+  [contentinfo]
+      "Personal portfolio project · Synthetic data only · Educational use, not medical advice."
+    [alert · live=assertive]

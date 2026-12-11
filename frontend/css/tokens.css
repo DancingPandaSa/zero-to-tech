@@ -1,0 +1,146 @@
+/* GERM LAB! design tokens — the single source for colours, lines, shadows and type.
+   Every page and component reads these; nothing else should define its own palette.
+
+   Contrast (WCAG, on --color-surface #FFFDF7):
+   - ink 14.6:1, ink-muted 5.6:1 → body text and labels.
+   - pastels (butter, matcha, peach, lavender, coral, sky) are FILLS behind ink text, never text.
+   - chart series (covid / flu) were checked with the dataviz palette validator:
+     CVD separation 15.2, normal vision 29.6. The flu orange is below 3:1 on the surface,
+     so charts always pair it with a legend swatch + ink text, a dashed line, and a table view. */
+
+:root {
+    /* Palette */
+    --color-cream: #FFF5DF;
+    --color-paper: #FFFDF7;
+    --color-ink: #292722;
+    --color-ink-muted: #6B6458;
+    --color-butter: #FFDA78;
+    --color-matcha: #B7D9A1;
+    --color-peach: #FFC28C;
+    --color-lavender: #DCD0F5;
+    --color-coral: #F4A090;
+    --color-sky: #B6DCEB;
+    --color-alert: #B3261E;
+    --color-grid: #E8E1D2;
+
+    /* Roles */
+    --color-background: var(--color-cream);
+    --color-surface: var(--color-paper);
+    --color-accent: var(--color-butter);
+    --color-covid: var(--color-matcha);        /* COVID-19 fill */
+    --color-influenza: var(--color-peach);     /* Influenza fill */
+    --color-covid-line: #2b6e3f;               /* COVID-19 chart marks */
+    --color-influenza-line: #e8833a;           /* Influenza chart marks (see note above) */
+    --color-tests: var(--color-sky);           /* "tests" bars */
+    --color-influenza-b-line: #9F4F16;
+    --color-symptom-fever: var(--color-alert);
+    --color-symptom-cough: var(--color-covid-line);
+    --color-symptom-throat: #76539B;
+    --color-symptom-nose: #286C89;
+    --color-symptom-headache: #975C20;
+    --color-symptom-fatigue: #69632E;
+    --color-symptom-breath: var(--color-ink);
+
+    /* Lines, corners, shadows */
+    --border-width: 3px;
+    --border: var(--border-width) solid var(--color-ink);
+    --border-thin: 2px solid var(--color-ink);
+    --border-radius: 16px;
+    --border-radius-large: 24px;
+    --shadow-cartoon: 6px 6px 0 var(--color-ink);
+    --shadow-cartoon-small: 4px 4px 0 var(--color-ink);
+
+    /* Type: system fonts only (no downloads, works with static export). */
+    --font-body: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    --font-heading: "Arial Rounded MT Bold", "Avenir Next Rounded", "Trebuchet MS", var(--font-body);
+
+    /* Background texture: the lab-notebook dot grid. */
+    --texture-dots: radial-gradient(rgba(41, 39, 34, 0.07) 1px, transparent 1px);
+    --texture-size: 18px 18px;
+}
+
+/* ===== Scientific Minimalism tokens (Visual Pilot Stage 1) =====
+   Approved final design: docs/design/scientific-minimalism-learning-guide.md.
+   Prefixed --gl-* so they never collide with the cartoon tokens above: pages that have not been
+   migrated keep their exact colours. Only markup inside .gl-scope (and the shared header) reads these.
+
+   Contrast (WCAG 2.x), verified by tests/scientific-design.test.js:
+   - text 15.55:1 on surface, 14.64:1 on background; text-secondary 4.97:1 / 4.67:1;
+     accent 7.05:1 (white on accent 7.05:1); input-border 3.25:1 (non-text, >= 3:1).
+   - covid line 3.54:1, influenza line 3.57:1 (graphics, >= 3:1). Influenza fill 2.40:1 is a fill only.
+   - COVID-19 vs influenza lines: OKLab dE 24.1 normal, >= 22.3 under simulated protan/deutan/tritan. */
+:root {
+    /* Surfaces and text */
+    --gl-color-background: #F7F8FA;
+    --gl-color-surface: #FFFFFF;
+    --gl-color-text: #20242C;
+    --gl-color-text-secondary: #6B707B;
+    --gl-color-accent: #355C7D;
+    --gl-color-accent-tint: #EEF2F6;
+    --gl-color-divider: #E4E6EB;        /* decorative dividers only */
+    --gl-color-grid: #EDEEF1;           /* chart gridlines */
+    --gl-color-input-border: #8A8F99;   /* inputs, buttons, chart zero line */
+    --gl-color-subtle: #F4F5F7;         /* readouts, code; secondary text on it 4.55:1 */
+
+    /* Pathogen series: lines carry identity with a dash pattern as well as hue */
+    --gl-color-covid: #5289D8;
+    --gl-color-covid-text: #2F6DB5;
+    --gl-color-influenza-fill: #D99A60;
+    --gl-color-influenza-line: #B87A3D;
+    --gl-color-influenza-text: #9A5B22;
+    --gl-color-influenza-b-line: #7A4E9C;   /* approved; wired in Stage 2 (Symptom Watch) */
+    --gl-color-tests: #C9D3DE;
+    --gl-color-reference: #8A8F99;
+    --gl-color-threshold: #9A5B22;
+
+    /* Approved symptom palette (all 21 pairs: dE >= 17.8 normal, >= 9.0 simulated CVD); Stage 2 */
+    --gl-color-symptom-fever: #870C62;
+    --gl-color-symptom-cough: #207582;
+    --gl-color-symptom-throat: #AC61CB;
+    --gl-color-symptom-nose: #2C3EA8;
+    --gl-color-symptom-headache: #664610;
+    --gl-color-symptom-fatigue: #03A14A;
+    --gl-color-symptom-breath: #20242C;
+
+    /* Status: always shown with an icon and a word, never colour alone */
+    --gl-color-alert: var(--color-alert);
+    --gl-color-alert-tint: #FCEEEC;
+    --gl-color-warning: #8A5A00;
+    --gl-color-warning-tint: #FDF6E7;
+    --gl-color-success: #2E6B45;
+    --gl-color-success-tint: #EDF6F0;
+
+    /* Type: system fonts only (no downloads) */
+    --gl-font-sans: var(--font-body);
+    --gl-font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --gl-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --gl-text-xs: 12px;
+    --gl-text-sm: 13px;
+    --gl-text-md: 14px;
+    --gl-text-base: 16px;
+    --gl-text-lead: 17px;
+    --gl-text-h2: 22px;
+    --gl-text-kpi: 30px;
+    --gl-text-h1: 36px;
+
+    /* Space: 4 px scale */
+    --gl-space-1: 4px;
+    --gl-space-2: 8px;
+    --gl-space-3: 12px;
+    --gl-space-4: 16px;
+    --gl-space-5: 24px;
+    --gl-space-6: 32px;
+    --gl-space-7: 48px;
+    --gl-space-8: 64px;
+
+    /* Shape, focus, motion */
+    --gl-radius-control: 4px;
+    --gl-radius-panel: 6px;
+    --gl-radius-pill: 999px;
+    --gl-border: 1px solid var(--gl-color-divider);
+    --gl-border-control: 1px solid var(--gl-color-input-border);
+    --gl-focus-ring: 2px solid var(--gl-color-accent);
+    --gl-motion: 120ms ease;
+    --gl-control-height: 36px;
+    --gl-touch-target: 44px;
+}

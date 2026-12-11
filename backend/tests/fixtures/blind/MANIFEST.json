@@ -1,0 +1,20 @@
+{
+  "file": "symptom_blind_v1.jsonl",
+  "sha256": "178842d58388353516370af568ab8c20e8f0dca30acf035973456e033e3efa96",
+  "sentences": {"en": 50, "zh": 50},
+  "written": "2026-12-06T09:09:01+08:00",
+  "author": "Claude (same author as the rules; see limitations in docs/germ-detective/annotation-guidelines.md §3)",
+  "annotation_guidelines_sha256": "922c78a7f292324595ff82362dca856136170b4ea20c361b65ea896b9cbd74d1",
+  "rules_frozen_before_writing": {
+    "rules_version": "v3",
+    "frozen_at": "2026-12-06T09:07:21+08:00",
+    "services/symptom_extractor.py": "91680addbab8a77a50e06602f54b35138699e27fde1b171727eacb7ad2029eca",
+    "services/symptom_lexicon.py": "cd6f3ed3bbe69b980b537d53ad61144694934d1359b2c05745ff53d2e40930d0"
+  },
+  "baseline_rules": {
+    "rules_version": "v2 (before experiencer / temporality)",
+    "services/symptom_extractor.py": "bf21a1e5c29c184ae590e0bbd6974fdcac1e7426821c47c5c0c854086af95c84",
+    "services/symptom_lexicon.py": "371a7923813df424cb763c6347209e2c3342a2226220f100df0115141595010c"
+  },
+  "policy": "Run once per frozen rules version. Never change rules because of a failure seen here; if that happens, rename this set to development data and write a new blind set."
+}

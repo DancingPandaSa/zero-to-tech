@@ -1,0 +1,814 @@
+{
+  "synthetic": true,
+  "description": "Actual TestClient request/response examples, not hand-authored response estimates.",
+  "examples": [
+    {
+      "method": "GET",
+      "path": "/api/surveillance/summary",
+      "query": {
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-02",
+        "selected_date": "2026-06-01"
+      },
+      "status": 200,
+      "response": {
+        "meta": {
+          "dataset_id": "germ-lab-symptom-watch-synthetic-v1",
+          "synthetic": true,
+          "schema_version": "surveillance-api-v1",
+          "metric_version": "surveillance-demo-v1",
+          "reporting_timezone": "Asia/Taipei",
+          "snapshot_at": "2026-12-06T00:00:00+08:00",
+          "request_id": "surveillance-example",
+          "filters": {
+            "start_date": "2026-06-01",
+            "end_date": "2026-06-02",
+            "selected_date": "2026-06-01",
+            "visit_type": null,
+            "symptom": [
+              "fever",
+              "cough",
+              "sore_throat",
+              "runny_nose",
+              "headache",
+              "fatigue",
+              "shortness_of_breath"
+            ],
+            "as_of": "2026-12-06T00:00:00+08:00",
+            "rolling_window": 1
+          },
+          "definitions": [
+            {
+              "metric_id": "fever",
+              "label": "Fever",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Distinct patients with a current, present, self symptom on the visit date.",
+              "denominator": null
+            },
+            {
+              "metric_id": "cough",
+              "label": "Cough",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Distinct patients with a current, present, self symptom on the visit date.",
+              "denominator": null
+            },
+            {
+              "metric_id": "sore_throat",
+              "label": "Sore throat",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Distinct patients with a current, present, self symptom on the visit date.",
+              "denominator": null
+            },
+            {
+              "metric_id": "runny_nose",
+              "label": "Runny nose",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Distinct patients with a current, present, self symptom on the visit date.",
+              "denominator": null
+            },
+            {
+              "metric_id": "headache",
+              "label": "Headache",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Distinct patients with a current, present, self symptom on the visit date.",
+              "denominator": null
+            },
+            {
+              "metric_id": "fatigue",
+              "label": "Fatigue",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Distinct patients with a current, present, self symptom on the visit date.",
+              "denominator": null
+            },
+            {
+              "metric_id": "shortness_of_breath",
+              "label": "Shortness of breath",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Distinct patients with a current, present, self symptom on the visit date.",
+              "denominator": null
+            },
+            {
+              "metric_id": "total_symptomatic",
+              "label": "Total symptomatic patients",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Union of patients with any of the seven tracked current/self/present symptoms; symptom selection does not change this union.",
+              "denominator": null
+            },
+            {
+              "metric_id": "ili",
+              "label": "Influenza-like illness (ILI)",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Distinct patients with any qualifying ILI encounter that day; all criteria must hold in the same encounter.",
+              "denominator": null
+            },
+            {
+              "metric_id": "COVID19",
+              "label": "COVID-19 positive patients",
+              "unit": "patients",
+              "date_basis": "specimen_collection",
+              "counting_rule": "Distinct patients with a finalized positive specimen for this pathogen on collection date, using the latest available revision. Not newly acquired infections.",
+              "denominator": null
+            },
+            {
+              "metric_id": "FLU_A",
+              "label": "Influenza A positive patients",
+              "unit": "patients",
+              "date_basis": "specimen_collection",
+              "counting_rule": "Distinct patients with a finalized positive specimen for this pathogen on collection date, using the latest available revision. Not newly acquired infections.",
+              "denominator": null
+            },
+            {
+              "metric_id": "FLU_B",
+              "label": "Influenza B positive patients",
+              "unit": "patients",
+              "date_basis": "specimen_collection",
+              "counting_rule": "Distinct patients with a finalized positive specimen for this pathogen on collection date, using the latest available revision. Not newly acquired infections.",
+              "denominator": null
+            }
+          ],
+          "warnings": [
+            "Separate fictional population. No linkage to Virus Tracker, real patients, or Germ Detective requests.",
+            "Laboratory-feed completeness is unverified. Laboratory count and rolling averages are null; observed_count is the deduplicated visible positive-patient evidence, not a complete total.",
+            "Symptom feed completeness is distinct from assessment completeness. Unknown/missing assessments are not negative findings; counts describe documented symptoms.",
+            "Symptom histories have observation times but no revision/availability histories. Historical symptoms use observed_at as a visibility proxy; they do not reconstruct a verified ingestion snapshot.",
+            "ARI and episode onset are encounter fields; historical temperature is hidden until measured. Complete/incomplete assessment patient groups can overlap across visits.",
+            "Days with incomplete coverage have count=null and retain observed_count; missing-feed days are not true zeros.",
+            "All metrics are counts of patients without denominators. No positivity, conversion, prediction or new-infection rate is returned."
+          ]
+        },
+        "data": {
+          "snapshot": {
+            "date": "2026-06-01",
+            "metrics": [
+              {
+                "metric_id": "fever",
+                "count": 2,
+                "observed_count": 2,
+                "coverage": "complete",
+                "previous_day": {
+                  "date": "2026-05-31",
+                  "count": null,
+                  "observed_count": 0,
+                  "status": "unavailable",
+                  "delta": null,
+                  "percent_change": null
+                }
+              },
+              {
+                "metric_id": "cough",
+                "count": 1,
+                "observed_count": 1,
+                "coverage": "complete",
+                "previous_day": {
+                  "date": "2026-05-31",
+                  "count": null,
+                  "observed_count": 0,
+                  "status": "unavailable",
+                  "delta": null,
+                  "percent_change": null
+                }
+              },
+              {
+                "metric_id": "sore_throat",
+                "count": 0,
+                "observed_count": 0,
+                "coverage": "complete",
+                "previous_day": {
+                  "date": "2026-05-31",
+                  "count": null,
+                  "observed_count": 0,
+                  "status": "unavailable",
+                  "delta": null,
+                  "percent_change": null
+                }
+              },
+              {
+                "metric_id": "runny_nose",
+                "count": 1,
+                "observed_count": 1,
+                "coverage": "complete",
+                "previous_day": {
+                  "date": "2026-05-31",
+                  "count": null,
+                  "observed_count": 0,
+                  "status": "unavailable",
+                  "delta": null,
+                  "percent_change": null
+                }
+              },
+              {
+                "metric_id": "headache",
+                "count": 0,
+                "observed_count": 0,
+                "coverage": "complete",
+                "previous_day": {
+                  "date": "2026-05-31",
+                  "count": null,
+                  "observed_count": 0,
+                  "status": "unavailable",
+                  "delta": null,
+                  "percent_change": null
+                }
+              },
+              {
+                "metric_id": "fatigue",
+                "count": 0,
+                "observed_count": 0,
+                "coverage": "complete",
+                "previous_day": {
+                  "date": "2026-05-31",
+                  "count": null,
+                  "observed_count": 0,
+                  "status": "unavailable",
+                  "delta": null,
+                  "percent_change": null
+                }
+              },
+              {
+                "metric_id": "shortness_of_breath",
+                "count": 0,
+                "observed_count": 0,
+                "coverage": "complete",
+                "previous_day": {
+                  "date": "2026-05-31",
+                  "count": null,
+                  "observed_count": 0,
+                  "status": "unavailable",
+                  "delta": null,
+                  "percent_change": null
+                }
+              },
+              {
+                "metric_id": "total_symptomatic",
+                "count": 3,
+                "observed_count": 3,
+                "coverage": "complete",
+                "previous_day": {
+                  "date": "2026-05-31",
+                  "count": null,
+                  "observed_count": 0,
+                  "status": "unavailable",
+                  "delta": null,
+                  "percent_change": null
+                }
+              },
+              {
+                "metric_id": "ili",
+                "count": 1,
+                "observed_count": 1,
+                "coverage": "complete",
+                "previous_day": {
+                  "date": "2026-05-31",
+                  "count": null,
+                  "observed_count": 0,
+                  "status": "unavailable",
+                  "delta": null,
+                  "percent_change": null
+                }
+              },
+              {
+                "metric_id": "COVID19",
+                "count": null,
+                "observed_count": 1,
+                "coverage": "unknown",
+                "previous_day": {
+                  "date": "2026-05-31",
+                  "count": null,
+                  "observed_count": 0,
+                  "status": "unavailable",
+                  "delta": null,
+                  "percent_change": null
+                }
+              },
+              {
+                "metric_id": "FLU_A",
+                "count": null,
+                "observed_count": 0,
+                "coverage": "unknown",
+                "previous_day": {
+                  "date": "2026-05-31",
+                  "count": null,
+                  "observed_count": 0,
+                  "status": "unavailable",
+                  "delta": null,
+                  "percent_change": null
+                }
+              },
+              {
+                "metric_id": "FLU_B",
+                "count": null,
+                "observed_count": 0,
+                "coverage": "unknown",
+                "previous_day": {
+                  "date": "2026-05-31",
+                  "count": null,
+                  "observed_count": 0,
+                  "status": "unavailable",
+                  "delta": null,
+                  "percent_change": null
+                }
+              }
+            ],
+            "quality": {
+              "symptom_feed": {
+                "status": "complete",
+                "reason": "Complete synthetic feed (zero encounters is valid)."
+              },
+              "laboratory_feed": {
+                "status": "unknown",
+                "reason": "Phase 1 has no independent laboratory-feed coverage or finalization watermark; observed positive patients are incomplete evidence only."
+              },
+              "observed_encounters": 4,
+              "observed_patients": 3,
+              "patients_with_complete_assessment": 2,
+              "patients_with_incomplete_assessment": 1,
+              "ili_insufficient_patients": 0
+            }
+          },
+          "period_unique_patients": {
+            "metrics": [
+              {
+                "metric_id": "fever",
+                "count": 4,
+                "observed_count": 4,
+                "coverage": "complete"
+              },
+              {
+                "metric_id": "cough",
+                "count": 3,
+                "observed_count": 3,
+                "coverage": "complete"
+              },
+              {
+                "metric_id": "sore_throat",
+                "count": 2,
+                "observed_count": 2,
+                "coverage": "complete"
+              },
+              {
+                "metric_id": "runny_nose",
+                "count": 1,
+                "observed_count": 1,
+                "coverage": "complete"
+              },
+              {
+                "metric_id": "headache",
+                "count": 0,
+                "observed_count": 0,
+                "coverage": "complete"
+              },
+              {
+                "metric_id": "fatigue",
+                "count": 1,
+                "observed_count": 1,
+                "coverage": "complete"
+              },
+              {
+                "metric_id": "shortness_of_breath",
+                "count": 0,
+                "observed_count": 0,
+                "coverage": "complete"
+              },
+              {
+                "metric_id": "total_symptomatic",
+                "count": 7,
+                "observed_count": 7,
+                "coverage": "complete"
+              },
+              {
+                "metric_id": "ili",
+                "count": 2,
+                "observed_count": 2,
+                "coverage": "complete"
+              },
+              {
+                "metric_id": "COVID19",
+                "count": null,
+                "observed_count": 2,
+                "coverage": "unknown"
+              },
+              {
+                "metric_id": "FLU_A",
+                "count": null,
+                "observed_count": 0,
+                "coverage": "unknown"
+              },
+              {
+                "metric_id": "FLU_B",
+                "count": null,
+                "observed_count": 0,
+                "coverage": "unknown"
+              }
+            ],
+            "counting_rule": "Distinct patients across the full selected period; not the sum of daily counts."
+          },
+          "laboratory_context": {
+            "date_basis": "order_origin_visit",
+            "unit": "logical_result_items",
+            "pending": 1,
+            "cancelled": 0,
+            "indeterminate": 0,
+            "uncollected": 1,
+            "observed_encounters_without_visible_orders": 4,
+            "note": "Visible latest result items for encounters visited within the range. Uncollected items have no collection day. No visible order is not a negative result."
+          }
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/surveillance/trends",
+      "query": {
+        "start_date": "2026-06-15",
+        "end_date": "2026-06-15",
+        "symptom": [
+          "fever",
+          "cough"
+        ],
+        "rolling_window": 7
+      },
+      "status": 200,
+      "response": {
+        "meta": {
+          "dataset_id": "germ-lab-symptom-watch-synthetic-v1",
+          "synthetic": true,
+          "schema_version": "surveillance-api-v1",
+          "metric_version": "surveillance-demo-v1",
+          "reporting_timezone": "Asia/Taipei",
+          "snapshot_at": "2026-12-06T00:00:00+08:00",
+          "request_id": "surveillance-example",
+          "filters": {
+            "start_date": "2026-06-15",
+            "end_date": "2026-06-15",
+            "selected_date": "2026-06-15",
+            "visit_type": null,
+            "symptom": [
+              "fever",
+              "cough"
+            ],
+            "as_of": "2026-12-06T00:00:00+08:00",
+            "rolling_window": 7
+          },
+          "definitions": [
+            {
+              "metric_id": "fever",
+              "label": "Fever",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Distinct patients with a current, present, self symptom on the visit date.",
+              "denominator": null
+            },
+            {
+              "metric_id": "cough",
+              "label": "Cough",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Distinct patients with a current, present, self symptom on the visit date.",
+              "denominator": null
+            },
+            {
+              "metric_id": "total_symptomatic",
+              "label": "Total symptomatic patients",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Union of patients with any of the seven tracked current/self/present symptoms; symptom selection does not change this union.",
+              "denominator": null
+            },
+            {
+              "metric_id": "ili",
+              "label": "Influenza-like illness (ILI)",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Distinct patients with any qualifying ILI encounter that day; all criteria must hold in the same encounter.",
+              "denominator": null
+            },
+            {
+              "metric_id": "COVID19",
+              "label": "COVID-19 positive patients",
+              "unit": "patients",
+              "date_basis": "specimen_collection",
+              "counting_rule": "Distinct patients with a finalized positive specimen for this pathogen on collection date, using the latest available revision. Not newly acquired infections.",
+              "denominator": null
+            },
+            {
+              "metric_id": "FLU_A",
+              "label": "Influenza A positive patients",
+              "unit": "patients",
+              "date_basis": "specimen_collection",
+              "counting_rule": "Distinct patients with a finalized positive specimen for this pathogen on collection date, using the latest available revision. Not newly acquired infections.",
+              "denominator": null
+            },
+            {
+              "metric_id": "FLU_B",
+              "label": "Influenza B positive patients",
+              "unit": "patients",
+              "date_basis": "specimen_collection",
+              "counting_rule": "Distinct patients with a finalized positive specimen for this pathogen on collection date, using the latest available revision. Not newly acquired infections.",
+              "denominator": null
+            }
+          ],
+          "warnings": [
+            "Separate fictional population. No linkage to Virus Tracker, real patients, or Germ Detective requests.",
+            "Laboratory-feed completeness is unverified. Laboratory count and rolling averages are null; observed_count is the deduplicated visible positive-patient evidence, not a complete total.",
+            "Symptom feed completeness is distinct from assessment completeness. Unknown/missing assessments are not negative findings; counts describe documented symptoms.",
+            "Symptom histories have observation times but no revision/availability histories. Historical symptoms use observed_at as a visibility proxy; they do not reconstruct a verified ingestion snapshot.",
+            "ARI and episode onset are encounter fields; historical temperature is hidden until measured. Complete/incomplete assessment patient groups can overlap across visits.",
+            "Days with incomplete coverage have count=null and retain observed_count; missing-feed days are not true zeros.",
+            "All metrics are counts of patients without denominators. No positivity, conversion, prediction or new-infection rate is returned."
+          ]
+        },
+        "data": {
+          "points": [
+            {
+              "date": "2026-06-15",
+              "metrics": [
+                {
+                  "metric_id": "fever",
+                  "count": 0,
+                  "observed_count": 0,
+                  "coverage": "complete"
+                },
+                {
+                  "metric_id": "cough",
+                  "count": 0,
+                  "observed_count": 0,
+                  "coverage": "complete"
+                },
+                {
+                  "metric_id": "total_symptomatic",
+                  "count": 0,
+                  "observed_count": 0,
+                  "coverage": "complete"
+                },
+                {
+                  "metric_id": "ili",
+                  "count": 0,
+                  "observed_count": 0,
+                  "coverage": "complete"
+                },
+                {
+                  "metric_id": "COVID19",
+                  "count": null,
+                  "observed_count": 0,
+                  "coverage": "unknown"
+                },
+                {
+                  "metric_id": "FLU_A",
+                  "count": null,
+                  "observed_count": 0,
+                  "coverage": "unknown"
+                },
+                {
+                  "metric_id": "FLU_B",
+                  "count": null,
+                  "observed_count": 0,
+                  "coverage": "unknown"
+                }
+              ],
+              "rolling_averages": [
+                {
+                  "metric_id": "fever",
+                  "value": 1.1428571428571428,
+                  "window_days": 7,
+                  "complete_days": 7
+                },
+                {
+                  "metric_id": "cough",
+                  "value": 0.8571428571428571,
+                  "window_days": 7,
+                  "complete_days": 7
+                },
+                {
+                  "metric_id": "total_symptomatic",
+                  "value": 2.2857142857142856,
+                  "window_days": 7,
+                  "complete_days": 7
+                },
+                {
+                  "metric_id": "ili",
+                  "value": 0.2857142857142857,
+                  "window_days": 7,
+                  "complete_days": 7
+                },
+                {
+                  "metric_id": "COVID19",
+                  "value": null,
+                  "window_days": 7,
+                  "complete_days": 0
+                },
+                {
+                  "metric_id": "FLU_A",
+                  "value": null,
+                  "window_days": 7,
+                  "complete_days": 0
+                },
+                {
+                  "metric_id": "FLU_B",
+                  "value": null,
+                  "window_days": 7,
+                  "complete_days": 0
+                }
+              ],
+              "symptom_feed": {
+                "status": "complete",
+                "reason": "Complete synthetic feed (zero encounters is valid)."
+              },
+              "laboratory_feed": {
+                "status": "unknown",
+                "reason": "Phase 1 has no independent laboratory-feed coverage or finalization watermark; observed positive patients are incomplete evidence only."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/surveillance/symptoms",
+      "query": {
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-01",
+        "symptom": [
+          "fever",
+          "cough"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "meta": {
+          "dataset_id": "germ-lab-symptom-watch-synthetic-v1",
+          "synthetic": true,
+          "schema_version": "surveillance-api-v1",
+          "metric_version": "surveillance-demo-v1",
+          "reporting_timezone": "Asia/Taipei",
+          "snapshot_at": "2026-12-06T00:00:00+08:00",
+          "request_id": "surveillance-example",
+          "filters": {
+            "start_date": "2026-06-01",
+            "end_date": "2026-06-01",
+            "selected_date": "2026-06-01",
+            "visit_type": null,
+            "symptom": [
+              "fever",
+              "cough"
+            ],
+            "as_of": "2026-12-06T00:00:00+08:00",
+            "rolling_window": 1
+          },
+          "definitions": [
+            {
+              "metric_id": "fever",
+              "label": "Fever",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Distinct patients with a current, present, self symptom on the visit date.",
+              "denominator": null
+            },
+            {
+              "metric_id": "cough",
+              "label": "Cough",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Distinct patients with a current, present, self symptom on the visit date.",
+              "denominator": null
+            },
+            {
+              "metric_id": "total_symptomatic",
+              "label": "Total symptomatic patients",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Union of patients with any of the seven tracked current/self/present symptoms; symptom selection does not change this union.",
+              "denominator": null
+            },
+            {
+              "metric_id": "ili",
+              "label": "Influenza-like illness (ILI)",
+              "unit": "patients",
+              "date_basis": "visit",
+              "counting_rule": "Distinct patients with any qualifying ILI encounter that day; all criteria must hold in the same encounter.",
+              "denominator": null
+            },
+            {
+              "metric_id": "COVID19",
+              "label": "COVID-19 positive patients",
+              "unit": "patients",
+              "date_basis": "specimen_collection",
+              "counting_rule": "Distinct patients with a finalized positive specimen for this pathogen on collection date, using the latest available revision. Not newly acquired infections.",
+              "denominator": null
+            },
+            {
+              "metric_id": "FLU_A",
+              "label": "Influenza A positive patients",
+              "unit": "patients",
+              "date_basis": "specimen_collection",
+              "counting_rule": "Distinct patients with a finalized positive specimen for this pathogen on collection date, using the latest available revision. Not newly acquired infections.",
+              "denominator": null
+            },
+            {
+              "metric_id": "FLU_B",
+              "label": "Influenza B positive patients",
+              "unit": "patients",
+              "date_basis": "specimen_collection",
+              "counting_rule": "Distinct patients with a finalized positive specimen for this pathogen on collection date, using the latest available revision. Not newly acquired infections.",
+              "denominator": null
+            }
+          ],
+          "warnings": [
+            "Separate fictional population. No linkage to Virus Tracker, real patients, or Germ Detective requests.",
+            "Laboratory-feed completeness is unverified. Laboratory count and rolling averages are null; observed_count is the deduplicated visible positive-patient evidence, not a complete total.",
+            "Symptom feed completeness is distinct from assessment completeness. Unknown/missing assessments are not negative findings; counts describe documented symptoms.",
+            "Symptom histories have observation times but no revision/availability histories. Historical symptoms use observed_at as a visibility proxy; they do not reconstruct a verified ingestion snapshot.",
+            "ARI and episode onset are encounter fields; historical temperature is hidden until measured. Complete/incomplete assessment patient groups can overlap across visits.",
+            "Days with incomplete coverage have count=null and retain observed_count; missing-feed days are not true zeros.",
+            "All metrics are counts of patients without denominators. No positivity, conversion, prediction or new-infection rate is returned."
+          ]
+        },
+        "data": {
+          "selected_date": "2026-06-01",
+          "distribution": [
+            {
+              "metric_id": "fever",
+              "count": 2,
+              "observed_count": 2,
+              "coverage": "complete",
+              "previous_day": {
+                "date": "2026-05-31",
+                "count": null,
+                "observed_count": 0,
+                "status": "unavailable",
+                "delta": null,
+                "percent_change": null
+              }
+            },
+            {
+              "metric_id": "cough",
+              "count": 1,
+              "observed_count": 1,
+              "coverage": "complete",
+              "previous_day": {
+                "date": "2026-05-31",
+                "count": null,
+                "observed_count": 0,
+                "status": "unavailable",
+                "delta": null,
+                "percent_change": null
+              }
+            }
+          ],
+          "total_symptomatic": {
+            "metric_id": "total_symptomatic",
+            "count": 3,
+            "observed_count": 3,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          "ili": {
+            "metric_id": "ili",
+            "count": 1,
+            "observed_count": 1,
+            "coverage": "complete",
+            "previous_day": {
+              "date": "2026-05-31",
+              "count": null,
+              "observed_count": 0,
+              "status": "unavailable",
+              "delta": null,
+              "percent_change": null
+            }
+          },
+          "quality": {
+            "symptom_feed": {
+              "status": "complete",
+              "reason": "Complete synthetic feed (zero encounters is valid)."
+            },
+            "laboratory_feed": {
+              "status": "unknown",
+              "reason": "Phase 1 has no independent laboratory-feed coverage or finalization watermark; observed positive patients are incomplete evidence only."
+            },
+            "observed_encounters": 4,
+            "observed_patients": 3,
+            "patients_with_complete_assessment": 2,
+            "patients_with_incomplete_assessment": 1,
+            "ili_insufficient_patients": 0
+          }
+        }
+      }
+    }
+  ]
+}

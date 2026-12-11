@@ -1,0 +1,174 @@
+{
+  "synthetic": true,
+  "query": {
+    "rolling_window": 7
+  },
+  "browser_formatted_tooltip_values": {
+    "fever": 0.86,
+    "cough": 1.57,
+    "COVID19": 0.57,
+    "FLU_A": 0.86,
+    "FLU_B": 1.43
+  },
+  "values_match_at_two_decimal_display_precision": true,
+  "date": "2026-11-30",
+  "api_point": {
+    "date": "2026-11-30",
+    "metrics": [
+      {
+        "metric_id": "fever",
+        "count": 1,
+        "observed_count": 1,
+        "coverage": "complete"
+      },
+      {
+        "metric_id": "cough",
+        "count": 2,
+        "observed_count": 2,
+        "coverage": "complete"
+      },
+      {
+        "metric_id": "sore_throat",
+        "count": 0,
+        "observed_count": 0,
+        "coverage": "complete"
+      },
+      {
+        "metric_id": "runny_nose",
+        "count": 1,
+        "observed_count": 1,
+        "coverage": "complete"
+      },
+      {
+        "metric_id": "headache",
+        "count": 0,
+        "observed_count": 0,
+        "coverage": "complete"
+      },
+      {
+        "metric_id": "fatigue",
+        "count": 2,
+        "observed_count": 2,
+        "coverage": "complete"
+      },
+      {
+        "metric_id": "shortness_of_breath",
+        "count": 0,
+        "observed_count": 0,
+        "coverage": "complete"
+      },
+      {
+        "metric_id": "total_symptomatic",
+        "count": 3,
+        "observed_count": 3,
+        "coverage": "complete"
+      },
+      {
+        "metric_id": "ili",
+        "count": 0,
+        "observed_count": 0,
+        "coverage": "complete"
+      },
+      {
+        "metric_id": "COVID19",
+        "count": 0,
+        "observed_count": 0,
+        "coverage": "complete"
+      },
+      {
+        "metric_id": "FLU_A",
+        "count": 0,
+        "observed_count": 0,
+        "coverage": "complete"
+      },
+      {
+        "metric_id": "FLU_B",
+        "count": 0,
+        "observed_count": 0,
+        "coverage": "complete"
+      }
+    ],
+    "rolling_averages": [
+      {
+        "metric_id": "fever",
+        "value": 0.8571428571428571,
+        "window_days": 7,
+        "complete_days": 7
+      },
+      {
+        "metric_id": "cough",
+        "value": 1.5714285714285714,
+        "window_days": 7,
+        "complete_days": 7
+      },
+      {
+        "metric_id": "sore_throat",
+        "value": 1.5714285714285714,
+        "window_days": 7,
+        "complete_days": 7
+      },
+      {
+        "metric_id": "runny_nose",
+        "value": 1.7142857142857142,
+        "window_days": 7,
+        "complete_days": 7
+      },
+      {
+        "metric_id": "headache",
+        "value": 1.5714285714285714,
+        "window_days": 7,
+        "complete_days": 7
+      },
+      {
+        "metric_id": "fatigue",
+        "value": 1.5714285714285714,
+        "window_days": 7,
+        "complete_days": 7
+      },
+      {
+        "metric_id": "shortness_of_breath",
+        "value": 1.8571428571428572,
+        "window_days": 7,
+        "complete_days": 7
+      },
+      {
+        "metric_id": "total_symptomatic",
+        "value": 5.428571428571429,
+        "window_days": 7,
+        "complete_days": 7
+      },
+      {
+        "metric_id": "ili",
+        "value": 0.42857142857142855,
+        "window_days": 7,
+        "complete_days": 7
+      },
+      {
+        "metric_id": "COVID19",
+        "value": 0.5714285714285714,
+        "window_days": 7,
+        "complete_days": 7
+      },
+      {
+        "metric_id": "FLU_A",
+        "value": 0.8571428571428571,
+        "window_days": 7,
+        "complete_days": 7
+      },
+      {
+        "metric_id": "FLU_B",
+        "value": 1.4285714285714286,
+        "window_days": 7,
+        "complete_days": 7
+      }
+    ],
+    "symptom_feed": {
+      "status": "complete",
+      "reason": "Complete synthetic feed (zero encounters is valid)."
+    },
+    "laboratory_feed": {
+      "status": "complete",
+      "reason": "Simulated independent day-five reconciliation confirms all finalized collected-result items for this date. Untested patients and uncollected orders are not negative specimens."
+    }
+  }
+}

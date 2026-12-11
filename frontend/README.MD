@@ -1,234 +1,156 @@
-# Zero to Tech — Hospital Infection Dashboard
+# GERM LAB! — Frontend
 
-A modular healthcare dashboard built with HTML, CSS, JavaScript ES Modules, and Anime.js.
+"Little germs. Big discoveries." A learning project on the way from healthcare data analytics to full-stack development: a Next.js site with a respiratory-infection dashboard (synthetic data) and **Germ Detective**, an educational symptom-reading tool backed by the FastAPI app in `../backend`. English only (Australia and US).
 
-This project is part of my journey from healthcare data analytics to full-stack development and data engineering. It focuses on building maintainable applications, interactive data visualizations, and scalable software architecture.
+It is **not** a medical device and contains no real patient data.
 
-## 1. Project Overview
-
-The Hospital Infection Dashboard is a frontend prototype designed to visualize hospital infection statistics and explore the integration of business intelligence, artificial intelligence, and healthcare data.
-
-The project follows a modular architecture, separating presentation, business logic, navigation, and animation into independent components.
-
-## 2. Features
-
-- **Infection Statistics** — Display infection case counts.
-- **BI Dashboard** — Interactive statistical cards.
-- **Animated Counters** — Smooth numerical transitions powered by Anime.js.
-- **Card Animations** — Staggered entrance, fade-in, and scaling effects.
-- **Navigation** — Animated transitions between BI & AI and MAP pages.
-- **AI Question & Answer** — A frontend interface prepared for future AI integration.
-- **Infection Map** — A placeholder for future hospital infection mapping.
-- **Accessibility** — Support for reduced-motion preferences and accessible interface elements.
-- **Modular Architecture** — Independent JavaScript modules with a single application entry point.
-
-## 3. Technology Stack
+## 1. Technology
 
 | Technology | Purpose |
 |---|---|
-| HTML5 | Page structure and semantic elements |
-| CSS3 | Layout, styling, and transitions |
-| JavaScript (ES6+) | Application logic |
-| ES Modules | Modular architecture and dependency management |
-| Anime.js v4 | Interactive animations |
-| Git | Version control |
-| GitHub | Source code management |
-| VS Code | Development environment |
+| Next.js 16 (App Router, `output: "export"`) | Pages, routing, static build |
+| React 19 | Components |
+| Anime.js 4 | Animations (off when `prefers-reduced-motion` is set) |
+| Plain CSS with design tokens | Styling (`css/`) |
+| Native SVG | Charts (no chart library) |
+| `node --test` | Unit tests (no test framework) |
 
-## 4. Project Structure
+## 2. Project structure
 
-    zero-to-tech/
-    ├── README.md
-    └── frontend/
-        ├── index.html
-        ├── style.css
-        └── js/
-            ├── main.js
-            ├── cards.js
-            ├── score.js
-            ├── nav.js
-            └── qa.js
+```
+frontend/
+├── app/                    App Router pages (one folder per route)
+│   ├── layout.jsx          Shared header, navigation, global CSS
+│   ├── page.jsx            /           Home
+│   ├── dashboard/page.jsx  /dashboard  Virus Tracker
+│   ├── detective/page.jsx  /detective  Germ Detective
+│   └── map/page.jsx        /map        Infection Map (placeholder)
+├── components/             React components
+│   └── germ-detective/     Germ Detective pieces, state reducer, copy text
+├── lib/
+│   ├── api.js              The only place that calls the backend
+│   ├── infectionStatistics.js  Dashboard aggregation (pure functions)
+│   └── motion.js           Shared animation helpers
+├── data/                   Page text and synthetic mock data
+├── css/                    Styles by area; tokens.css holds the design tokens
+├── scripts/generate-mock-infections.js   Regenerates data/mockInfections.json
+├── tests/                  node --test unit tests
+└── next.config.mjs         Static export setting
+```
 
-### Module Responsibilities
+| Page | Route | Data |
+|---|---|---|
+| Home | `/` | Static text (`data/pageData.js`) |
+| Virus Tracker | `/dashboard` | `data/mockInfections.json`, read locally; no API call |
+| Germ Detective | `/detective` | Backend API through `lib/api.js` |
+| Infection Map | `/map` | Placeholder; no data yet |
 
-| File | Responsibility |
+`components/Header.jsx` and `components/Nav.jsx` are shared through `app/layout.jsx`. The current page is marked with `aria-current="page"`.
+
+The full system (frontend + backend, request flow) is described in [docs/germ-detective/architecture-v4.md](../docs/germ-detective/architecture-v4.md).
+
+## 3. Getting started
+
+Prerequisites: Node.js and npm. The Germ Detective page also needs the backend running (see [backend/README.md](../backend/README.md)).
+
+```bash
+cd frontend
+npm install
+cp .env.example .env.local      # sets NEXT_PUBLIC_API_URL=http://localhost:8000
+npm run dev                     # http://localhost:3000
+```
+
+| Command | Purpose |
 |---|---|
-| index.html | Application structure |
-| style.css | Visual presentation and layout |
-| main.js | Application entry point and initialization |
-| cards.js | Card entrance animations |
-| score.js | Animated numerical counters |
-| nav.js | Navigation and page transitions |
-| qa.js | Question-and-answer interface |
+| `npm run dev` | Development server with hot reload |
+| `npm run build` | Static build into `out/` |
+| `npm test` | Unit tests |
+| `npm run mock:infections` | Regenerate the synthetic dataset |
 
-## 5. System Architecture
+`NEXT_PUBLIC_API_URL` is inlined at build time, so set it before `npm run build`.
 
-The application follows the Single Entry Point pattern.
+**Static hosting:** `output: "export"` writes `index.html`, `dashboard.html`, `detective.html` and `map.html` into `out/`. Hosts such as Vercel, Netlify or nginx (`try_files $uri $uri.html`) serve them at clean URLs. A plain file server (`python -m http.server --directory out`) needs the `.html` suffix when a page is opened directly. `out/` and `.next/` are build output and are not committed.
 
-    index.html
-        │
-        ├── style.css
-        │
-        └── main.js
-              │
-              ├── cards.js ── Anime.js
-              ├── score.js ── Anime.js
-              ├── nav.js   ── Anime.js
-              └── qa.js
+## 4. Virus Tracker (BI dashboard)
 
-The main.js module coordinates application initialization, while each feature module manages its own functionality and dependencies.
+### Mock infection data
 
-### Architecture Principles
+`data/mockInfections.json` holds **synthetic** respiratory-infection lab results for 2026-06-01 to 2026-11-30. It contains no real patients, staff, campuses or order numbers; every identifier starts with `MOCK-`, and campus, department and ward names are generic.
 
-- Separation of Concerns
-- Modular Architecture
-- Single Entry Point
-- Loose Coupling
-- Reusability
-- Maintainability
-- Scalability
+To change the data, edit `CONFIG` or the seasonal curves in `scripts/generate-mock-infections.js`, then run `npm run mock:infections`. The generator uses a fixed seed, so the output is identical every run; `npm test` checks that the committed file matches it.
 
-## 6. ES Modules
+**Grain:** one row in `labResults` = one result item of one lab order (a combined Flu A/B test produces two rows).
 
-The application uses native JavaScript ES Modules to organize functionality.
+| Field | Example | Notes |
+|---|---|---|
+| `resultId` / `orderId` / `patientId` | `MOCK-R000001` | Synthetic identifiers |
+| `age`, `sex` | `76`, `M` | `sex`: `M` or `F` |
+| `visitType` | `inpatient` | `inpatient` / `emergency` / `outpatient` |
+| `campusId`, `departmentId` | `MAIN`, `MED` | See `campuses`, `departments` |
+| `wardId`, `admissionDate` | `6A`, `2026-08-01` | Inpatients only; `null` otherwise |
+| `testCode`, `method` | `MOCK-FLUAG`, `rapid` | See `labTests`; `rapid` or `pcr` |
+| `pathogenId` | `FLU_A` | `COVID19` / `FLU_A` / `FLU_B` / `RSV` |
+| `result` | `Positive` | `Positive` or `Negative` |
+| `collectedAt`, `reportedAt` | `2026-08-03T09:15:00+08:00` | ISO 8601, UTC+08:00 |
 
-The HTML file loads a single JavaScript entry point:
+Other arrays: `campuses`, `departments`, `wards` (with `departmentId` / `campusId`, the basis for ward- and department-level data scopes), `visitTypes`, `pathogens`, `testMethods`, `labTests`, and `severeCases` (severe COVID-19 / influenza A cases with report status). Code joins on `id` fields, never on names.
 
-    <script type="module" src="./js/main.js"></script>
+Seasonal patterns (summer COVID-19 wave, autumn RSV, early-winter influenza) are illustrative only and are not epidemiological estimates.
 
-The main module imports individual feature modules:
+### Date filters and metrics (Demo v1)
 
-    import { animateCards } from './cards.js';
-    import { animateScores } from './score.js';
-    import { initNavigation } from './nav.js';
-    import { initQA } from './qa.js';
+Default range: November 2026; choose start/end dates or **All dates** for the full dataset. Dates are inclusive and use the source collection date (UTC+08:00), not browser time or report date.
 
-Modules that require animations import Anime.js directly:
+Demo definitions confirmed by the requester:
+- Positivity is positive result items / positive and negative result items, separately for COVID-19, Influenza A and Influenza B. Repeat tests count; each panel pathogen is a separate result item. No tests displays — rather than 0%.
+- New cases count the earliest positive collection date per patient and pathogen across the entire dataset, before filtering by date. Subsequent positives are not new cases. This is first observed positivity within the synthetic dataset, not a lifetime-first diagnosis or a reinfection definition.
+- The daily table includes zero days. Totals add pathogen-specific cases and do not deduplicate patients across pathogens. Includes inpatient, outpatient and emergency visits; RSV is excluded. No hospital-acquisition classification is inferred.
 
-    import { animate, stagger }
-        from 'https://cdn.jsdelivr.net/npm/animejs@4/+esm';
+`lib/infectionStatistics.js` handles aggregation, `components/DateRangeFilter.jsx` handles date input, and `components/BIDashboard.jsx` renders the cards and daily table.
 
-This approach avoids unnecessary global variables and improves dependency management.
+### Charts and tables
 
-## 7. Getting Started
+`components/InfectionTrends.jsx` renders native SVG charts. The daily combo chart shows test-result items and positive-result items (not new unique patients). The positivity chart shows COVID-19 and pooled influenza A/B rates; influenza uses summed positive items divided by summed test items. Zero denominators break lines. Checkboxes toggle series and the keyboard-accessible date slider shows exact values. Both charts follow the date filter; the first-positive daily case table remains in a disclosure. No staff ratio controls are offered because the dataset has no staff identity field.
 
-### Prerequisites
+On phones the data tables scroll sideways inside their own keyboard-focusable box, with the date column fixed ([responsive-tables.md](../docs/germ-detective/responsive-tables.md)).
 
-- A modern web browser
-- Git
-- Visual Studio Code
-- A local HTTP server
-- Internet access for the Anime.js CDN
+## 5. Germ Detective (symptom clues, educational only)
 
-### Run with VS Code
+`components/GermDetective.jsx` is the `/detective` page. Users type symptoms in English (Australian and US wording) or tap the symptom cards. Text in another language is not read; the page shows an English notice saying so. The backend (`POST /api/symptoms/analyze`) uses rules, not an LLM, to read each symptom as present, absent, uncertain or unknown. It asks at most three follow-up questions per round and shows CDC emergency warning signs first when one matches. Test information (`GET /api/knowledge/tests`) and prevention tips (`GET /api/knowledge/prevention`) come from `backend/data/medical_knowledge.json`, and every item cites a CDC source.
 
-1. Clone the repository to your local machine.
-2. Open the project in Visual Studio Code.
-3. Install the Live Server extension.
-4. Open frontend/index.html.
-5. Select Open with Live Server.
+- **Safety notice:** `components/germ-detective/SafetyNotice.jsx` is always visible under the input, before and after an analysis; never collapsed or in a tooltip. See [medical-safety.md](../docs/germ-detective/medical-safety.md).
+- **No probabilities:** there is no validated model, so COVID-19, Influenza A and Influenza B always show "Not available".
+- **Research notes:** a collapsed section that explains why there is no percentage. It loads `GET /api/research/covidpred` only when opened. That endpoint returns population-level figures only, with no user input: the paper's AUROC compared with our re-check, a calibration chart and the spread across random seeds. Details are in `backend/models/covidpred-repro-v1/model-card.md`.
+- **API calls:** all go through `lib/api.js` (`analyzeSymptoms`, `getTestInformation`, `getPreventionInformation`, `getCovidpredResearch`). Each request carries an `X-Request-ID`; errors become an `ApiError` with that ID so a failure can be found in the backend log.
+- **Code layout:** `components/germ-detective/` holds the state reducer (`state.js`, tested in `tests/germDetectiveState.test.js`), the UI text (`copy.js`) and the UI pieces. The SVG mascots are shared by the whole site, in `components/Mascots.jsx`. Styles are in `css/germ-detective.css`.
 
-### Run with Python
+## 6. Design system
 
-From the project root directory, execute:
+- **Design tokens:** `css/tokens.css` is the only place that defines colours, borders, shadows and fonts (`--color-background`, `--color-surface`, `--color-ink`, `--color-covid`, `--color-influenza`, `--color-accent`, `--border-width`, `--border-radius`, `--shadow-cartoon`, `--font-heading`, `--font-body` …). COVID-19 is green and influenza is orange. Pastels are fills behind dark ink text, never text colours.
+- **Shared building blocks:** `css/cartoon.css` (`.cartoon-card`, `.cartoon-button`, `.cartoon-input`, `.cartoon-badge`, focus ring), `components/PageHeading.jsx` (page hero with the page's only `<h1>`; tones butter, matcha, lavender, sky) and `components/StatePanel.jsx` (loading / empty / error).
+- **Charts:** series colours were checked for colour-blind separation. The influenza line is also dashed, legends use ink text with a colour swatch, and every chart has a table view.
 
-    python3 -m http.server 8000 --directory frontend
+## 7. Tests
 
-Open the following URL in your browser:
+`npm test` runs `tests/*.test.js` with Node's built-in test runner:
 
-http://localhost:8000
+| File | Checks |
+|---|---|
+| `mockInfections.test.js` | Data is valid, synthetic, and matches the generator |
+| `infectionStatistics.test.js` | Positivity, new-case and daily-table rules |
+| `germDetectiveState.test.js` | Germ Detective state reducer and request building |
+| `researchChart.test.js` | Research chart geometry |
+| `copyRules.test.js` | No reassuring or diagnostic wording; safety notice wording; no non-English UI text |
 
-No npm installation or frontend build process is currently required.
+How to run every test and benchmark in the project: [docs/germ-detective/testing.md](../docs/germ-detective/testing.md).
 
-## 8. Development Roadmap
+## 8. Data privacy
 
-### Phase 1 — Frontend Foundation
+This is a learning prototype using synthetic demonstration data. It contains no real patient records or personally identifiable information. Germ Detective does not store or log what users type. Any future integration with healthcare systems must comply with applicable data protection, information security and institutional privacy requirements.
 
-- [x] HTML structure
-- [x] CSS styling
-- [x] JavaScript modularization
-- [x] Single application entry point
-- [x] Card animations
-- [x] Animated numerical counters
-- [x] Navigation transitions
+## 9. History
 
-### Phase 2 — Interactive Dashboard
-
-- [ ] Responsive layout improvements
-- [ ] Interactive BI charts
-- [ ] Data filtering
-- [ ] Dark mode
-- [ ] Loading animations
-- [ ] AI typing effects
-- [ ] Error handling improvements
-
-### Phase 3 — Backend Development
-
-- [ ] Python backend
-- [ ] FastAPI REST API
-- [ ] PostgreSQL database integration
-- [ ] API-based data retrieval
-- [ ] Authentication and authorization
-- [ ] Logging and monitoring
-
-### Phase 4 — Data Engineering
-
-- [ ] Healthcare data ingestion
-- [ ] ETL pipelines
-- [ ] Data transformation
-- [ ] Data validation and quality checks
-- [ ] Data modeling
-- [ ] Automated reporting
-
-### Phase 5 — AI Integration
-
-- [ ] Large language model integration
-- [ ] Natural language queries
-- [ ] Healthcare knowledge retrieval
-- [ ] AI-assisted data analysis
-- [ ] Retrieval-Augmented Generation (RAG)
-
-### Phase 6 — DevOps and Deployment
-
-- [ ] Docker containerization
-- [ ] Nginx configuration
-- [ ] CI/CD with GitHub Actions
-- [ ] Cloud deployment
-- [ ] Automated testing
-- [ ] Environment management
-
-## 9. Learning Objectives
-
-This project is designed to develop practical software engineering and data engineering skills through incremental development.
-
-Key learning areas include:
-
-- Frontend development
-- JavaScript ES Modules
-- Software architecture
-- Dependency management
-- REST API development
-- Database integration
-- Data engineering pipelines
-- Healthcare data analytics
-- AI application development
-- Git and DevOps practices
-
-## 10. Data Privacy and Security
-
-This project is currently a learning prototype using demonstration data.
-
-It does not contain real patient records or personally identifiable information.
-
-Any future integration with healthcare systems must comply with applicable data protection, information security, and institutional privacy requirements.
-
-## 11. References
-
-- [Anime.js](https://animejs.com/)
-- [Anime.js Documentation](https://animejs.com/documentation/)
-- [MDN — JavaScript Modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules)
-- [Git Documentation](https://git-scm.com/doc)
-- [GitHub Documentation](https://docs.github.com/)
+The first version of this frontend (plain HTML, CSS and ES modules with a single `index.html`) was replaced by the Next.js app. It is kept in the git history only.
 
 ---
 

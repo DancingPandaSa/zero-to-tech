@@ -1,0 +1,82 @@
+/* Symptom-to-laboratory outcomes inside Symptom Watch (Visual Pilot Stage 2). Values: --gl-* tokens.
+   Outcome colours come from lib/cohort-outcomes.js through the legacy variable names re-pointed in
+   .gl-scope. Every rule is scoped to .sw-dashboard (the section only renders inside it). */
+
+.sw-dashboard .co-section > * { min-width: 0; }
+.sw-dashboard .co-tags { display: inline-flex; flex-wrap: wrap; gap: var(--gl-space-2); }
+.sw-dashboard .co-scope, .sw-dashboard .co-notices {
+    display: flex; flex-direction: column; gap: var(--gl-space-1);
+    padding: var(--gl-space-3) var(--gl-space-4);
+    background: var(--gl-color-subtle); border-radius: var(--gl-radius-panel);
+}
+.sw-dashboard .co-scope strong { font-weight: 600; }
+.sw-dashboard .co-scope > span { font-size: var(--gl-text-md); color: var(--gl-color-text-secondary); }
+.sw-dashboard .co-notices { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--gl-space-2); }
+.sw-dashboard .co-notices .gl-tag { white-space: normal; }
+.sw-dashboard .co-notices .sw-note { flex-basis: 100%; }
+.sw-dashboard .co-filter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: var(--gl-space-3) var(--gl-space-4); }
+.sw-dashboard .co-filter-grid > * { min-width: 0; }
+.sw-dashboard .co-filter-grid input { width: 100%; }
+.sw-dashboard .co-window {
+    display: flex; align-items: center; min-height: var(--gl-control-height); padding: 0 10px;
+    background: var(--gl-color-subtle); border-radius: var(--gl-radius-control);
+    font-size: var(--gl-text-md); font-weight: 500; color: var(--gl-color-text);
+}
+.sw-dashboard .co-response-scope { font-size: var(--gl-text-md); overflow-wrap: anywhere; }
+.sw-dashboard .co-response-scope strong { font-weight: 600; }
+.sw-dashboard .co-details p { margin: var(--gl-space-2) 0; font-size: var(--gl-text-md); }
+.sw-dashboard .co-section .sw-table small { display: block; white-space: normal; font-size: var(--gl-text-xs); margin-top: var(--gl-space-1); }
+
+.sw-dashboard .co-visualization { display: flex; flex-direction: column; gap: var(--gl-space-3); min-width: 0; }
+.sw-dashboard .co-modes { display: flex; flex-wrap: wrap; gap: var(--gl-space-2); }
+.sw-dashboard .co-modes .cartoon-button { min-height: var(--gl-touch-target); }
+
+/* Sankey: geometry and flow values come from lib/cohort-outcomes.js; only paint changes here. */
+.sw-dashboard .co-sankey-scroll { overflow-x: auto; max-width: 100%; border: var(--gl-border); border-radius: var(--gl-radius-panel); }
+.sw-dashboard .co-sankey { display: block; width: 100%; min-width: 1040px; }
+.sw-dashboard .co-flow { fill-opacity: 0.28; cursor: pointer; }
+.sw-dashboard .co-flow:hover, .sw-dashboard .co-flow:focus { fill-opacity: 0.65; }
+.sw-dashboard .co-sankey g[role="button"] { cursor: pointer; }
+.sw-dashboard .co-sankey [role="button"]:focus-visible { outline: var(--gl-focus-ring); outline-offset: 3px; }
+.sw-dashboard .co-node-label { fill: var(--gl-color-text); stroke: var(--gl-color-surface); stroke-width: 5px; paint-order: stroke; font: 13px var(--gl-font-sans); font-weight: 600; pointer-events: none; }
+.sw-dashboard .co-node-count { font-size: 12px; font-weight: 400; fill: var(--gl-color-text-secondary); }
+
+.sw-dashboard .co-tooltip {
+    display: flex; flex-wrap: wrap; gap: var(--gl-space-1) var(--gl-space-4);
+    padding: var(--gl-space-2) var(--gl-space-3);
+    background: var(--gl-color-subtle); border-radius: var(--gl-radius-panel);
+    font-size: var(--gl-text-sm); font-variant-numeric: tabular-nums;
+}
+.sw-dashboard .co-tooltip strong { font-weight: 600; }
+.sw-dashboard .co-tooltip small { flex-basis: 100%; color: var(--gl-color-text-secondary); }
+
+.sw-dashboard .co-outcome-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gl-space-2); margin-top: var(--gl-space-3); }
+.sw-dashboard .co-outcome-legend button {
+    display: flex; align-items: flex-start; gap: var(--gl-space-2); min-height: var(--gl-touch-target); padding: var(--gl-space-2) 10px;
+    background: var(--gl-color-surface); color: var(--gl-color-text);
+    border: var(--gl-border-control); border-radius: var(--gl-radius-control);
+    text-align: left; font: inherit; font-size: var(--gl-text-sm); cursor: pointer;
+}
+.sw-dashboard .co-outcome-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0; margin-top: 3px; }
+.sw-dashboard .co-outcome-legend small { display: block; margin-top: var(--gl-space-1); color: var(--gl-color-text-secondary); }
+
+.sw-dashboard .co-bars { display: grid; gap: var(--gl-space-2); }
+.sw-dashboard .co-bar-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gl-space-1) var(--gl-space-3);
+    padding: var(--gl-space-3); background: var(--gl-color-surface); color: var(--gl-color-text);
+    border: var(--gl-border); border-radius: var(--gl-radius-panel);
+    text-align: left; font: inherit; font-size: var(--gl-text-md); cursor: pointer;
+}
+.sw-dashboard .co-bar-row:hover { border-color: var(--gl-color-accent); }
+.sw-dashboard .co-bar-row > strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sw-dashboard .co-bar-track { grid-column: 1 / -1; display: block; height: 12px; background: var(--gl-color-subtle); border-radius: 2px; overflow: hidden; }
+.sw-dashboard .co-bar-track > span { display: block; height: 100%; }
+/* Unavailable ascertainment: hatched, so "not established" never looks like an empty (zero) bar. */
+.sw-dashboard .co-bar-track--unavailable { background: repeating-linear-gradient(135deg, var(--gl-color-subtle), var(--gl-color-subtle) 6px, var(--gl-color-divider) 6px, var(--gl-color-divider) 8px); }
+.sw-dashboard .co-bar-row > small { grid-column: 1 / -1; font-size: var(--gl-text-xs); color: var(--gl-color-text-secondary); }
+
+@media (max-width: 900px) { .sw-dashboard .co-outcome-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+    .sw-dashboard .co-filter-grid, .sw-dashboard .co-outcome-legend { grid-template-columns: 1fr; }
+    .sw-dashboard .co-bar-row > strong { max-width: 100px; text-align: right; }
+}

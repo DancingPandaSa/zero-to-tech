@@ -1,26 +1,14 @@
-
-import PageHeading from "../../components/PageHeading.jsx";
-import WelcomeCard from "../../components/WelcomeCard.jsx";
+import PageHeader from "../../components/PageHeader.jsx";
 import BIDashboard from "../../components/BIDashboard.jsx";
-import AIChat from "../../components/AIChat.jsx";
-
 import { dashboardData } from "../../data/pageData.js";
 
-export default function DashboardPage() {
+// Visual Pilot Stage 1: the first page in the Scientific Minimalism style. The gl-scope class
+// opts this page (and only this page) into css/scientific.css.
+export default function VirusTrackerPage() {
     return (
-        <section id="bi-page" className="tab-content active">
-
-            <PageHeading
-                title={dashboardData.title}
-                subtitle={dashboardData.subtitle}
-            />
-
-            <WelcomeCard />
-
+        <div className="page gl-scope">
+            <PageHeader eyebrow={dashboardData.eyebrow} title={dashboardData.title} dek={dashboardData.dek} meta={dashboardData.meta} />
             <BIDashboard />
-
-            <AIChat />
-
-        </section>
+        </div>
     );
 }

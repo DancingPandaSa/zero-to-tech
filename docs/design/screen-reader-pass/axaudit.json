@@ -1,0 +1,1571 @@
+{
+ "virus-tracker · default": {
+  "issues": [
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Year Year ×2"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Month Month ×2"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Day Day ×2"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "button: Show date picker Show date picker ×2"
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 33,
+     "scopedRowHeaders": 30,
+     "rows": 31,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": "",
+     "labelledby": null,
+     "label": null,
+     "th": 35,
+     "scopedRowHeaders": 30,
+     "rows": 31,
+     "visible": true
+    }
+   }
+  ],
+  "outline": [
+   "h1 COVID-19 and influenza laboratory results",
+   "h2 Positivity rate, daily",
+   "h2 Test result items, daily"
+  ],
+  "landmarks": [
+   "banner",
+   "navigation: Main",
+   "main",
+   "region: Filters",
+   "region: Positivity rate, daily",
+   "region: Positivity rate chart (scrolls sideways on small screens)",
+   "region: Test result items, daily",
+   "region: Daily testing chart (scrolls sideways on small screens)",
+   "region",
+   "contentinfo"
+  ],
+  "announcements": [],
+  "title": "Germ Lab",
+  "lang": "en",
+  "svgs": [
+   {
+    "cls": "trend-chart",
+    "role": "img",
+    "label": "Daily positivity rate chart. Use the date slider below to view exact values.",
+    "labelledby": null,
+    "title": null
+   },
+   {
+    "cls": "trend-chart",
+    "role": "img",
+    "label": "Daily test counts as bars and positive results as a line. Expand the table below for exact values.",
+    "labelledby": null,
+    "title": null
+   }
+  ],
+  "tables": [
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 33,
+    "scopedRowHeaders": 30,
+    "rows": 31,
+    "visible": true
+   },
+   {
+    "caption": "",
+    "labelledby": null,
+    "label": null,
+    "th": 35,
+    "scopedRowHeaders": 30,
+    "rows": 31,
+    "visible": true
+   }
+  ],
+  "consoleErrors": []
+ },
+ "virus-tracker · invalid date range (start after end)": {
+  "issues": [
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Year Year ×2"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Month Month ×2"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Day Day ×2"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "button: Show date picker Show date picker ×2"
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 6,
+     "scopedRowHeaders": 3,
+     "rows": 4,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": "",
+     "labelledby": null,
+     "label": null,
+     "th": 8,
+     "scopedRowHeaders": 3,
+     "rows": 4,
+     "visible": true
+    }
+   }
+  ],
+  "outline": [
+   "h1 COVID-19 and influenza laboratory results",
+   "h2 Positivity rate, daily",
+   "h2 Test result items, daily"
+  ],
+  "landmarks": [
+   "banner",
+   "navigation: Main",
+   "main",
+   "region: Filters",
+   "region: Positivity rate, daily",
+   "region: Positivity rate chart (scrolls sideways on small screens)",
+   "region: Test result items, daily",
+   "region: Daily testing chart (scrolls sideways on small screens)",
+   "region",
+   "contentinfo"
+  ],
+  "announcements": [
+   {
+    "role": "live",
+    "live": "polite",
+    "text": "2026-11-30COVID-19 0.00% · 0 positive / 5 testsInfluenza 20.00% · 2 positive / 10 tests"
+   },
+   {
+    "role": "live",
+    "live": "polite",
+    "text": "2026-11-30: 15 tests, 2 positive"
+   }
+  ],
+  "title": "Germ Lab",
+  "lang": "en",
+  "svgs": [
+   {
+    "cls": "trend-chart",
+    "role": "img",
+    "label": "Daily positivity rate chart. Use the date slider below to view exact values.",
+    "labelledby": null,
+    "title": null
+   },
+   {
+    "cls": "trend-chart",
+    "role": "img",
+    "label": "Daily test counts as bars and positive results as a line. Expand the table below for exact values.",
+    "labelledby": null,
+    "title": null
+   }
+  ],
+  "tables": [
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 6,
+    "scopedRowHeaders": 3,
+    "rows": 4,
+    "visible": true
+   },
+   {
+    "caption": "",
+    "labelledby": null,
+    "label": null,
+    "th": 8,
+    "scopedRowHeaders": 3,
+    "rows": 4,
+    "visible": true
+   }
+  ],
+  "consoleErrors": []
+ },
+ "virus-tracker · all dates + slider moved": {
+  "issues": [
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Year Year ×2"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Month Month ×2"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Day Day ×2"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "button: Show date picker Show date picker ×2"
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 186,
+     "scopedRowHeaders": 183,
+     "rows": 184,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": "",
+     "labelledby": null,
+     "label": null,
+     "th": 188,
+     "scopedRowHeaders": 183,
+     "rows": 184,
+     "visible": true
+    }
+   }
+  ],
+  "outline": [
+   "h1 COVID-19 and influenza laboratory results",
+   "h2 Positivity rate, daily",
+   "h2 Test result items, daily"
+  ],
+  "landmarks": [
+   "banner",
+   "navigation: Main",
+   "main",
+   "region: Filters",
+   "region: Positivity rate, daily",
+   "region: Positivity rate chart (scrolls sideways on small screens)",
+   "region: Test result items, daily",
+   "region: Daily testing chart (scrolls sideways on small screens)",
+   "region",
+   "contentinfo"
+  ],
+  "announcements": [
+   {
+    "role": "live",
+    "live": "polite",
+    "text": "2026-11-30COVID-19 0.00% · 0 positive / 5 testsInfluenza 20.00% · 2 positive / 10 tests"
+   },
+   {
+    "role": "live",
+    "live": "polite",
+    "text": "2026-11-30: 15 tests, 2 positive"
+   },
+   {
+    "role": "live",
+    "live": "polite",
+    "text": "2026-08-31COVID-19 0.00% · 0 positive / 6 testsInfluenza 0.00% · 0 positive / 12 tests"
+   },
+   {
+    "role": "live",
+    "live": "polite",
+    "text": "2026-08-31: 18 tests, 0 positive"
+   }
+  ],
+  "title": "Germ Lab",
+  "lang": "en",
+  "svgs": [
+   {
+    "cls": "trend-chart",
+    "role": "img",
+    "label": "Daily positivity rate chart. Use the date slider below to view exact values.",
+    "labelledby": null,
+    "title": null
+   },
+   {
+    "cls": "trend-chart",
+    "role": "img",
+    "label": "Daily test counts as bars and positive results as a line. Expand the table below for exact values.",
+    "labelledby": null,
+    "title": null
+   }
+  ],
+  "tables": [
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 186,
+    "scopedRowHeaders": 183,
+    "rows": 184,
+    "visible": true
+   },
+   {
+    "caption": "",
+    "labelledby": null,
+    "label": null,
+    "th": 188,
+    "scopedRowHeaders": 183,
+    "rows": 184,
+    "visible": true
+   }
+  ],
+  "consoleErrors": []
+ },
+ "symptom-watch · default": {
+  "issues": [
+   {
+    "severity": "minor",
+    "rule": "symbol read aloud",
+    "detail": "·"
+   },
+   {
+    "severity": "minor",
+    "rule": "symbol read aloud",
+    "detail": "·"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Year Year ×3"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Month Month ×3"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Day Day ×3"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "button: Show date picker Show date picker ×3"
+   },
+   {
+    "severity": "serious",
+    "rule": "aria-label on an element with no role (most screen readers ignore it)",
+    "detail": "div.sw-presets tabindex=null \"Date range presets\""
+   },
+   {
+    "severity": "serious",
+    "rule": "aria-label on an element with no role (most screen readers ignore it)",
+    "detail": "div.sw-presets tabindex=null \"Trend display\""
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 11,
+     "scopedRowHeaders": 7,
+     "rows": 8,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 34,
+     "scopedRowHeaders": 30,
+     "rows": 31,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 35,
+     "scopedRowHeaders": 30,
+     "rows": 31,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 6,
+     "scopedRowHeaders": 3,
+     "rows": 4,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 14,
+     "scopedRowHeaders": 10,
+     "rows": 11,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 3,
+     "scopedRowHeaders": 0,
+     "rows": 13,
+     "visible": true
+    }
+   }
+  ],
+  "outline": [
+   "h1 Symptom and laboratory surveillance",
+   "h2 Page filters",
+   "h2 Daily symptom snapshot",
+   "h2 Daily symptom distribution",
+   "h2 Chart display window",
+   "h2 Symptom trends",
+   "h2 Laboratory-positive patient trends",
+   "h2 Symptom-to-laboratory outcomes"
+  ],
+  "landmarks": [
+   "banner",
+   "navigation: Main",
+   "main",
+   "region: Page filters",
+   "form",
+   "region: Data coverage information",
+   "region: Daily symptom snapshot",
+   "region: Daily symptom distribution",
+   "region: Shared trend date-range navigator",
+   "region: Symptom trends",
+   "region: Symptom trends. Use the shared range navigator to explore dates.",
+   "region: Laboratory-positive patient trends",
+   "region: Laboratory-positive patient trends. Use the shared range navigator to explore dates.",
+   "region: Symptom-to-laboratory outcomes",
+   "form",
+   "region: Cohort Sankey diagram, scroll horizontally to see every column",
+   "contentinfo"
+  ],
+  "announcements": [],
+  "title": "Symptom Surveillance | Germ Lab",
+  "lang": "en",
+  "svgs": [
+   {
+    "cls": "sw-trend-svg",
+    "role": "img",
+    "label": "Symptom trends. Gaps mean unavailable complete counts. Use the shared date-range navigator or touch a point to read exact values.",
+    "labelledby": null,
+    "title": null
+   },
+   {
+    "cls": "sw-trend-svg",
+    "role": "img",
+    "label": "Laboratory-positive patient trends. Gaps mean unavailable complete counts. Use the shared date-range navigator or touch a point to read exact values.",
+    "labelledby": null,
+    "title": null
+   },
+   {
+    "cls": "co-sankey",
+    "role": "group",
+    "label": "Observed cohort through follow-up stages to exclusive laboratory outcomes",
+    "labelledby": null,
+    "title": null
+   }
+  ],
+  "tables": [
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 11,
+    "scopedRowHeaders": 7,
+    "rows": 8,
+    "visible": true
+   },
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 34,
+    "scopedRowHeaders": 30,
+    "rows": 31,
+    "visible": true
+   },
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 35,
+    "scopedRowHeaders": 30,
+    "rows": 31,
+    "visible": true
+   },
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 6,
+    "scopedRowHeaders": 3,
+    "rows": 4,
+    "visible": true
+   },
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 14,
+    "scopedRowHeaders": 10,
+    "rows": 11,
+    "visible": true
+   },
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 3,
+    "scopedRowHeaders": 0,
+    "rows": 13,
+    "visible": true
+   }
+  ],
+  "consoleErrors": []
+ },
+ "symptom-watch · filter applied (emergency)": {
+  "issues": [
+   {
+    "severity": "minor",
+    "rule": "symbol read aloud",
+    "detail": "·"
+   },
+   {
+    "severity": "minor",
+    "rule": "symbol read aloud",
+    "detail": "·"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Year Year ×3"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Month Month ×3"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Day Day ×3"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "button: Show date picker Show date picker ×3"
+   },
+   {
+    "severity": "serious",
+    "rule": "aria-label on an element with no role (most screen readers ignore it)",
+    "detail": "div.sw-presets tabindex=null \"Date range presets\""
+   },
+   {
+    "severity": "serious",
+    "rule": "aria-label on an element with no role (most screen readers ignore it)",
+    "detail": "div.sw-presets tabindex=null \"Trend display\""
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 11,
+     "scopedRowHeaders": 7,
+     "rows": 8,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 34,
+     "scopedRowHeaders": 30,
+     "rows": 31,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 35,
+     "scopedRowHeaders": 30,
+     "rows": 31,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 6,
+     "scopedRowHeaders": 3,
+     "rows": 4,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 14,
+     "scopedRowHeaders": 10,
+     "rows": 11,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 3,
+     "scopedRowHeaders": 0,
+     "rows": 13,
+     "visible": true
+    }
+   }
+  ],
+  "outline": [
+   "h1 Symptom and laboratory surveillance",
+   "h2 Page filters",
+   "h2 Daily symptom snapshot",
+   "h2 Daily symptom distribution",
+   "h2 Chart display window",
+   "h2 Symptom trends",
+   "h2 Laboratory-positive patient trends",
+   "h2 Symptom-to-laboratory outcomes"
+  ],
+  "landmarks": [
+   "banner",
+   "navigation: Main",
+   "main",
+   "region: Page filters",
+   "form",
+   "region: Data coverage information",
+   "region: Daily symptom snapshot",
+   "region: Daily symptom distribution",
+   "region: Shared trend date-range navigator",
+   "region: Symptom trends",
+   "region: Symptom trends. Use the shared range navigator to explore dates.",
+   "region: Laboratory-positive patient trends",
+   "region: Laboratory-positive patient trends. Use the shared range navigator to explore dates.",
+   "region: Symptom-to-laboratory outcomes",
+   "form",
+   "region: Cohort Sankey diagram, scroll horizontally to see every column",
+   "contentinfo"
+  ],
+  "announcements": [
+   {
+    "role": "status",
+    "live": "polite",
+    "text": "2026-11-30Fever: 0.86Cough: 1.57"
+   },
+   {
+    "role": "status",
+    "live": "polite",
+    "text": "2026-11-30COVID-19: 0.57Influenza A: 0.86Influenza B: 1.43"
+   },
+   {
+    "role": "status",
+    "live": "polite",
+    "text": "Observed index cohort529 observed patients"
+   },
+   {
+    "role": "status",
+    "live": null,
+    "text": "Loading Symptom Watch data…Loading patient counts and independent feed coverage."
+   },
+   {
+    "role": "status",
+    "live": "polite",
+    "text": "2026-11-30Fever: 0.29Cough: 0.43"
+   },
+   {
+    "role": "status",
+    "live": "polite",
+    "text": "2026-11-30COVID-19: 0.14Influenza A: 0.29Influenza B: 0.29"
+   },
+   {
+    "role": "status",
+    "live": null,
+    "text": "Loading cohort outcomes…Loading cohort membership, outcome counts and conserved flows."
+   },
+   {
+    "role": "status",
+    "live": "polite",
+    "text": "Observed index cohort221 observed patients"
+   }
+  ],
+  "title": "Symptom Surveillance | Germ Lab",
+  "lang": "en",
+  "svgs": [
+   {
+    "cls": "sw-trend-svg",
+    "role": "img",
+    "label": "Symptom trends. Gaps mean unavailable complete counts. Use the shared date-range navigator or touch a point to read exact values.",
+    "labelledby": null,
+    "title": null
+   },
+   {
+    "cls": "sw-trend-svg",
+    "role": "img",
+    "label": "Laboratory-positive patient trends. Gaps mean unavailable complete counts. Use the shared date-range navigator or touch a point to read exact values.",
+    "labelledby": null,
+    "title": null
+   },
+   {
+    "cls": "co-sankey",
+    "role": "group",
+    "label": "Observed cohort through follow-up stages to exclusive laboratory outcomes",
+    "labelledby": null,
+    "title": null
+   }
+  ],
+  "tables": [
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 11,
+    "scopedRowHeaders": 7,
+    "rows": 8,
+    "visible": true
+   },
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 34,
+    "scopedRowHeaders": 30,
+    "rows": 31,
+    "visible": true
+   },
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 35,
+    "scopedRowHeaders": 30,
+    "rows": 31,
+    "visible": true
+   },
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 6,
+    "scopedRowHeaders": 3,
+    "rows": 4,
+    "visible": true
+   },
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 14,
+    "scopedRowHeaders": 10,
+    "rows": 11,
+    "visible": true
+   },
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 3,
+    "scopedRowHeaders": 0,
+    "rows": 13,
+    "visible": true
+   }
+  ],
+  "consoleErrors": []
+ },
+ "symptom-watch · series toggled + 90D window": {
+  "issues": [
+   {
+    "severity": "minor",
+    "rule": "symbol read aloud",
+    "detail": "·"
+   },
+   {
+    "severity": "minor",
+    "rule": "symbol read aloud",
+    "detail": "·"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Year Year ×3"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Month Month ×3"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "spinbutton: Day Day ×3"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "button: Show date picker Show date picker ×3"
+   },
+   {
+    "severity": "serious",
+    "rule": "aria-label on an element with no role (most screen readers ignore it)",
+    "detail": "div.sw-presets tabindex=null \"Date range presets\""
+   },
+   {
+    "severity": "serious",
+    "rule": "aria-label on an element with no role (most screen readers ignore it)",
+    "detail": "div.sw-presets tabindex=null \"Trend display\""
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 11,
+     "scopedRowHeaders": 7,
+     "rows": 8,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 95,
+     "scopedRowHeaders": 90,
+     "rows": 91,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 95,
+     "scopedRowHeaders": 90,
+     "rows": 91,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 6,
+     "scopedRowHeaders": 3,
+     "rows": 4,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 14,
+     "scopedRowHeaders": 10,
+     "rows": 11,
+     "visible": true
+    }
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 3,
+     "scopedRowHeaders": 0,
+     "rows": 13,
+     "visible": true
+    }
+   }
+  ],
+  "outline": [
+   "h1 Symptom and laboratory surveillance",
+   "h2 Page filters",
+   "h2 Daily symptom snapshot",
+   "h2 Daily symptom distribution",
+   "h2 Chart display window",
+   "h2 Symptom trends",
+   "h2 Laboratory-positive patient trends",
+   "h2 Symptom-to-laboratory outcomes"
+  ],
+  "landmarks": [
+   "banner",
+   "navigation: Main",
+   "main",
+   "region: Page filters",
+   "form",
+   "region: Data coverage information",
+   "region: Daily symptom snapshot",
+   "region: Daily symptom distribution",
+   "region: Shared trend date-range navigator",
+   "region: Symptom trends",
+   "region: Symptom trends. Use the shared range navigator to explore dates.",
+   "region: Laboratory-positive patient trends",
+   "region: Laboratory-positive patient trends. Use the shared range navigator to explore dates.",
+   "region: Symptom-to-laboratory outcomes",
+   "form",
+   "region: Cohort Sankey diagram, scroll horizontally to see every column",
+   "contentinfo"
+  ],
+  "announcements": [
+   {
+    "role": "status",
+    "live": "polite",
+    "text": "2026-11-30Fever: 0.29Cough: 0.43Sore throat: 0.57"
+   }
+  ],
+  "title": "Symptom Surveillance | Germ Lab",
+  "lang": "en",
+  "svgs": [
+   {
+    "cls": "sw-trend-svg",
+    "role": "img",
+    "label": "Symptom trends. Gaps mean unavailable complete counts. Use the shared date-range navigator or touch a point to read exact values.",
+    "labelledby": null,
+    "title": null
+   },
+   {
+    "cls": "sw-trend-svg",
+    "role": "img",
+    "label": "Laboratory-positive patient trends. Gaps mean unavailable complete counts. Use the shared date-range navigator or touch a point to read exact values.",
+    "labelledby": null,
+    "title": null
+   },
+   {
+    "cls": "co-sankey",
+    "role": "group",
+    "label": "Observed cohort through follow-up stages to exclusive laboratory outcomes",
+    "labelledby": null,
+    "title": null
+   }
+  ],
+  "tables": [
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 11,
+    "scopedRowHeaders": 7,
+    "rows": 8,
+    "visible": true
+   },
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 95,
+    "scopedRowHeaders": 90,
+    "rows": 91,
+    "visible": true
+   },
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 95,
+    "scopedRowHeaders": 90,
+    "rows": 91,
+    "visible": true
+   },
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 6,
+    "scopedRowHeaders": 3,
+    "rows": 4,
+    "visible": true
+   },
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 14,
+    "scopedRowHeaders": 10,
+    "rows": 11,
+    "visible": true
+   },
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 3,
+    "scopedRowHeaders": 0,
+    "rows": 13,
+    "visible": true
+   }
+  ],
+  "consoleErrors": []
+ },
+ "germ-detective · idle": {
+  "issues": [
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "DisclosureTriangle: Sources ×7"
+   }
+  ],
+  "outline": [
+   "h1 Symptom analysis for learning",
+   "h2 Describe your symptoms",
+   "h2 Please read: what this tool cannot do",
+   "h2 Test Explorer",
+   "h2 Prevention",
+   "h3 Stay up to date on vaccines",
+   "h3 Wash your hands",
+   "h3 Cover coughs and sneezes",
+   "h3 Clean touched surfaces",
+   "h3 Let fresh air in",
+   "h3 When you are sick",
+   "h3 Extra layers of protection",
+   "h2 Research notes: why is there no percentage?"
+  ],
+  "landmarks": [
+   "banner",
+   "navigation: Main",
+   "main",
+   "form",
+   "complementary: Please read: what this tool cannot do",
+   "region: Test Explorer",
+   "region: Prevention",
+   "region: Research notes: why is there no percentage?",
+   "contentinfo"
+  ],
+  "announcements": [],
+  "title": "Germ Lab",
+  "lang": "en",
+  "svgs": [],
+  "tables": [],
+  "consoleErrors": []
+ },
+ "germ-detective · follow-up questions": {
+  "issues": [
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "radio: Yes ×2"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "radio: No ×2"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "radio: Not sure ×2"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "DisclosureTriangle: Sources ×7"
+   }
+  ],
+  "outline": [
+   "h1 Symptom analysis for learning",
+   "h2 Describe your symptoms",
+   "h2 Please read: what this tool cannot do",
+   "h2 A few follow-up questions",
+   "h2 Detected symptoms",
+   "h2 Test Explorer",
+   "h2 Prevention",
+   "h3 Stay up to date on vaccines",
+   "h3 Wash your hands",
+   "h3 Cover coughs and sneezes",
+   "h3 Clean touched surfaces",
+   "h3 Let fresh air in",
+   "h3 When you are sick",
+   "h3 Extra layers of protection",
+   "h2 Research notes: why is there no percentage?"
+  ],
+  "landmarks": [
+   "banner",
+   "navigation: Main",
+   "main",
+   "form",
+   "complementary: Please read: what this tool cannot do",
+   "region: A few follow-up questions",
+   "form",
+   "region: Detected symptoms",
+   "region: Test Explorer",
+   "region: Prevention",
+   "region: Research notes: why is there no percentage?",
+   "contentinfo"
+  ],
+  "announcements": [
+   {
+    "role": "status",
+    "live": null,
+    "text": "Loading research notes…"
+   },
+   {
+    "role": "status",
+    "live": null,
+    "text": "Analysing…"
+   },
+   {
+    "role": "live",
+    "live": "polite",
+    "text": "3 follow-up questions."
+   }
+  ],
+  "title": "Germ Lab",
+  "lang": "en",
+  "svgs": [],
+  "tables": [],
+  "consoleErrors": []
+ },
+ "germ-detective · result after skip": {
+  "issues": [
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "DisclosureTriangle: Sources ×8"
+   }
+  ],
+  "outline": [
+   "h1 Symptom analysis for learning",
+   "h2 Describe your symptoms",
+   "h2 Please read: what this tool cannot do",
+   "h2 Detected symptoms",
+   "h2 Model estimates by virus",
+   "h3 COVID-19",
+   "h3 Influenza A",
+   "h3 Influenza B",
+   "h3 When to get help right away",
+   "h2 Test Explorer",
+   "h2 Prevention",
+   "h3 Stay up to date on vaccines",
+   "h3 Wash your hands",
+   "h3 Cover coughs and sneezes",
+   "h3 Clean touched surfaces",
+   "h3 Let fresh air in",
+   "h3 When you are sick",
+   "h3 Extra layers of protection",
+   "h2 Research notes: why is there no percentage?"
+  ],
+  "landmarks": [
+   "banner",
+   "navigation: Main",
+   "main",
+   "form",
+   "complementary: Please read: what this tool cannot do",
+   "region: Detected symptoms",
+   "region: Model estimates by virus",
+   "region: Test Explorer",
+   "region: Prevention",
+   "region: Research notes: why is there no percentage?",
+   "contentinfo"
+  ],
+  "announcements": [
+   {
+    "role": "live",
+    "live": "polite",
+    "text": "Analysis complete. 3 symptoms detected."
+   }
+  ],
+  "title": "Germ Lab",
+  "lang": "en",
+  "svgs": [],
+  "tables": [],
+  "consoleErrors": []
+ },
+ "germ-detective · emergency result": {
+  "issues": [
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "DisclosureTriangle: Sources ×9"
+   }
+  ],
+  "outline": [
+   "h1 Symptom analysis for learning",
+   "h2 Get medical help now",
+   "h2 Describe your symptoms",
+   "h2 Please read: what this tool cannot do",
+   "h2 Detected symptoms",
+   "h2 Model estimates by virus",
+   "h3 COVID-19",
+   "h3 Influenza A",
+   "h3 Influenza B",
+   "h3 When to get help right away",
+   "h2 Test Explorer",
+   "h2 Prevention",
+   "h3 Stay up to date on vaccines",
+   "h3 Wash your hands",
+   "h3 Cover coughs and sneezes",
+   "h3 Clean touched surfaces",
+   "h3 Let fresh air in",
+   "h3 When you are sick",
+   "h3 Extra layers of protection",
+   "h2 Research notes: why is there no percentage?"
+  ],
+  "landmarks": [
+   "banner",
+   "navigation: Main",
+   "main",
+   "form",
+   "complementary: Please read: what this tool cannot do",
+   "region: Detected symptoms",
+   "region: Model estimates by virus",
+   "region: Test Explorer",
+   "region: Prevention",
+   "region: Research notes: why is there no percentage?",
+   "contentinfo"
+  ],
+  "announcements": [
+   {
+    "role": "status",
+    "live": null,
+    "text": "Loading research notes…"
+   },
+   {
+    "role": "status",
+    "live": null,
+    "text": "Analysing…"
+   },
+   {
+    "role": "live",
+    "live": "polite",
+    "text": "Analysis complete. 3 symptoms detected."
+   },
+   {
+    "role": "alert",
+    "live": null,
+    "text": "Get medical help nowYou described one or more emergency warning signs listed by the US CDC. Please get medical care right away: call your local emergency number (for example 119 in Taiwan, 911 in the US, 000 in Australia) or go to the neare"
+   }
+  ],
+  "title": "Germ Lab",
+  "lang": "en",
+  "svgs": [],
+  "tables": [],
+  "consoleErrors": []
+ },
+ "germ-detective · clue corrected": {
+  "issues": [
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "DisclosureTriangle: Sources ×9"
+   }
+  ],
+  "outline": [
+   "h1 Symptom analysis for learning",
+   "h2 Get medical help now",
+   "h2 Describe your symptoms",
+   "h2 Please read: what this tool cannot do",
+   "h2 Detected symptoms",
+   "h2 Model estimates by virus",
+   "h3 COVID-19",
+   "h3 Influenza A",
+   "h3 Influenza B",
+   "h3 When to get help right away",
+   "h2 Test Explorer",
+   "h2 Prevention",
+   "h3 Stay up to date on vaccines",
+   "h3 Wash your hands",
+   "h3 Cover coughs and sneezes",
+   "h3 Clean touched surfaces",
+   "h3 Let fresh air in",
+   "h3 When you are sick",
+   "h3 Extra layers of protection",
+   "h2 Research notes: why is there no percentage?"
+  ],
+  "landmarks": [
+   "banner",
+   "navigation: Main",
+   "main",
+   "form",
+   "complementary: Please read: what this tool cannot do",
+   "region: Detected symptoms",
+   "region: Model estimates by virus",
+   "region: Test Explorer",
+   "region: Prevention",
+   "region: Research notes: why is there no percentage?",
+   "contentinfo"
+  ],
+  "announcements": [],
+  "title": "Germ Lab",
+  "lang": "en",
+  "svgs": [],
+  "tables": [],
+  "consoleErrors": []
+ },
+ "germ-detective · research notes open": {
+  "issues": [
+   {
+    "severity": "serious",
+    "rule": "focusable element with no role (aria-label ignored on generic)",
+    "detail": "Score band 0.1–0.2, 45,420 people: Model said (average score) 14.6%, Actually tested positive 4.8%"
+   },
+   {
+    "severity": "serious",
+    "rule": "focusable element with no role (aria-label ignored on generic)",
+    "detail": "Score band 0.2–0.3, 1,876 people: Model said (average score) 22.6%, Actually tested positive 71.8%"
+   },
+   {
+    "severity": "serious",
+    "rule": "focusable element with no role (aria-label ignored on generic)",
+    "detail": "Score band 0.3–0.4, 105 people: Model said (average score) 31.0%, Actually tested positive 97.1%"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "DisclosureTriangle: Sources ×10"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "DisclosureTriangle: Show as a table ×2"
+   },
+   {
+    "severity": "serious",
+    "rule": "aria-label on an element with no role (most screen readers ignore it)",
+    "detail": "div.gd-dumbbell tabindex=0 \"Score band 0.1–0.2, 45,420 people: Model said (average score\""
+   },
+   {
+    "severity": "serious",
+    "rule": "aria-label on an element with no role (most screen readers ignore it)",
+    "detail": "div.gd-dumbbell tabindex=0 \"Score band 0.2–0.3, 1,876 people: Model said (average score)\""
+   },
+   {
+    "severity": "serious",
+    "rule": "aria-label on an element with no role (most screen readers ignore it)",
+    "detail": "div.gd-dumbbell tabindex=0 \"Score band 0.3–0.4, 105 people: Model said (average score) 3\""
+   },
+   {
+    "severity": "moderate",
+    "rule": "table without a caption or label",
+    "detail": {
+     "caption": null,
+     "labelledby": null,
+     "label": null,
+     "th": 8,
+     "scopedRowHeaders": 3,
+     "rows": 4,
+     "visible": true
+    }
+   }
+  ],
+  "outline": [
+   "h1 Symptom analysis for learning",
+   "h2 Get medical help now",
+   "h2 Describe your symptoms",
+   "h2 Please read: what this tool cannot do",
+   "h2 Detected symptoms",
+   "h2 Model estimates by virus",
+   "h3 COVID-19",
+   "h3 Influenza A",
+   "h3 Influenza B",
+   "h3 When to get help right away",
+   "h2 Test Explorer",
+   "h2 Prevention",
+   "h3 Stay up to date on vaccines",
+   "h3 Wash your hands",
+   "h3 Cover coughs and sneezes",
+   "h3 Clean touched surfaces",
+   "h3 Let fresh air in",
+   "h3 When you are sick",
+   "h3 Extra layers of protection",
+   "h2 Research notes: why is there no percentage?",
+   "h3 Does a score match reality?",
+   "h3 Retrain it 20 times, get 20 answers",
+   "h3 So the detective shows “Not available”"
+  ],
+  "landmarks": [
+   "banner",
+   "navigation: Main",
+   "main",
+   "form",
+   "complementary: Please read: what this tool cannot do",
+   "region: Detected symptoms",
+   "region: Model estimates by virus",
+   "region: Test Explorer",
+   "region: Prevention",
+   "region: Research notes: why is there no percentage?",
+   "contentinfo"
+  ],
+  "announcements": [],
+  "title": "Germ Lab",
+  "lang": "en",
+  "svgs": [],
+  "tables": [
+   {
+    "caption": null,
+    "labelledby": null,
+    "label": null,
+    "th": 8,
+    "scopedRowHeaders": 3,
+    "rows": 4,
+    "visible": true
+   }
+  ],
+  "consoleErrors": []
+ },
+ "germ-detective · error state (API unreachable)": {
+  "issues": [
+   {
+    "severity": "minor",
+    "rule": "symbol read aloud",
+    "detail": "·"
+   },
+   {
+    "severity": "minor",
+    "rule": "repeated control name (ambiguous out of context)",
+    "detail": "DisclosureTriangle: Sources ×7"
+   }
+  ],
+  "outline": [
+   "h1 Symptom analysis for learning",
+   "h2 Describe your symptoms",
+   "h2 Please read: what this tool cannot do",
+   "h2 Test Explorer",
+   "h2 Prevention",
+   "h3 Stay up to date on vaccines",
+   "h3 Wash your hands",
+   "h3 Cover coughs and sneezes",
+   "h3 Clean touched surfaces",
+   "h3 Let fresh air in",
+   "h3 When you are sick",
+   "h3 Extra layers of protection",
+   "h2 Research notes: why is there no percentage?"
+  ],
+  "landmarks": [
+   "banner",
+   "navigation: Main",
+   "main",
+   "form",
+   "complementary: Please read: what this tool cannot do",
+   "region: Test Explorer",
+   "region: Prevention",
+   "region: Research notes: why is there no percentage?",
+   "contentinfo"
+  ],
+  "announcements": [
+   {
+    "role": "status",
+    "live": null,
+    "text": "Loading research notes…"
+   },
+   {
+    "role": "status",
+    "live": null,
+    "text": "Analysing…"
+   },
+   {
+    "role": "alert",
+    "live": null,
+    "text": "The analysis could not be completed.Cannot reach the Germ Lab server.Error code: NETWORK_ERROR · Request ID: d499336925704117b883da759913d34bTry again"
+   }
+  ],
+  "title": "Germ Lab",
+  "lang": "en",
+  "svgs": [],
+  "tables": [],
+  "consoleErrors": []
+ }
+}

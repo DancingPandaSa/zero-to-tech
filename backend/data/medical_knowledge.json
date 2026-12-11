@@ -1,0 +1,532 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewedAt": "2026-12-05",
+  "translationNote": "English only. Interface text is this project's own wording; sourceWording is quoted verbatim from the source page.",
+  "sources": {
+    "cdc_covid_symptoms": {
+      "org": "US CDC",
+      "title": "Symptoms of COVID-19",
+      "url": "https://www.cdc.gov/covid/signs-symptoms/index.html",
+      "shown_date": "2025-03-10",
+      "retrieved": "2026-12-05"
+    },
+    "cdc_flu_signs": {
+      "org": "US CDC",
+      "title": "Signs and Symptoms of Flu",
+      "url": "https://www.cdc.gov/flu/signs-symptoms/index.html",
+      "shown_date": "2024-08-26",
+      "retrieved": "2026-12-05"
+    },
+    "cdc_flu_takingcare": {
+      "org": "US CDC",
+      "title": "Flu: What To Do If You Get Sick",
+      "url": "https://www.cdc.gov/flu/takingcare/index.html",
+      "shown_date": "2024-08-30",
+      "retrieved": "2026-12-05"
+    },
+    "cdc_covid_testing": {
+      "org": "US CDC",
+      "title": "Testing for COVID-19",
+      "url": "https://www.cdc.gov/covid/testing/index.html",
+      "shown_date": "2025-03-10",
+      "retrieved": "2026-12-05"
+    },
+    "cdc_flu_ridt": {
+      "org": "US CDC",
+      "title": "Rapid Influenza Diagnostic Tests",
+      "url": "https://www.cdc.gov/flu/hcp/testing-methods/clinician_guidance_ridt.html",
+      "shown_date": "2026-06-22",
+      "retrieved": "2026-12-05"
+    },
+    "cdc_flu_molecular": {
+      "org": "US CDC",
+      "title": "Information on Rapid Molecular Assays, RT-PCR, and other Molecular Assays for Diagnosis of Influenza Virus Infection",
+      "url": "https://www.cdc.gov/flu/hcp/testing-methods/molecular-assays.html",
+      "shown_date": "2026-04-30",
+      "retrieved": "2026-12-05"
+    },
+    "cdc_multiplex": {
+      "org": "US CDC",
+      "title": "Multiplex Tests to Detect Influenza, SARS-CoV-2, and RSV",
+      "url": "https://www.cdc.gov/flu/hcp/testing-methods/flu-covid19-detection.html",
+      "shown_date": "2026-04-27",
+      "retrieved": "2026-12-05"
+    },
+    "cdc_prevention": {
+      "org": "US CDC",
+      "title": "Preventing Respiratory Illnesses",
+      "url": "https://www.cdc.gov/respiratory-viruses/prevention/index.html",
+      "shown_date": "2025-08-18",
+      "retrieved": "2026-12-05"
+    },
+    "cdc_hygiene": {
+      "org": "US CDC",
+      "title": "Hygiene and Respiratory Viruses Prevention",
+      "url": "https://www.cdc.gov/respiratory-viruses/prevention/hygiene.html",
+      "shown_date": "2025-08-18",
+      "retrieved": "2026-12-05"
+    },
+    "cdc_air": {
+      "org": "US CDC",
+      "title": "Taking Steps for Cleaner Air for Respiratory Virus Prevention",
+      "url": "https://www.cdc.gov/respiratory-viruses/prevention/air-quality.html",
+      "shown_date": "2025-08-18",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "triage": {
+    "emergencyMessage": {
+      "en": "You described one or more emergency warning signs listed by the US CDC. Please get medical care right away: call your local emergency number (for example 119 in Taiwan, 911 in the US, 000 in Australia) or go to the nearest emergency department. Germ Detective cannot assess emergencies."
+    },
+    "generalAdvice": {
+      "en": "Emergency warning signs include trouble breathing, persistent chest pain or pressure, new confusion, and being unable to wake or stay awake. This list does not include all possible symptoms: contact a medical provider for any symptom that is severe or concerning to you."
+    },
+    "sourceIds": [
+      "cdc_covid_symptoms",
+      "cdc_flu_signs",
+      "cdc_flu_takingcare"
+    ]
+  },
+  "redFlags": [
+    {
+      "id": "trouble_breathing",
+      "label": {
+        "en": "Trouble breathing"
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_covid_symptoms",
+          "text": "Trouble breathing"
+        },
+        {
+          "sourceId": "cdc_flu_signs",
+          "text": "Difficulty breathing or shortness of breath"
+        }
+      ]
+    },
+    {
+      "id": "shortness_of_breath",
+      "label": {
+        "en": "Shortness of breath"
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_flu_signs",
+          "text": "Difficulty breathing or shortness of breath"
+        }
+      ]
+    },
+    {
+      "id": "chest_pain",
+      "label": {
+        "en": "Chest pain or pressure"
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_covid_symptoms",
+          "text": "Persistent pain or pressure in the chest"
+        },
+        {
+          "sourceId": "cdc_flu_signs",
+          "text": "Persistent pain or pressure in the chest or abdomen"
+        }
+      ]
+    },
+    {
+      "id": "abdominal_pain",
+      "label": {
+        "en": "Persistent abdominal pain"
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_flu_signs",
+          "text": "Persistent pain or pressure in the chest or abdomen"
+        }
+      ]
+    },
+    {
+      "id": "confusion",
+      "label": {
+        "en": "Confusion"
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_covid_symptoms",
+          "text": "New confusion"
+        },
+        {
+          "sourceId": "cdc_flu_signs",
+          "text": "Persistent dizziness, confusion, inability to arouse"
+        }
+      ]
+    },
+    {
+      "id": "dizziness",
+      "label": {
+        "en": "Persistent dizziness"
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_flu_signs",
+          "text": "Persistent dizziness, confusion, inability to arouse"
+        }
+      ]
+    },
+    {
+      "id": "hard_to_wake",
+      "label": {
+        "en": "Unable to wake or stay awake"
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_covid_symptoms",
+          "text": "Inability to wake or stay awake"
+        },
+        {
+          "sourceId": "cdc_flu_signs",
+          "text": "Persistent dizziness, confusion, inability to arouse"
+        }
+      ]
+    },
+    {
+      "id": "bluish_lips",
+      "label": {
+        "en": "Pale, gray or blue lips, nail beds or skin"
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_covid_symptoms",
+          "text": "Depending on skin tone, lips, nail beds and skin may appear pale, gray, or blue."
+        }
+      ]
+    },
+    {
+      "id": "seizure",
+      "label": {
+        "en": "Seizures"
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_flu_signs",
+          "text": "Seizures"
+        }
+      ]
+    },
+    {
+      "id": "not_urinating",
+      "label": {
+        "en": "Not urinating"
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_flu_signs",
+          "text": "Not urinating"
+        }
+      ]
+    },
+    {
+      "id": "severe_muscle_pain",
+      "label": {
+        "en": "Severe muscle pain"
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_flu_signs",
+          "text": "Severe muscle pain"
+        }
+      ]
+    },
+    {
+      "id": "severe_weakness",
+      "label": {
+        "en": "Severe weakness or unsteadiness"
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_flu_signs",
+          "text": "Severe weakness or unsteadiness"
+        }
+      ]
+    },
+    {
+      "id": "symptoms_return",
+      "label": {
+        "en": "Fever or cough that improved but then returned or worsened"
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_flu_signs",
+          "text": "Fever or cough that improve but then return or worsen"
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "covid_antigen",
+      "icon": "antigen",
+      "title": {
+        "en": "COVID-19 antigen test"
+      },
+      "purpose": {
+        "en": "Looks for proteins from the COVID-19 virus. Results usually come in 15–30 minutes."
+      },
+      "timing": {
+        "en": "A quick test that can be used at home or in a clinic."
+      },
+      "limitations": {
+        "en": "A single negative test cannot rule out infection. For people with symptoms, FDA recommends 2 negative antigen tests taken 48 hours apart."
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_covid_testing",
+          "text": "Antigen tests* are rapid tests that usually produce results in 15-30 minutes."
+        },
+        {
+          "sourceId": "cdc_covid_testing",
+          "text": "A single negative antigen test cannot rule out infection."
+        },
+        {
+          "sourceId": "cdc_covid_testing",
+          "text": "FDA recommends 2 negative antigen tests for individuals with symptoms or 3 antigen tests for those without symptoms performed 48 hours apart."
+        }
+      ]
+    },
+    {
+      "id": "flu_rapid",
+      "icon": "rapid",
+      "title": {
+        "en": "Rapid influenza test (RIDT)"
+      },
+      "purpose": {
+        "en": "Looks for influenza A and B proteins. Results in about 15 minutes."
+      },
+      "timing": {
+        "en": "A fast test done by a clinician."
+      },
+      "limitations": {
+        "en": "Sensitivity is generally low to moderate (about 50–70%), so a negative result does not always exclude flu."
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_flu_ridt",
+          "text": "Rapid influenza diagnostic tests (RIDTs) are immunoassays that can identify the presence of influenza A and B viral nucleoprotein antigens."
+        },
+        {
+          "sourceId": "cdc_flu_ridt",
+          "text": "RIDTs can yield results in a clinically relevant time frame; less than approximately 15 minutes."
+        },
+        {
+          "sourceId": "cdc_flu_ridt",
+          "text": "Fixed characteristic of a test; generally low to moderate (50-70%) for RIDTs."
+        },
+        {
+          "sourceId": "cdc_flu_ridt",
+          "text": "negative results of RIDTs do not always exclude influenza virus infection"
+        }
+      ]
+    },
+    {
+      "id": "pcr_naat",
+      "icon": "pcr",
+      "title": {
+        "en": "PCR / NAAT (molecular test)"
+      },
+      "purpose": {
+        "en": "Looks for the virus's genetic material. More likely to find the virus than antigen tests."
+      },
+      "timing": {
+        "en": "Rapid molecular tests take about 15–30 minutes. Lab RT-PCR takes 4–8 hours, and getting the result can take longer."
+      },
+      "limitations": {
+        "en": "Usually needs a clinic or laboratory. Rapid molecular tests vary: reported sensitivity ranges from 66% to 100%."
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_covid_testing",
+          "text": "Nucleic acid amplification tests (NAATs), including PCR tests, are more likely to detect the virus than antigen tests."
+        },
+        {
+          "sourceId": "cdc_flu_molecular",
+          "text": "Molecular influenza assays are more sensitive and specific for detecting influenza viruses than other influenza tests"
+        },
+        {
+          "sourceId": "cdc_flu_molecular",
+          "text": "Reported sensitivities of available rapid molecular assays range from 66-100%."
+        },
+        {
+          "sourceId": "cdc_flu_molecular",
+          "text": "although RT-PCR assays can yield results in 4-8 hours, the actual time to receive results may be substantially longer."
+        }
+      ]
+    },
+    {
+      "id": "multiplex_pcr",
+      "icon": "multiplex",
+      "title": {
+        "en": "Multiplex respiratory test"
+      },
+      "purpose": {
+        "en": "Checks one sample for influenza, SARS-CoV-2 (COVID-19) and RSV at the same time."
+      },
+      "timing": {
+        "en": "CDC recommends molecular multiplex tests for outpatients with symptoms and hospitalized patients with acute respiratory illness, such as suspected flu or COVID-19."
+      },
+      "limitations": {
+        "en": "Some multiplex antigen tests are sold for home use; molecular tests are more sensitive than antigen tests."
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_multiplex",
+          "text": "Multiplex testing for influenza viruses, SARS-CoV-2, and RSV can identify these virus infections and inform decisions about antiviral treatment of influenza and COVID-19."
+        },
+        {
+          "sourceId": "cdc_multiplex",
+          "text": "Molecular multiplex tests ... are recommended for symptomatic outpatients and hospitalized patients with acute respiratory illness such as suspected influenza and/or COVID-19."
+        },
+        {
+          "sourceId": "cdc_multiplex",
+          "text": "Molecular tests have higher sensitivity than antigen tests for detecting respiratory viruses in respiratory specimens."
+        }
+      ]
+    }
+  ],
+  "prevention": [
+    {
+      "id": "immunizations",
+      "icon": "vaccine",
+      "title": {
+        "en": "Stay up to date on vaccines"
+      },
+      "text": {
+        "en": "Keep up with recommended immunizations."
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_prevention",
+          "text": "Stay up to date with recommended immunizations."
+        }
+      ]
+    },
+    {
+      "id": "wash_hands",
+      "icon": "soap",
+      "title": {
+        "en": "Wash your hands"
+      },
+      "text": {
+        "en": "Wash with soap. If soap and water are not available, use hand sanitizer with at least 60% alcohol."
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_hygiene",
+          "text": "Handwashing with soap removes germs from your hands, making them less likely to infect your respiratory system when you touch your eyes, nose, or mouth."
+        },
+        {
+          "sourceId": "cdc_hygiene",
+          "text": "with at least 60 percent alcohol can kill these germs"
+        }
+      ]
+    },
+    {
+      "id": "cover_coughs",
+      "icon": "tissue",
+      "title": {
+        "en": "Cover coughs and sneezes"
+      },
+      "text": {
+        "en": "Cover your mouth and nose with a tissue when you cough or sneeze."
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_hygiene",
+          "text": "Cover your mouth and nose with a tissue when you cough or sneeze."
+        }
+      ]
+    },
+    {
+      "id": "clean_surfaces",
+      "icon": "sponge",
+      "title": {
+        "en": "Clean touched surfaces"
+      },
+      "text": {
+        "en": "Regularly clean things people touch often, like countertops, handrails and doorknobs."
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_hygiene",
+          "text": "Clean frequently touched surfaces, such as countertops, handrails, and doorknobs regularly."
+        }
+      ]
+    },
+    {
+      "id": "cleaner_air",
+      "icon": "window",
+      "title": {
+        "en": "Let fresh air in"
+      },
+      "text": {
+        "en": "Open doors and windows or use exhaust fans, move activities outdoors when you can, and consider a portable HEPA air cleaner."
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_air",
+          "text": "Bring as much fresh air into your home as possible by opening doors and windows and/or using exhaust fans."
+        },
+        {
+          "sourceId": "cdc_air",
+          "text": "As possible, move activities outdoors, where airflow is best."
+        },
+        {
+          "sourceId": "cdc_air",
+          "text": "Use a portable high-efficiency particulate air (HEPA) cleaner."
+        }
+      ]
+    },
+    {
+      "id": "when_sick",
+      "icon": "home",
+      "title": {
+        "en": "When you are sick"
+      },
+      "text": {
+        "en": "Stay home and away from others. If you have risk factors for severe illness, seek health care promptly for treatment."
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_prevention",
+          "text": "Use precautions to prevent spread. Stay home and away from others."
+        },
+        {
+          "sourceId": "cdc_prevention",
+          "text": "Seek health care promptly for treatment if you have risk factors for severe illness."
+        }
+      ]
+    },
+    {
+      "id": "extra_layers",
+      "icon": "mask",
+      "title": {
+        "en": "Extra layers of protection"
+      },
+      "text": {
+        "en": "Masks, physical distancing and testing can add protection."
+      },
+      "sourceWording": [
+        {
+          "sourceId": "cdc_prevention",
+          "text": "Wearing masks"
+        },
+        {
+          "sourceId": "cdc_prevention",
+          "text": "Physical distancing"
+        },
+        {
+          "sourceId": "cdc_prevention",
+          "text": "Tests"
+        }
+      ]
+    }
+  ]
+}

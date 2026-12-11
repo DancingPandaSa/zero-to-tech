@@ -1,0 +1,438 @@
+/* Germ Detective (Visual Pilot Stage 3, Scientific Minimalism). Values come from the --gl-* tokens in
+   css/tokens.css. Every rule is scoped to .germ-detective, which only this page renders, so this file
+   cannot restyle another page after client-side navigation.
+   States never depend on colour alone: symptom cards and clues carry a text status (and a border
+   style), options carry a native radio, and the emergency banner has a heading, icon and role=alert. */
+
+.germ-detective {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-space-5);
+    min-width: 0;
+    color: var(--gl-color-text);
+}
+.germ-detective h2, .germ-detective h3 { margin: 0; }
+.germ-detective h2 { font-size: var(--gl-text-h2); line-height: 1.25; }
+.germ-detective h3 { font-size: var(--gl-text-base); line-height: 1.35; }
+.germ-detective p { margin: 0; line-height: 1.55; }
+.germ-detective ul { list-style: none; margin: 0; padding: 0; }
+
+.germ-detective .gd-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.germ-detective .gd-heading-icon { width: 20px; height: 20px; margin-right: var(--gl-space-2); vertical-align: -3px; }
+
+/* ----- shared pieces ----- */
+
+.germ-detective .gd-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-space-4);
+    min-width: 0;
+    padding: var(--gl-space-5);
+    background: var(--gl-color-surface);
+    border: var(--gl-border);
+    border-radius: var(--gl-radius-panel);
+}
+
+.germ-detective .gd-button {
+    align-self: flex-start;
+    min-height: var(--gl-touch-target);
+    padding: 0 var(--gl-space-4);
+    background: var(--gl-color-surface);
+    color: var(--gl-color-text);
+    border: var(--gl-border-control);
+    border-radius: var(--gl-radius-control);
+    font: inherit;
+    font-size: var(--gl-text-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--gl-motion);
+}
+.germ-detective .gd-button:hover:not(:disabled) { background: var(--gl-color-subtle); }
+.germ-detective .gd-button:disabled { opacity: 0.55; cursor: not-allowed; }
+.germ-detective .gd-button--primary { background: var(--gl-color-accent); color: var(--gl-color-surface); border-color: var(--gl-color-accent); }
+.germ-detective .gd-button--primary:hover:not(:disabled) { background: var(--gl-color-text); border-color: var(--gl-color-text); }
+
+.germ-detective .gd-actions { display: flex; flex-wrap: wrap; gap: var(--gl-space-3); }
+.germ-detective .gd-hint { font-size: var(--gl-text-sm); color: var(--gl-color-text-secondary); }
+.germ-detective .gd-note { font-size: var(--gl-text-md); color: var(--gl-color-text-secondary); }
+
+/* Example sentences: quiet pills, still 44 px tall for touch. */
+.germ-detective .gd-chip {
+    min-height: var(--gl-touch-target);
+    padding: var(--gl-space-2) var(--gl-space-3);
+    background: var(--gl-color-subtle);
+    color: var(--gl-color-text);
+    border: var(--gl-border);
+    border-radius: var(--gl-radius-pill);
+    font: inherit;
+    font-size: var(--gl-text-md);
+    text-align: left;
+    cursor: pointer;
+}
+.germ-detective .gd-chip:hover:not(:disabled) { border-color: var(--gl-color-input-border); background: var(--gl-color-surface); }
+
+/* ----- symptom input ----- */
+
+.germ-detective .gd-input__label, .germ-detective .gd-picker__label { font-size: var(--gl-text-md); font-weight: 600; }
+.germ-detective .gd-picker__label { margin-bottom: var(--gl-space-2); }
+.germ-detective .gd-input__text {
+    width: 100%;
+    padding: var(--gl-space-3);
+    background: var(--gl-color-surface);
+    color: var(--gl-color-text);
+    border: var(--gl-border-control);
+    border-radius: var(--gl-radius-control);
+    font: inherit;
+    font-size: var(--gl-text-base);   /* 16 px keeps mobile browsers from zooming on focus */
+    line-height: 1.5;
+    resize: vertical;
+}
+.germ-detective .gd-examples { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gl-space-2); font-size: var(--gl-text-sm); color: var(--gl-color-text-secondary); }
+
+.germ-detective .gd-picker__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--gl-space-2); }
+.germ-detective .gd-symptom-card {
+    width: 100%;
+    min-height: 64px;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--gl-space-1);
+    padding: var(--gl-space-2) var(--gl-space-3);
+    background: var(--gl-color-surface);
+    color: var(--gl-color-text);
+    border: var(--gl-border-control);
+    border-radius: var(--gl-radius-control);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--gl-motion);
+}
+.germ-detective .gd-symptom-card:hover:not(:disabled) { background: var(--gl-color-subtle); }
+.germ-detective .gd-symptom-card__name { font-size: var(--gl-text-md); font-weight: 600; }
+.germ-detective .gd-symptom-card__state { font-size: var(--gl-text-xs); color: var(--gl-color-text-secondary); }
+/* The state word is always shown; the border and tint repeat it. */
+.germ-detective .gd-symptom-card--yes { background: var(--gl-color-accent-tint); border: 2px solid var(--gl-color-accent); }
+.germ-detective .gd-symptom-card--yes .gd-symptom-card__state { color: var(--gl-color-text); font-weight: 600; }
+.germ-detective .gd-symptom-card--no { border-style: dashed; }
+.germ-detective .gd-symptom-card--not_sure { background: var(--gl-color-subtle); border-style: dotted; }
+
+/* ----- follow-up questions ----- */
+
+.germ-detective .gd-followup form { display: flex; flex-direction: column; gap: var(--gl-space-5); }
+.germ-detective .gd-question { border: 0; margin: 0; padding: 0; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--gl-space-2); }
+.germ-detective .gd-bubble { padding: 0; font-size: var(--gl-text-base); font-weight: 600; max-width: 100%; white-space: normal; }
+.germ-detective .gd-question__options { display: flex; flex-wrap: wrap; gap: var(--gl-space-2); }
+.germ-detective .gd-option {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gl-space-2);
+    min-height: var(--gl-touch-target);
+    padding: 0 var(--gl-space-4) 0 var(--gl-space-3);
+    background: var(--gl-color-surface);
+    border: var(--gl-border-control);
+    border-radius: var(--gl-radius-control);
+    font-size: var(--gl-text-md);
+    cursor: pointer;
+}
+.germ-detective .gd-option input { accent-color: var(--gl-color-accent); width: 18px; height: 18px; margin: 0; }
+.germ-detective .gd-option.is-checked { background: var(--gl-color-accent-tint); border-color: var(--gl-color-accent); font-weight: 600; }
+.germ-detective .gd-option:focus-within { outline: var(--gl-focus-ring); outline-offset: 2px; }
+.germ-detective .gd-question__number { display: inline-flex; align-items: center; gap: var(--gl-space-3); font-size: var(--gl-text-md); }
+.germ-detective .gd-question__number input {
+    width: 96px;
+    min-height: var(--gl-touch-target);
+    padding: 0 10px;
+    border: var(--gl-border-control);
+    border-radius: var(--gl-radius-control);
+    font: inherit;
+}
+
+/* ----- detected symptoms ----- */
+
+.germ-detective .gd-results { display: flex; flex-direction: column; gap: var(--gl-space-5); }
+.germ-detective .gd-results:empty { display: none; }
+.germ-detective .gd-clue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--gl-space-2); }
+.germ-detective .gd-clue {
+    width: 100%;
+    height: 100%;
+    min-height: var(--gl-touch-target);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--gl-space-2);
+    align-content: start;
+    padding: var(--gl-space-2) var(--gl-space-3);
+    background: var(--gl-color-surface);
+    color: var(--gl-color-text);
+    border: var(--gl-border-control);
+    border-radius: var(--gl-radius-control);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.germ-detective .gd-clue__mark {
+    grid-row: span 3;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: var(--gl-border-control);
+    border-radius: 50%;
+    font-size: var(--gl-text-sm);
+    font-weight: 600;
+}
+.germ-detective .gd-clue__name { font-size: var(--gl-text-md); font-weight: 600; }
+.germ-detective .gd-clue__status { font-size: var(--gl-text-sm); }
+.germ-detective .gd-clue__where { font-size: var(--gl-text-xs); color: var(--gl-color-text-secondary); overflow-wrap: anywhere; }
+.germ-detective .gd-clue__tags { display: flex; flex-wrap: wrap; gap: var(--gl-space-1); }
+.germ-detective .gd-clue__tag { padding: 0 6px; background: var(--gl-color-subtle); border: var(--gl-border); border-radius: var(--gl-radius-pill); font-size: var(--gl-text-xs); font-weight: 600; }
+/* The mark glyph and the status word carry the meaning; the border style repeats it. */
+.germ-detective .gd-clue--present { background: var(--gl-color-accent-tint); border: 2px solid var(--gl-color-accent); }
+.germ-detective .gd-clue--absent { border-style: dashed; }
+.germ-detective .gd-clue--uncertain { background: var(--gl-color-subtle); border-style: dotted; }
+.germ-detective .gd-clue--unknown { color: var(--gl-color-text-secondary); border-color: var(--gl-color-divider); }
+.germ-detective .gd-facts { display: flex; flex-wrap: wrap; gap: var(--gl-space-2) var(--gl-space-5); font-size: var(--gl-text-md); }
+
+/* ----- model estimates by virus ----- */
+
+.germ-detective .gd-suspect-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gl-space-3); }
+.germ-detective .gd-suspect {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-space-3);
+    min-width: 0;
+    padding: var(--gl-space-4);
+    background: var(--gl-color-surface);
+    border: var(--gl-border);
+    border-radius: var(--gl-radius-panel);
+}
+.germ-detective .gd-unavailable {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-space-1);
+    padding: var(--gl-space-3);
+    background: var(--gl-color-subtle);
+    border: 1px dashed var(--gl-color-input-border);
+    border-radius: var(--gl-radius-control);
+    font-size: var(--gl-text-sm);
+}
+.germ-detective .gd-unavailable__title { font-size: var(--gl-text-md); font-weight: 600; }
+.germ-detective .gd-meter { display: flex; flex-direction: column; gap: var(--gl-space-1); width: 100%; }
+.germ-detective .gd-meter__label { font-size: var(--gl-text-sm); color: var(--gl-color-text-secondary); }
+.germ-detective .gd-meter__value { font-size: var(--gl-text-kpi); font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.germ-detective .gd-meter__track { height: 8px; background: var(--gl-color-subtle); border: var(--gl-border); border-radius: 2px; overflow: hidden; }
+.germ-detective .gd-meter__fill { height: 100%; background: var(--gl-color-accent); }
+.germ-detective .gd-meter__model { font-size: var(--gl-text-xs); color: var(--gl-color-text-secondary); }
+
+.germ-detective .gd-note-card { padding: var(--gl-space-3) var(--gl-space-4); background: var(--gl-color-subtle); border: var(--gl-border); border-radius: var(--gl-radius-panel); font-size: var(--gl-text-md); }
+.germ-detective .gd-note-card summary { font-weight: 600; cursor: pointer; }
+.germ-detective .gd-note-card p { margin-top: var(--gl-space-2); }
+
+/* ----- emergency banner, advice, safety ----- */
+
+.germ-detective .gd-triage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-space-3);
+    padding: var(--gl-space-5);
+    background: var(--gl-color-alert-tint);
+    border: 1px solid var(--gl-color-alert);
+    border-left-width: 4px;
+    border-radius: var(--gl-radius-panel);
+}
+.germ-detective .gd-triage h2 { color: var(--gl-color-alert); }
+.germ-detective .gd-triage__message { font-size: var(--gl-text-lead); font-weight: 600; }
+.germ-detective .gd-triage ul, .germ-detective .gd-safety ul { list-style: disc; padding-left: 22px; display: grid; gap: var(--gl-space-1); }
+
+.germ-detective .gd-advice, .germ-detective .gd-safety {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-space-2);
+    padding: var(--gl-space-4) var(--gl-space-5);
+    background: var(--gl-color-surface);
+    border: var(--gl-border);
+    border-left: 4px solid var(--gl-color-accent);
+    border-radius: var(--gl-radius-panel);
+}
+/* Safety notice: always open, never a tooltip (medical-safety.md §2). */
+.germ-detective .gd-safety { background: var(--gl-color-accent-tint); }
+.germ-detective .gd-safety h2 { font-size: var(--gl-text-lead); }
+/* The secondary grey is only 4.4:1 on the alert and accent tints, so on tinted surfaces secondary text
+   (source dates, quoted wording, evidence, hints) uses the main text colour. */
+.germ-detective :is(.gd-triage, .gd-safety, .gd-clue--present, .gd-symptom-card--yes, .gd-option.is-checked)
+    :is(.gd-clue__where, .gd-sources__date, .gd-sources blockquote, .gd-hint, .gd-note, .gd-symptom-card__state) { color: var(--gl-color-text); }
+.germ-detective .gd-input-notice {
+    padding: var(--gl-space-3) var(--gl-space-4);
+    background: var(--gl-color-warning-tint);
+    border: var(--gl-border);
+    border-left: 4px solid var(--gl-color-warning);
+    border-radius: var(--gl-radius-panel);
+    font-size: var(--gl-text-md);
+}
+
+/* ----- tests and prevention ----- */
+
+.germ-detective .gd-test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--gl-space-3); }
+.germ-detective .gd-test-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--gl-color-surface);
+    border: var(--gl-border);
+    border-radius: var(--gl-radius-panel);
+    overflow: hidden;
+}
+.germ-detective .gd-test-card:not(.is-open) .gd-test-card__front { flex: 1; border-bottom: 0; align-content: start; }
+.germ-detective .gd-test-card__front {
+    width: 100%;
+    min-height: var(--gl-touch-target);
+    display: grid;
+    gap: var(--gl-space-1);
+    padding: var(--gl-space-4);
+    background: var(--gl-color-surface);
+    color: var(--gl-color-text);
+    border: 0;
+    border-bottom: var(--gl-border);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.germ-detective .gd-test-card__front:hover { background: var(--gl-color-subtle); }
+.germ-detective .gd-test-card__title { font-size: var(--gl-text-base); font-weight: 600; }
+.germ-detective .gd-test-card__purpose { font-size: var(--gl-text-md); color: var(--gl-color-text-secondary); }
+.germ-detective .gd-test-card__front::after { content: "▾" / ""; justify-self: end; color: var(--gl-color-text-secondary); transition: transform var(--gl-motion); }
+.germ-detective .gd-test-card.is-open .gd-test-card__front::after { transform: rotate(180deg); }
+.germ-detective .gd-test-card__back { display: flex; flex-direction: column; gap: var(--gl-space-2); padding: var(--gl-space-4); font-size: var(--gl-text-md); }
+.germ-detective .gd-test-card__back[hidden] { display: none; }
+.germ-detective .gd-test-card__back dl { margin: 0; }
+.germ-detective .gd-test-card__back dt { font-weight: 600; }
+.germ-detective .gd-test-card__back dd { margin: 0 0 var(--gl-space-2); }
+
+.germ-detective .gd-tip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--gl-space-3); }
+.germ-detective .gd-tip {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-space-2);
+    padding: var(--gl-space-4);
+    background: var(--gl-color-surface);
+    border: var(--gl-border);
+    border-radius: var(--gl-radius-panel);
+    font-size: var(--gl-text-md);
+}
+
+/* ----- sources ----- */
+
+.germ-detective .gd-sources { font-size: var(--gl-text-sm); }
+.germ-detective .gd-sources summary,
+.germ-detective .gd-note-card summary,
+.germ-detective .gd-table-view summary { padding-block: 5px; cursor: pointer; font-weight: 600; }   /* touch target; keeps the ▸ marker */
+.germ-detective .gd-sources ul { list-style: disc; padding-left: 18px; margin-top: var(--gl-space-1); }
+/* Source links: at least 24 px tall so they are easy to tap (WCAG 2.5.8). */
+.germ-detective .gd-sources a { display: inline-block; padding-block: 4px; color: var(--gl-color-accent); text-decoration: underline; text-underline-offset: 2px; }
+.germ-detective .gd-sources__label { margin-top: var(--gl-space-2) !important; font-weight: 600; }
+.germ-detective .gd-sources__date { color: var(--gl-color-text-secondary); }
+.germ-detective .gd-sources blockquote { margin: var(--gl-space-1) 0; padding-left: 10px; border-left: 2px solid var(--gl-color-divider); color: var(--gl-color-text-secondary); font-style: italic; }
+
+/* ----- error details, footer ----- */
+
+.germ-detective .gd-error { display: flex; flex-direction: column; gap: var(--gl-space-2); }
+.germ-detective .gd-error__meta { margin: 0 !important; font-size: var(--gl-text-sm); color: var(--gl-color-text-secondary); }
+.germ-detective .gd-error__meta code { font-family: var(--gl-font-mono); overflow-wrap: anywhere; }
+.germ-detective .gd-footer { display: flex; flex-direction: column; gap: var(--gl-space-3); padding-top: var(--gl-space-4); border-top: var(--gl-border); }
+
+/* ----- research notes. Chart colours: one blue hue in two shades, validated on a white surface
+   (dataviz validator: lightness, chroma, CVD and normal-vision separation pass; the light shade is below
+   3:1 contrast, so every value is also in direct labels and the table view). Geometry is unchanged. ----- */
+
+.germ-detective .gd-research {
+    --gd-viz-score: #5a9be6;
+    --gd-viz-observed: #1d4f91;
+    --gd-viz-grid: var(--gl-color-grid);
+}
+/* The open/closed chevron is the shared .gl-scope summary marker (css/scientific.css). */
+.germ-detective .gd-research > details > summary { display: flex; align-items: center; gap: var(--gl-space-2); min-height: var(--gl-touch-target); list-style: none; cursor: pointer; }
+.germ-detective .gd-research__body { display: flex; flex-direction: column; gap: var(--gl-space-4); margin-top: var(--gl-space-4); }
+.germ-detective .gd-research__body h3 { margin-top: var(--gl-space-2); }
+
+.germ-detective .gd-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: var(--gl-border); border-radius: var(--gl-radius-panel); overflow: hidden; }
+.germ-detective .gd-stat { display: flex; flex-direction: column; gap: var(--gl-space-1); padding: var(--gl-space-4); }
+.germ-detective .gd-stat + .gd-stat { border-left: var(--gl-border); }
+.germ-detective .gd-stat__label { font-size: var(--gl-text-sm); color: var(--gl-color-text-secondary); }
+.germ-detective .gd-stat__value { font-size: var(--gl-text-kpi); font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.germ-detective .gd-stat__ci { font-size: var(--gl-text-xs); color: var(--gl-color-text-secondary); font-variant-numeric: tabular-nums; }
+
+.germ-detective .gd-calibration, .germ-detective .gd-seeds { margin: 0; padding: var(--gl-space-4); border: var(--gl-border); border-radius: var(--gl-radius-panel); }
+.germ-detective .gd-legend { display: flex; flex-wrap: wrap; gap: var(--gl-space-4); margin: 0 0 10px; font-size: var(--gl-text-sm); }
+.germ-detective .gd-legend li { display: flex; align-items: center; gap: 6px; }
+.germ-detective .gd-legend__dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.germ-detective .gd-legend__dot--score, .germ-detective .gd-dumbbell__dot--score, .germ-detective .gd-tooltip__key--score { background: var(--gd-viz-score); }
+.germ-detective .gd-legend__dot--observed, .germ-detective .gd-dumbbell__dot--observed, .germ-detective .gd-tooltip__key--observed { background: var(--gd-viz-observed); }
+
+.germ-detective .gd-calibration__rows { display: flex; flex-direction: column; }
+.germ-detective .gd-dumbbell { position: relative; display: grid; grid-template-columns: 9rem 1fr; align-items: center; gap: 12px; padding: 6px 4px; border-radius: var(--gl-radius-control); }
+.germ-detective .gd-dumbbell.is-active { background: var(--gl-color-subtle); }
+.germ-detective .gd-dumbbell__label { display: flex; flex-direction: column; font-size: var(--gl-text-sm); }
+.germ-detective .gd-dumbbell__label span { font-size: var(--gl-text-xs); color: var(--gl-color-text-secondary); }
+.germ-detective .gd-dumbbell__track { position: relative; height: 34px; }
+.germ-detective .gd-dumbbell__grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--gd-viz-grid); }
+.germ-detective .gd-dumbbell__bar { position: absolute; top: 50%; height: 2px; background: var(--gl-color-reference); transform: translateY(-50%); }
+.germ-detective .gd-dumbbell__dot { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--gl-color-surface); }
+.germ-detective .gd-dumbbell__value { position: absolute; top: -4px; transform: translateX(-50%); font-size: var(--gl-text-xs); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.germ-detective .gd-tooltip {
+    position: absolute;
+    right: 8px;
+    top: -6px;
+    z-index: 2;
+    transform: translateY(-100%);
+    padding: 6px 10px;
+    background: var(--gl-color-surface);
+    border: var(--gl-border-control);
+    border-radius: var(--gl-radius-control);
+    font-size: var(--gl-text-sm);
+    pointer-events: none;
+}
+.germ-detective .gd-tooltip p { display: flex; align-items: center; gap: 6px; }
+.germ-detective .gd-tooltip__key { display: inline-block; width: 12px; height: 2px; }
+
+.germ-detective .gd-axis { position: relative; height: 18px; margin-left: calc(9rem + 16px); font-size: 0.7rem; color: var(--gl-color-text-secondary); font-variant-numeric: tabular-nums; }
+.germ-detective .gd-axis span { position: absolute; transform: translateX(-50%); }
+.germ-detective .gd-seeds .gd-axis { margin-left: 0; }
+.germ-detective .gd-seeds__track { position: relative; border-bottom: 1px solid var(--gl-color-input-border); }
+.germ-detective .gd-seeds__dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--gd-viz-observed); transform: translateX(-50%); box-shadow: 0 0 0 2px var(--gl-color-surface); }
+.germ-detective .gd-seeds__paper { position: absolute; top: 0; bottom: 0; padding-left: 4px; border-left: 2px solid var(--gl-color-text); font-size: 0.7rem; font-weight: 600; }
+
+.germ-detective .gd-table-view { margin-top: 10px; font-size: var(--gl-text-sm); }
+.germ-detective .gd-table-view table { width: 100%; margin-top: var(--gl-space-2); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.germ-detective .gd-table-view th, .germ-detective .gd-table-view td { padding: 4px 6px; text-align: right; border-bottom: 1px solid var(--gl-color-grid); }
+.germ-detective .gd-table-view thead th { border-bottom: var(--gl-border-control); font-weight: 600; }
+.germ-detective .gd-table-view th[scope="row"], .germ-detective .gd-table-view thead th:first-child { text-align: left; }
+.germ-detective .gd-takeaways { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 6px; list-style: disc; }
+
+@media (prefers-reduced-motion: reduce) {
+    .germ-detective *, .germ-detective *::after { transition: none !important; }
+}
+
+/* ----- responsive ----- */
+
+@media (max-width: 760px) {
+    .germ-detective .gd-suspect-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 599px) {
+    .germ-detective .gd-panel, .germ-detective .gd-triage { padding: var(--gl-space-4); }
+}
+
+@media (max-width: 420px) {
+    .germ-detective .gd-stats { grid-template-columns: 1fr; }
+    .germ-detective .gd-stat + .gd-stat { border-left: 0; border-top: var(--gl-border); }
+    .germ-detective .gd-dumbbell { grid-template-columns: 1fr; gap: 2px; }
+    .germ-detective .gd-calibration .gd-axis { margin-left: 0; }
+    .germ-detective .gd-seeds__dot { width: 8px; height: 8px; }
+    .germ-detective .gd-picker__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .germ-detective .gd-button--primary { align-self: stretch; }
+}

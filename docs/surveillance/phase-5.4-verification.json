@@ -1,0 +1,36 @@
+{
+  "phase": "5.4",
+  "backend_tests": {
+    "passed": 438,
+    "warnings": 1,
+    "warning": "Existing OpenTelemetry deprecation"
+  },
+  "frontend_tests": {
+    "passed": 43
+  },
+  "new_tests": 17,
+  "frozen_before_scoring": true,
+  "frozen_benchmark_and_algorithm_hashes_match": true,
+  "benchmark_scenarios": 22,
+  "configurations": 8,
+  "scenario_configuration_results": 176,
+  "artifact_count": 94,
+  "held_out_figures": 88,
+  "reproducibility": "CLI --check passed; tests regenerate benchmark and build artifacts twice with exact byte comparisons",
+  "protected_files_checked": 817,
+  "changed_protected_files": [],
+  "frozen_v4_hash_matches": {
+    "services/symptom_extractor.py": true,
+    "services/symptom_lexicon.py": true,
+    "services/nlp/__init__.py": true,
+    "services/nlp/text.py": true,
+    "services/nlp/status.py": true,
+    "services/nlp/context.py": true,
+    "services/nlp/measurements.py": true
+  },
+  "visual_review": "Native browser review of held-out EWMA missing-period figure: truth bands, unavailable gaps, signal/limit resets and detection delay",
+  "phase_5_5_started": false,
+  "original_surveillance_accuracy_metrics_calculated": false,
+  "new_dependencies": false,
+  "commit_or_push": false
+}

@@ -1,0 +1,46 @@
+# medspaCy vs rules v2 — raw output of the first comparison, 2026-12-06 (archived as run)
+# command: ../.venv-research/bin/python -m scripts.compare_medspacy  (rules v2, development + challenge sets, English only)
+medspaCy 1.3.1, 175 English target rules from symptom_lexicon.py
+
+| set / system | sentences fully correct | present precision | present recall | absent acc. | uncertain acc. | red-flag recall |
+|---|---|---|---|---|---|---|
+| development (EN) · rules | 59/60 | 1.000 | 0.988 | 1.000 (18/18) | 1.000 (4/4) | 1.000 (18/18) |
+| development (EN) · medspaCy | 42/60 | 0.956 | 0.812 | 1.000 (18/18) | 0.000 (0/4) | 0.667 (12/18) |
+| challenge (EN) · rules | 28/30 | 1.000 | 0.919 | 1.000 (7/7) | 1.000 (2/2) | 1.000 (10/10) |
+| challenge (EN) · medspaCy | 18/30 | 0.903 | 0.757 | 0.714 (5/7) | 0.000 (0/2) | 0.800 (8/10) |
+
+## development (EN): wrong only with medspaCy (18)
+  en-006 headache: expected present, got absent | No cough, no fever, just a headache.
+  en-010 fever: expected uncertain, got present | Maybe a slight fever, not sure.
+  en-011 fever: expected present, got unknown | Temperature 38.9 C and sore throat.
+  en-012 fever: expected present, got unknown | My temp was 101.5F last night.
+  en-017 runny_nose: expected present, got absent | No trouble breathing, just a runny nose.
+  en-020 trouble_breathing: expected present, got absent | I can't breathe properly.
+  en-024 sore_throat: expected uncertain, got present | I might have a sore throat.
+  en-026 cough: expected present, got absent | no fever and I have a cough
+  en-028 not_urinating: expected present, got absent | I haven't urinated all day.
+  en-035 headache: expected uncertain, got present | Possibly a headache, definitely a cough.
+  en-038 cough: expected present, got absent | Negative for fever, positive for cough.
+  en-044 fever: expected uncertain, got absent | I'm not sure if I have a fever.
+  en-048 severe_weakness: expected present, got absent | I feel dizzy all the time and can't stand up.
+  en-051 abdominal_pain: expected present, got absent | I have stomach pain that won't go away.
+  en-052 cough: expected present, got absent | Never had a fever, only a cough.
+  en-059 confusion: expected present, got absent | I can't stay awake and I'm confused.
+  en-059 hard_to_wake: expected present, got absent | I can't stay awake and I'm confused.
+  en-060 fever: expected present, got unknown | Head ache, sore throat, temperature 38.2.
+
+## development (EN): wrong only with our rules (0)
+
+## challenge (EN): wrong only with medspaCy (10)
+  ch-en-001 fever: expected present, got unknown | My son has had a temp of 38.9 since Tuesday and keeps coughing.
+  ch-en-002 runny_nose: expected present, got absent | Throat is killing me, nose won't stop running.
+  ch-en-004 headache: expected present, got absent | no fever no cough just a headache
+  ch-en-005 fever: expected uncertain, got absent | I don't think I have a fever but my whole body aches.
+  ch-en-007 fever: expected absent, got present | Neither fever nor chills, only a stuffy nose.
+  ch-en-010 not_urinating: expected present, got absent | He hasn't peed all day.
+  ch-en-017 fever: expected absent, got present | Headache yes, fever no.
+  ch-en-019 fatigue: expected uncertain, got present | Slight sniffle, maybe a bit tired.
+  ch-en-022 abdominal_pain: expected present, got absent | The pain in my stomach won't go away.
+  ch-en-023 fatigue: expected present, got absent | I can't keep my eyes open, so exhausted.
+
+## challenge (EN): wrong only with our rules (0)

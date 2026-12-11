@@ -1,0 +1,64 @@
+{
+  "dataset_id": "germ-lab-symptom-watch-synthetic-v1",
+  "synthetic": true,
+  "snapshot_at": "2026-12-06T00:00:00+08:00",
+  "passed": true,
+  "error_count": 0,
+  "errors": [],
+  "notes": [
+    "Missing/partial coverage is deliberate; missing days are not zero-patient days.",
+    "Profiles describe synthetic source records, not clinical findings or validated surveillance performance.",
+    "A lab order is not proof of specimen collection; no order is not a negative result.",
+    "Multiple positive pathogens in one encounter is a data scenario, not a validated co-infection analysis."
+  ],
+  "profile": {
+    "patients": 600,
+    "encounters": 900,
+    "symptom_records": 5922,
+    "laboratory_revision_rows": 1992,
+    "logical_lab_results": 1706,
+    "repeat_patient_day_groups": 36,
+    "extra_encounters_on_repeat_patient_days": 36,
+    "assessment_statuses": {
+      "complete": 714,
+      "missing": 54,
+      "partial": 132
+    },
+    "symptom_statuses": {
+      "absent": 3579,
+      "present": 1755,
+      "uncertain": 456,
+      "unknown": 132
+    },
+    "coverage_days": {
+      "complete": 179,
+      "missing": 2,
+      "partial": 2
+    },
+    "missing_temperatures": 316,
+    "missing_respiratory_onsets": 270,
+    "present_symptoms_without_onset": 375,
+    "encounters_without_lab_orders": 244,
+    "latest_lab_statuses": {
+      "cancelled": 34,
+      "corrected": 40,
+      "final": 1451,
+      "pending": 181
+    },
+    "latest_lab_values": {
+      "indeterminate": 66,
+      "negative": 1099,
+      "no_final_value": 215,
+      "positive": 326
+    },
+    "corrected_results": 40,
+    "results_available_over_24h_after_collection": 687,
+    "encounters_with_multiple_positive_pathogens": 59,
+    "ili_encounters": {
+      "insufficient_information": 175,
+      "met": 30,
+      "not_met": 695
+    },
+    "period_unique_current_symptomatic_patients": 529
+  }
+}

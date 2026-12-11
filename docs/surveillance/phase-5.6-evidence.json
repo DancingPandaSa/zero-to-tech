@@ -1,0 +1,692 @@
+{
+  "phase": "5.6",
+  "review_completed_local_date": "2026-12-08",
+  "timezone": "Asia/Taipei",
+  "baseline_local_date": "2026-12-07",
+  "scope": "Quality hardening only; no statistical or source-data changes; Phase 6 not started.",
+  "baseline": {
+    "backend_passed": 449,
+    "frontend_passed": 47,
+    "production_build": "passed",
+    "snapshot_file_count": 962,
+    "git_status": [
+      " M backend/tests/test_research_lab_api.py",
+      " D docs/surveillance/phase-5.5/screenshots/desktop-baseline.png",
+      " D docs/surveillance/phase-5.5/screenshots/desktop-explorer-chart.png",
+      " D docs/surveillance/phase-5.5/screenshots/desktop-explorer.png",
+      " M frontend/components/research/Shared.jsx",
+      "?? backend/scripts/reconcile_research_lab.py",
+      "?? docs/surveillance/phase-5.5-final-independent-review.md",
+      "?? docs/surveillance/phase-5.5-final-review-evidence.json",
+      "?? docs/surveillance/phase-5.5-review.md",
+      "?? docs/surveillance/phase-5.5-verification.json",
+      "?? docs/surveillance/phase-5.5/api-examples.json",
+      "?? docs/surveillance/phase-5.5/guide.md",
+      "?? docs/surveillance/phase-5.5/reconciliation.json",
+      "?? docs/surveillance/phase-5.5/screenshots/desktop-baseline.jpg",
+      "?? docs/surveillance/phase-5.5/screenshots/desktop-explorer-chart.jpg",
+      "?? docs/surveillance/phase-5.5/screenshots/desktop-explorer.jpg",
+      "?? docs/surveillance/phase-5.5/screenshots/mobile-320-chart.png",
+      "?? docs/surveillance/phase-5.5/screenshots/mobile-375-overview.png",
+      "?? docs/surveillance/phase-5.5/screenshots/mobile-375-unavailable.png",
+      "?? docs/surveillance/phase-5.5/screenshots/tablet-768-overview.jpg",
+      "?? docs/surveillance/phase-5.5/screenshots/tablet-768.png"
+    ]
+  },
+  "findings": {
+    "R1": {
+      "severity": "Medium",
+      "status": "resolved"
+    },
+    "R2": {
+      "severity": "Medium",
+      "status": "resolved"
+    },
+    "R3": {
+      "severity": "Medium",
+      "status": "resolved"
+    },
+    "R4": {
+      "severity": "Medium",
+      "status": "resolved"
+    },
+    "R5": {
+      "severity": "Medium",
+      "status": "resolved"
+    },
+    "R6": {
+      "severity": "Medium",
+      "status": "resolved"
+    },
+    "R7": {
+      "severity": "Low",
+      "status": "addressed with mounted tests; exhaustive accessibility automation not claimed"
+    },
+    "R8": {
+      "severity": "Low",
+      "status": "provenance improved; full payload typing and method-specific contracts deferred"
+    },
+    "R9": {
+      "severity": "Low",
+      "status": "shorter mobile date labels; full-period density and numeric tick formatting deferred"
+    }
+  },
+  "tests": {
+    "backend_full": {
+      "command": "cd backend && ../.venv/bin/python -m pytest -q",
+      "passed": 458,
+      "failed": 0,
+      "warning": "Existing FastAPI opentelemetry._logs deprecation",
+      "output": "........................................................................ [ 15%]\n........................................................................ [ 31%]\n........................................................................ [ 47%]\n........................................................................ [ 62%]\n........................................................................ [ 78%]\n........................................................................ [ 94%]\n..........................                                               [100%]\n=============================== warnings summary ===============================\n../.venv/lib/python3.14/site-packages/fastapi/telemetry/_api.py:10\n  /Users/saliu/Documents/Work/zero-to-tech/.venv/lib/python3.14/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.\n    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n458 passed, 1 warning in 48.18s\n"
+    },
+    "backend_targeted": {
+      "command": "cd backend && ../.venv/bin/python -m pytest tests/test_research_lab_hardening.py -q",
+      "red": {
+        "passed": 1,
+        "failed": 6,
+        "evidence": "Executed before production edits; tool transcript and original independent review."
+      },
+      "green": {
+        "passed": 9,
+        "failed": 0
+      },
+      "output": ".........                                                                [100%]\n=============================== warnings summary ===============================\n../.venv/lib/python3.14/site-packages/fastapi/telemetry/_api.py:10\n  /Users/saliu/Documents/Work/zero-to-tech/.venv/lib/python3.14/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.\n    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n9 passed, 1 warning in 0.39s\n"
+    },
+    "frontend_unit": {
+      "command": "cd frontend && npm test",
+      "passed": 51,
+      "failed": 0,
+      "output": "\n> zero-to-tech@1.0.0 test\n> node --test \"tests/*.test.js\"\n\n✔ all real API cases conserve flow and use one exact pixels-per-patient scale (36.75875ms)\n✔ invalid flows, partitions and displayed fractions fail instead of being redistributed (0.837ms)\n✔ unavailable untested counts stay unavailable and genuine zeros retain their meaning (38.534583ms)\n✔ cards use API metrics, keeping all-positive and exclusive-only figures distinct (0.188ms)\n✔ cohort queries reuse only matching page semantics and preserve explicit historical offsets (0.204459ms)\n✔ outcomes client encodes the approved query, deduplicates in-flight calls and retains request errors (32.869458ms)\n✔ the forbidden patterns catch what they are meant to catch (2.816416ms)\n✔ the safety notice states the four limits (same as backend ui_text.SAFETY_NOTICE) (0.088333ms)\n✔ UI copy is English only (0.992917ms)\n✔ UI copy uses none of the forbidden wording (3.97375ms)\n✔ symptom cards cycle yes → no → not sure → unset (2.288458ms)\n✔ investigating needs a message or a chosen card (0.128042ms)\n✔ questions lead to follow_up; none lead to result (0.095834ms)\n✔ an emergency always goes straight to the result (0.066417ms)\n✔ skipping questions shows the result; reset starts over (0.072583ms)\n✔ correcting a detected symptom flips it (0.089709ms)\n✔ duration accepts whole days from 0 to 365 only (0.072459ms)\n✔ failure keeps the error; investigating again clears it (0.052875ms)\n✔ request body matches the backend contract (0.10325ms)\n✔ unknown actions fail loudly (0.270166ms)\n✔ positivity counts repeat tests; new cases use first positives across the full dataset (3.199708ms)\n✔ date boundaries include both endpoints and preserve source timezone (0.117625ms)\n✔ no tests has a null rate; negative-only tests have a zero rate (0.115208ms)\n✔ rejects missing, reversed and impossible dates (0.16575ms)\n✔ daily chart counts distinguish positive tests from first-positive cases (0.894625ms)\n✔ committed data file matches the generator output (regenerate with npm run mock:infections) (24.803458ms)\n✔ generator is deterministic for the same seed (20.444125ms)\n✔ a different seed produces different data (7.128833ms)\n✔ dataset passes referential-integrity and business-rule validation (4.865042ms)\n✔ validator catches invalid records (0.214875ms)\n✔ covers six full months with every pathogen tested each month (0.619542ms)\n✔ every ward has data, so ward-level data scopes are testable (0.155334ms)\n✔ contains only synthetic identifiers (1.031083ms)\n✔ Research-only influenza marks exceed 3:1 contrast on paper (1.03825ms)\n✔ Research-only influenza marks exceed 3:1 contrast on cream (0.140791ms)\n✔ Research-only influenza marks exceed 3:1 contrast on butter (0.105709ms)\n✔ Research contrast override stays scoped without changing shared page tokens (0.225375ms)\n✔ research presentation preserves unavailable values, zero and explicit denominators (0.914167ms)\n✔ navigation preserves existing routes and adds one separate Research Lab (0.13675ms)\n✔ research sections fetch through shared client and do not implement statistical algorithms (2.798125ms)\n✔ research API client uses configuration, standard errors and in-flight sharing (63.299ms)\n✔ toPercent maps the domain and clamps outside values (1.870041ms)\n✔ formatRate shows one decimal percent (0.093791ms)\n✔ calibrationRows keeps score and observed side by side (0.96025ms)\n✔ stackDots stacks close values and starts a new column past the step (0.163625ms)\n✔ trend paths preserve true zero and break at unavailable counts (14.471833ms)\n✔ rolling display uses backend averages and keeps missing values disconnected (0.127125ms)\n✔ previous-day labels handle missing comparisons, zero baseline and negative changes (0.139833ms)\n✔ surveillance API encodes query lists, shares in-flight calls and preserves errors (33.101375ms)\n✔ shared chart windows default to the latest 30 API dates and clamp preset boundaries (0.288459ms)\n✔ zooming only slices API evidence and retains missing-day gaps and original values (0.251625ms)\nℹ tests 51\nℹ suites 0\nℹ pass 51\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 313.673459\n"
+    },
+    "build": {
+      "command": "cd frontend && NEXT_PUBLIC_API_URL=http://127.0.0.1:8011 npm run build",
+      "status": "passed",
+      "output": "\n> zero-to-tech@1.0.0 build\n> next build\n\n▲ Next.js 16.4.6 (Turbopack)\n- Environments: .env.local\n✓ Running next.config.mjs took 14ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 512ms\n  Running TypeScript ...\n  Finished TypeScript in 4ms ...\n  Collecting page data using 7 workers ...\n  Generating static pages using 7 workers (0/8) ...\n  Generating static pages using 7 workers (2/8) \n  Generating static pages using 7 workers (4/8) \n  Generating static pages using 7 workers (6/8) \n✓ Generating static pages using 7 workers (8/8) in 272ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ○ /\n├ ○ /_not-found\n├ ○ /dashboard\n├ ○ /detective\n├ ○ /map\n├ ○ /research\n└ ○ /surveillance\n\n\n○  (Static)  prerendered as static content\n\n"
+    },
+    "mounted_browser": {
+      "build_command": "cd frontend && node tests/browser/build.cjs",
+      "serve_command": "python3 -m http.server 3012 --bind 127.0.0.1 --directory /tmp/phase56-browser-tests",
+      "browser": "Brave native UI, real React createRoot/act, installed Next Babel/webpack; no new dependency",
+      "red_passed": 3,
+      "red_total": 6,
+      "green_passed": 9,
+      "green_total": 9,
+      "observer": "Validation/cleanup adapter in test harness; production screenshots use native ResizeObserver. Full Explorer fixture uses actual service responses through a mocked network transport.",
+      "red_accessibility_snapshot": "Window: \"FAIL: mounted React regressions\", App: Brave Browser.\n0 standard window FAIL: mounted React regressions - Brave, URL: 127.0.0.1:3012/, Secondary Actions: Raise\n\t1 container FAIL: mounted React regressions - Brave, URL: 127.0.0.1:3012/\n\t\t2 container\n\t\t\t3 toolbar\n\t\t\t\t4 button Back\n\t\t\t\t5 button (disabled) Forward\n\t\t\t\t6 button Reload\n\t\t\t\t7 button Bookmark this tab\n\t\t\t\t8 container\n\t\t\t\t\t9 pop up button View site information\n\t\t\t\t\t10 text field (settable) Address and search bar, Value: 127.0.0.1:3012, Placeholder: Search Google or type a URL\n\t\t\t\t\t11 splitter Separator\n\t\t\t\t\t12 pop up button Brave Shields\n\t\t\t\t\t13 pop up button Brave Rewards\n\t\t\t\t14 button Show Sidebar\n\t\t\t\t15 pop up button Brave Wallet\n\t\t\t\t16 button Leo AI\n\t\t\t\t17 pop up button VPN\n\t\t\t\t18 pop up button Brave\n\t\t\t19 container\n\t\t\t\t20 HTML content FAIL: mounted React regressions, URL: 127.0.0.1:3012/\n\t\t\t\t\t21 heading Mounted React regressions, Value: 1\n\t\t\t\t\t\t22 text Mounted React regressions\n\t\t\t\t\t23 text {\n  \"passed\": 3,\n  \"total\": 6,\n  \"results\": [\n    {\n      \"name\": \"Empty chart mounts and transitions in both directions\",\n      \"pass\": false,\n      \"error\": \"Observer target is not an Element\"\n    },\n    {\n      \"name\": \"All unavailable values remain N/A with an explanation\",\n      \"pass\": false,\n      \"error\": \"Unavailable explanation missing\"\n    },\n    {\n      \"name\": \"Hidden primary and all-hidden states remove detection markers\",\n      \"pass\": false,\n      \"error\": \"Hidden primary marker remains\"\n   \n\t\t\t24 pop up button Tab Search\n\t\t\t25 container\n\t\t\t\t26 tab group\n\t\t\t\t\t27 tab (settable, boolean) Symptom Surveillance | Germ Lab - Memory usage - 145 MB, Value: off\n\t\t\t\t\t28 tab (selected, settable, boolean) FAIL: mounted React regressions - Memory usage - 45.1 MB, Value: on\n\t\t\t\t\t\t29 button Close\n\t\t\t30 button New Tab\n\t\t\t31 container\n\t\t\t\t32 splitter\n\t33 close button\n\t34 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window\n\t35 minimize button\n36 menu bar\n\t37 Brave\n\t38 File\n\t39 Edit\n\t40 View\n\t41 History\n\t42 Bookmarks\n\t43 Profiles\n\t44 Tab\n\t45 Window\n\t46 Help\n\nThe focused UI element is 20 HTML content FAIL: mounted React regressions, URL: 127.0.0.1:3012/",
+      "green_accessibility_snapshot": "Window: \"PASS: mounted React regressions\", App: Brave Browser.\n0 standard window PASS: mounted React regressions - Brave, URL: 127.0.0.1:3012/, Secondary Actions: Raise\n\t1 container PASS: mounted React regressions - Brave, URL: 127.0.0.1:3012/\n\t\t2 container\n\t\t\t3 toolbar\n\t\t\t\t4 button Back\n\t\t\t\t5 button (disabled) Forward\n\t\t\t\t6 button Reload\n\t\t\t\t7 button Bookmark this tab\n\t\t\t\t8 container\n\t\t\t\t\t9 pop up button View site information\n\t\t\t\t\t10 text field (settable) Address and search bar, Value: 127.0.0.1:3012, Placeholder: Search Google or type a URL\n\t\t\t\t\t11 splitter Separator\n\t\t\t\t\t12 pop up button Brave Shields\n\t\t\t\t\t13 pop up button Brave Rewards\n\t\t\t\t14 button Show Sidebar\n\t\t\t\t15 pop up button Brave Wallet\n\t\t\t\t16 button Leo AI\n\t\t\t\t17 pop up button VPN\n\t\t\t\t18 pop up button Brave\n\t\t\t19 container\n\t\t\t\t20 HTML content PASS: mounted React regressions, URL: 127.0.0.1:3012/\n\t\t\t\t\t21 heading Mounted React regressions, Value: 1\n\t\t\t\t\t\t22 text Mounted React regressions\n\t\t\t\t\t23 text {\n  \"passed\": 9,\n  \"total\": 9,\n  \"results\": [\n    {\n      \"name\": \"Empty chart mounts and transitions in both directions\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"All unavailable values remain N/A with an explanation\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Hidden primary and all-hidden states remove detection markers\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Null splits the path while genuine zero and exact table values survive\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Loading,\n\t\t\t24 pop up button Tab Search\n\t\t\t25 container\n\t\t\t\t26 tab group\n\t\t\t\t\t27 tab (settable, boolean) Symptom Surveillance | Germ Lab - Memory usage - 145 MB, Value: off\n\t\t\t\t\t28 tab (selected, settable, boolean) PASS: mounted React regressions - Memory usage - 114 MB, Value: on\n\t\t\t\t\t\t29 button Close\n\t\t\t\t\t30 tab (settable, boolean) The Research Lab | Germ Lab - Memory usage - 117 MB, Value: off\n\t\t\t31 button New Tab\n\t\t\t32 container\n\t\t\t\t33 splitter\n\t34 close button\n\t35 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window\n\t36 minimize button\n37 menu bar\n\t38 Brave\n\t39 File\n\t40 Edit\n\t41 View\n\t42 History\n\t43 Bookmarks\n\t44 Profiles\n\t45 Tab\n\t46 Window\n\t47 Help\n\nThe focused UI element is 20 HTML content PASS: mounted React regressions, URL: 127.0.0.1:3012/"
+    }
+  },
+  "integrity": {
+    "existing_files_changed": [
+      "backend/repositories/research_lab_repository.py",
+      "backend/schemas/research_lab.py",
+      "backend/services/research_lab_service.py",
+      "frontend/css/research-lab.css",
+      "frontend/components/research/TimeMachine.jsx",
+      "frontend/components/research/ResearchLab.jsx",
+      "frontend/components/research/Shared.jsx"
+    ],
+    "all_other_baseline_files_unchanged": 955,
+    "protected_groups": {
+      "source_and_coverage": {
+        "file_count": 18,
+        "all_unchanged": true,
+        "sha256_before_and_verified_after": {
+          "backend/data/medical_knowledge.json": "36f8d3928b54194452a8172e4ed096eee2aa369a68e0bbe12ad6da7328986ec4",
+          "backend/data/mockInfections.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "backend/data/surveillance/encounters.json": "eb25abcfccca011678c7ade3832ffcc915258852a1c7389b91f136d1499e2329",
+          "backend/data/surveillance/laboratory_results.json": "ab3c761037f462d4e07cee522851a47f81475dd85b2a55a50bc5bf905f7c9c56",
+          "backend/data/surveillance/manifest.json": "1df6f06fb0a26f2d56af1010fea86cef09c75f06e3886f3c3f2fc8d722e8680f",
+          "backend/data/surveillance/quality_report.json": "a2076fbdc4682a6cac9dfe8079de046110fa0dde1bc60b3046ffd50c3f82a424",
+          "backend/data/surveillance/symptoms.json": "ed1bf1f106024e3c930abdf3bea855bdc2001802d16564e458df4800221eaa80",
+          "backend/data/surveillance_coverage/v1/laboratory_feed.json": "0d254961cf23161b41d1fed4d2f2adba6d9784b5468e31a801e14ed9521964c1",
+          "backend/data/surveillance_coverage/v1/manifest.json": "efb8f46bea608f7b92a85eb4f14de2c775d66f66116b093e150cb3d857c316ef",
+          "backend/research/data/anomaly_benchmark/v1/configurations.json": "c1f5597452f6966fa304860c7874ef7816c1325e17c66ed71cd3f1d2af8538c1",
+          "backend/research/data/anomaly_benchmark/v1/labels.json": "9dd005f835648375269c53b4c3b37f66bcb88cedd1c326783b05eb6e8f57c0b6",
+          "backend/research/data/anomaly_benchmark/v1/manifest.json": "cbcdf7a0ff27b83385b987c1970b5c7bc1220d1bc304c7ae16281cd1ea6139ce",
+          "backend/research/data/anomaly_benchmark/v1/observations.json": "a890aad33dee3f793c0a3ab5edab8beeee33b75031bb6e06979685ab1ba5a5b4",
+          "backend/research/data/corona_tested_individuals_ver_006.english.csv.zip": "671ba95d09f3bca5023f455d7190aa06284b45370f6ff27fe6ca0c43ea43218b",
+          "backend/research/data/corona_tested_individuals_ver_0083.english.csv.zip": "219f4a3027763481326c4063cc19dd0ebef3db1b065e76d6753d49185abb3b44",
+          "frontend/data/mockInfections.json": "d14180f6cef32188815082c03eb8ad222d4e47d60d87bdebaae0c1f5c8afd82e",
+          "frontend/data/pageData.js": "eb30395ca078326d2c5e8037ff13d067eba643ccd0c3f0f8546ba9e9614b109b",
+          "frontend/data/siteData.js": "1ee608d547094ffcde8498498a00661ffcbee5fc50fa65dee6fd091d8b4539e0"
+        }
+      },
+      "research_code_and_results": {
+        "file_count": 188,
+        "all_unchanged": true,
+        "sha256_before_and_verified_after": {
+          "backend/research/__init__.py": "057c8729e9bb41983fe7c14d79ed37d25712fe3e934882748652e9519aff51d1",
+          "backend/research/anomalies/__init__.py": "fe85eee64416cc933600e94edf652acb6ec429d832d02e1d4d73ad7c6b94204b",
+          "backend/research/anomalies/__main__.py": "ac4f4710a3f61f47df9a4aaec9eb6aa6ee0cf5485902e8b11033d5de78a0d0b5",
+          "backend/research/anomalies/algorithms.py": "047f7060dd9e6d569c9ec8573584dffa1e304af7448667d991814f7ac01cd303",
+          "backend/research/anomalies/benchmark.py": "e6a9fae7ff8738fa580ec68f653e217a5625b72130cf8fea17dca3a4dab1072d",
+          "backend/research/anomalies/configuration.py": "7e67430a82a81904b6687ef74687ddb926e8bb4ebeb121f9374ed5fa8cfed033",
+          "backend/research/anomalies/evaluation.py": "3f5840beed493ba8ef29b662d5097fa82d99cd51d573dad4d696c154ff8cc19f",
+          "backend/research/anomalies/freeze.py": "a6debb9c4689c64fd79d277e0d0284ea99051b9815fdddb8c40272751acd828a",
+          "backend/research/anomalies/labels.py": "449ee2ac9e93e6a030f77cdad7acae50bdbcd88888aff0004b8f5a63ae41eac7",
+          "backend/research/anomalies/report.py": "37bc2c277f048face41bdd20655579bdeded4cf536e7ce3691c3c6578c6e9eb4",
+          "backend/research/anomalies/visualization.py": "0a7d0b2e3c9675d03ee2bb1ce63dc001912bf69cd260aa029d70e62fc6b14ac3",
+          "backend/research/baselines/__init__.py": "a42614caa17bc654a4a476db2074616313976ae5ed77cb1c2def80d0c2b51e46",
+          "backend/research/baselines/__main__.py": "1ceaeb5ab39a4df6551f068d085e3dba79a4788a87a2ef1fb773d82ca8322ee5",
+          "backend/research/baselines/figures.py": "c6ebca7bf2501bc61b632b1d75cef1205b794350b443d69dfbe1bb0b08939351",
+          "backend/research/baselines/report.py": "7083aad703ba67531995a3e8128f81979f7be7a978e921a9a3e5888eff57f019",
+          "backend/research/baselines/statistics.py": "066d1739cd4ad18b6864fd3b6f959705bc4e848eda5739f578e558bd4204ec00",
+          "backend/research/covidpred_data.py": "96b24d010dcf526072d298e93ff1a47c1948a33135c1fe23a924f1df9daf20ea",
+          "backend/research/covidpred_reproduction.py": "b4fa6d205e9c177123062dd83a1a1efc7f4a9500b5569bdb257423e5fd62ce63",
+          "backend/research/data/anomaly_benchmark/v1/configurations.json": "c1f5597452f6966fa304860c7874ef7816c1325e17c66ed71cd3f1d2af8538c1",
+          "backend/research/data/anomaly_benchmark/v1/labels.json": "9dd005f835648375269c53b4c3b37f66bcb88cedd1c326783b05eb6e8f57c0b6",
+          "backend/research/data/anomaly_benchmark/v1/manifest.json": "cbcdf7a0ff27b83385b987c1970b5c7bc1220d1bc304c7ae16281cd1ea6139ce",
+          "backend/research/data/anomaly_benchmark/v1/observations.json": "a890aad33dee3f793c0a3ab5edab8beeee33b75031bb6e06979685ab1ba5a5b4",
+          "backend/research/data/corona_tested_individuals_ver_006.english.csv.zip": "671ba95d09f3bca5023f455d7190aa06284b45370f6ff27fe6ca0c43ea43218b",
+          "backend/research/data/corona_tested_individuals_ver_0083.english.csv.zip": "219f4a3027763481326c4063cc19dd0ebef3db1b065e76d6753d49185abb3b44",
+          "backend/research/download_data.py": "4a769cf5b102119e671ad10138e678223858e411e4d77595217c2951d0ded4a0",
+          "backend/research/extractor_versions/__init__.py": "9e4f1712b128175da87ffce9ea52619bce3acab999af45875c19ee6dc862f95d",
+          "backend/research/extractor_versions/v2/symptom_extractor.py": "bf21a1e5c29c184ae590e0bbd6974fdcac1e7426821c47c5c0c854086af95c84",
+          "backend/research/extractor_versions/v2/symptom_lexicon.py": "371a7923813df424cb763c6347209e2c3342a2226220f100df0115141595010c",
+          "backend/research/extractor_versions/v3/symptom_extractor.py": "91680addbab8a77a50e06602f54b35138699e27fde1b171727eacb7ad2029eca",
+          "backend/research/extractor_versions/v3/symptom_lexicon.py": "cd6f3ed3bbe69b980b537d53ad61144694934d1359b2c05745ff53d2e40930d0",
+          "backend/research/leadlag/__init__.py": "52d3b339035fb1f0d678396c9ea07368bcb763e30c4b433ff9d7782ee28cfe4a",
+          "backend/research/leadlag/__main__.py": "b07a6a9c7c8a645d25979f8f9e8ace22ed60a135abe77279627b6fbf2591b399",
+          "backend/research/leadlag/preparation.py": "756b042e2f0010334072390bbf05463b962dfe075a9652835c540cb894aa855e",
+          "backend/research/leadlag/report.py": "c1f0cc06590cdc58c92866567733ace9b225d9b86f3e16bfcb905cdc587805dc",
+          "backend/research/leadlag/statistics.py": "3ed06d88f20bfa5f80fe2b5bf1cf9d1c074134719fbcd5e270fc576f872d13c7",
+          "backend/research/leadlag/visualization.py": "5959e441397e0064c0b4dfb5262472c11cd485295e474375f9e17abb38ba0e0e",
+          "backend/research/metrics.py": "695afc0e70cd2226f0f885970f47ca63fa97e6e819c1cfaad9468df305a37080",
+          "backend/research/surveillance/__init__.py": "6301f9de552a75ca39bb261692b82d0bf9a82c3dea93c01ee95e58a3802def1c",
+          "backend/research/surveillance/__main__.py": "78e0dc5d82a20239107617b4e8b5e8955d857b4e6ab7157108e003eeea3c6332",
+          "backend/research/surveillance/analysis.py": "8430694ed05d9b73d4b940f82b77451af99a83a2b7a3c7864e3b8cd8878b4d7e",
+          "backend/research/surveillance/audit.py": "13956681bd302bf1c13d244f94a7310e00191ca50174bce9493bd8595dcd8c56",
+          "backend/research/surveillance/charts.py": "3503fdf8eb4abc0475379459084dfbf9097c4552c69acb5e734c4a95c6ddeba0",
+          "backend/research/surveillance/report.py": "8cab49e6bc5c5f0ffdaf492b9718d3781630c860aafffe8e9dc58ebe915a500d",
+          "docs/surveillance/phase-5.1/audit.json": "17ff444af25a5d940d4debb1893b31653c4fa72a113420b687ce835ec8fd0941",
+          "docs/surveillance/phase-5.1/charts.html": "e9ee7e3a8caed0941b75be759bde3b8f2f257dc84b1ea3ca04b04ae6a9f1f8a3",
+          "docs/surveillance/phase-5.1/coverage-timeline.svg": "40e439476d0f0d0c2519e6db9e609e3e1a43dd7a6ddd16f4c50d3f5a73c52079",
+          "docs/surveillance/phase-5.1/daily-series.csv": "116b47a1887d0bd6b8b07aa67c1142d5fdb22a311f107099cf5c4093f37396a6",
+          "docs/surveillance/phase-5.1/daily-series.json": "2b41ba8fdc789bff92eec6c288a1598f4b81498c093d0726e6cf7fb5c6c82409",
+          "docs/surveillance/phase-5.1/descriptive-statistics.json": "6cd430e6d5f757c865a0813ae6a423d448ea9d33ee1951ba5d7692020bf9bfbc",
+          "docs/surveillance/phase-5.1/historical-availability.svg": "04d75b8aafd321df0b20de474cfc2722db41f01cfd2aca927c234dad4645ca0f",
+          "docs/surveillance/phase-5.1/historical-vintages.json": "63dfcb82d839f26676dc132a93fe59a786e43995600ec3d4f27dc1cf3dee3b68",
+          "docs/surveillance/phase-5.1/laboratory-series.svg": "5c09a5c1002e233789582e9d1876c20df6f30a339704aece429e3681d369949a",
+          "docs/surveillance/phase-5.1/manifest.json": "1ed9d02232a19a9e349a5bbb715ade0da720d0302b361b23571bbd73b320651d",
+          "docs/surveillance/phase-5.1/reconciliation.json": "4962aded1f1d3f6c56033aba74432ceaf25d03b4ce744a41e277cdec8352cfb5",
+          "docs/surveillance/phase-5.1/report.md": "2c0842296f3a691623093b5b449b26979a6e3a67ea5948a05b419b2b7bc67a05",
+          "docs/surveillance/phase-5.1/reporting-delays.svg": "319a1e2061899acbef3e7cfbfcf5c72107ff5a1fbd03f7a0ea8a33987c0908f1",
+          "docs/surveillance/phase-5.1/symptom-counts.svg": "6225be6ece2f34dbaadda034562f760bc3e5c15204628c8046c0520650a6c29d",
+          "docs/surveillance/phase-5.1/symptom-rates.svg": "13c6f800a502a49a9e1929e5908280368a2be8f976f172ea2a6c4e76641f1340",
+          "docs/surveillance/phase-5.2/analysis.json": "8155b3ccc70cc6eabf11cd1020eefffea70d3ab7ce97dcdceea99dd388a33ea7",
+          "docs/surveillance/phase-5.2/charts.html": "dc8399169ee056bcc646ec3a32e09559ef2c7b7d6ea5d7d2938df2bac5ca468d",
+          "docs/surveillance/phase-5.2/comparison.json": "3c1acfd24036dcc45611b3a7c3a832f61e35175b27bd6fdd173b0942e27b2e7b",
+          "docs/surveillance/phase-5.2/comparison.svg": "30040d229154ab73deb083ecad42ccfdad448a6c153a0ccd93059675895b14a8",
+          "docs/surveillance/phase-5.2/manifest.json": "00793a421adaa5f747c86068ebb99aa33add3bbb6ebd536218f07e9bae998eba",
+          "docs/surveillance/phase-5.2/reconciliation.json": "4962aded1f1d3f6c56033aba74432ceaf25d03b4ce744a41e277cdec8352cfb5",
+          "docs/surveillance/phase-5.2/report.md": "b9f72b0f9c7cf6e99918840f154789efe6b07dd2f4edf71eb51d369060f1360d",
+          "docs/surveillance/phase-5.2/source-measures.json": "c564136cf8fc8ef0adddce540f332302576bf81c85c7ebf90babaa767bfa74f9",
+          "docs/surveillance/phase-5.2/symptom.cough.patients.svg": "641cf3c9a4f1be59b61cea36b714e76801b3915ce49199da1ea60d385305058f",
+          "docs/surveillance/phase-5.2/symptom.cough.rate.svg": "8f461968643ee263b9f8ec1581ae190bbded4e1250c95bc6e999d97b382ac6d8",
+          "docs/surveillance/phase-5.2/symptom.fever.patients.svg": "2bd7dcc7846c8511254654cb72858dadd294173e6a2bf4dcd189795aa100ebfd",
+          "docs/surveillance/phase-5.2/symptom.fever.rate.svg": "bea1dcf512c946e60384a381788a7deea1f4abdda1c7d6fc97ab7aa1b8126608",
+          "docs/surveillance/phase-5.2/symptom.ili.patients.svg": "a63c20b508cac35128b560b12b3f9601f29ab7baa4bdf148ab87f9f16e0a6ed9",
+          "docs/surveillance/phase-5.2/symptom.ili.rate.svg": "ae11140815e5b2defd91ac83ae8d2d728e4504489335935e02c6c20c9160cbc2",
+          "docs/surveillance/phase-5.2/symptom.runny_nose.patients.svg": "f6c36e7486712430140daddbf9b640382b78661f1370fac2e73c9509481b7650",
+          "docs/surveillance/phase-5.2/symptom.runny_nose.rate.svg": "71fc88de3d728f8ff5be8a1cf3d912ed925257c789dcc32ba67aeb559d9e969f",
+          "docs/surveillance/phase-5.2/symptom.sore_throat.patients.svg": "6c18bb72859ab2b630f19eb612e163803cc20a4c1f9bd896d1538dad6236afaf",
+          "docs/surveillance/phase-5.2/symptom.sore_throat.rate.svg": "339c65445092b82410e597320d453cf9fac95dedb393aa2613a6a496f35e6556",
+          "docs/surveillance/phase-5.3/autocorrelation.json": "f7da498ef2145e114a78a73cb68a0c515588ef379231fd336a14f8647af44d95",
+          "docs/surveillance/phase-5.3/charts.html": "03dc78011f259b887bdf047186f7536267b6b062ca3f00707fc7224f94aa79af",
+          "docs/surveillance/phase-5.3/cross-correlation-difference1.svg": "0e08e039593973d3e34307dde2f1a7ae8eca4a25cbeebc8580a2f13337a9a25b",
+          "docs/surveillance/phase-5.3/cross-correlation-raw.svg": "7bb893f3f6433d1f6a658bd4f96b3a3fdffd04ef6f6c571183e8751f0500eb66",
+          "docs/surveillance/phase-5.3/cross-correlation-trailing7.svg": "a47c729a55e267aa7b9e38ed85afdab38e8732a1381f6226edee0399b4e56f4e",
+          "docs/surveillance/phase-5.3/heatmap.svg": "cedc1fb976f23049eb329c9eb1c94d64487b672e09fd0baa35e15a18a0d4ea0b",
+          "docs/surveillance/phase-5.3/interactive.html": "8f20501176f503a820bbd20bad999d0e9dce19bbb394e4355fccb5f085cd379e",
+          "docs/surveillance/phase-5.3/manifest.json": "69baa1cc016764a98fc5efddff88106f911666c757de55e30dacd8683e2acd78",
+          "docs/surveillance/phase-5.3/overlay.svg": "022b0d5325a94fd996af1ccee1b2590673ce8885edd0390a27621a2a5444241b",
+          "docs/surveillance/phase-5.3/pair-counts.svg": "4737d962ddd7b1e31fffe8732b642d3b888d3ab4bb50513684cb8971e7057f33",
+          "docs/surveillance/phase-5.3/phase-5.2-configurations.json": "3c1acfd24036dcc45611b3a7c3a832f61e35175b27bd6fdd173b0942e27b2e7b",
+          "docs/surveillance/phase-5.3/prepared-series.json": "c3c8ee9e6bbaf501296143ea31817fcafeee88ef208f1211dd61a3058d593670",
+          "docs/surveillance/phase-5.3/reconciliation.json": "4962aded1f1d3f6c56033aba74432ceaf25d03b4ce744a41e277cdec8352cfb5",
+          "docs/surveillance/phase-5.3/report.md": "f278b930052767d666b23888d3d8dfabf104828add10db583f683b1127c456f1",
+          "docs/surveillance/phase-5.3/reporting-delays.svg": "319a1e2061899acbef3e7cfbfcf5c72107ff5a1fbd03f7a0ea8a33987c0908f1",
+          "docs/surveillance/phase-5.3/reporting-evidence.json": "3f9527a0899c7b5395e053ea10c4230c7db784baf82c425efb2dbb16611a2076",
+          "docs/surveillance/phase-5.3/results.json": "b20f408c30ceae5896c2124a6897bfb47858c436d4f143ebe3cd5c2d5b3330fd",
+          "docs/surveillance/phase-5.3/source-measures.json": "fbb9840b0bd72a6c7ac27aae9b43476aba6f49e7f2cfc9d5f2c4eab148e7d4d9",
+          "docs/surveillance/phase-5.4/charts.html": "18d336a877671eded270060b331d4da2432cb6d2037c7e90d1722f118336a9c0",
+          "docs/surveillance/phase-5.4/evaluation-gradual--cusum_w28_k05_h4.svg": "f66fd5c22a6fbb7880f725823af851e8a169150d656a095e7176d1c1f1edccc6",
+          "docs/surveillance/phase-5.4/evaluation-gradual--cusum_w28_k05_h5.svg": "4e35f6ecba50f6aa25c86c79cbf7726ac01ff0ae8cecf6e079cb3b6bb4b0aa38",
+          "docs/surveillance/phase-5.4/evaluation-gradual--ewma_w28_l02.svg": "7c1068a18240b95674b7d559b1b0cfab765f3405816f64207ea90eae6825a384",
+          "docs/surveillance/phase-5.4/evaluation-gradual--ewma_w28_l04.svg": "9516ff47a461b83aa768c32b68891bea243b683d0347d1341bd77c21f6bb9e2d",
+          "docs/surveillance/phase-5.4/evaluation-gradual--z_w14_h2.svg": "75aaa2b8db8053d751a44f478aab47705b18a3da89260c31b0c394f5cba1c9ed",
+          "docs/surveillance/phase-5.4/evaluation-gradual--z_w14_h3.svg": "0ac7777f656f4665f9d2c9fd43985e5f099fd148d1cc448f78e011054ecd08c6",
+          "docs/surveillance/phase-5.4/evaluation-gradual--z_w28_h2.svg": "c00539b65307ccbf6d9c623df32b7dd2956b00292a5c93fd58202b658825fc88",
+          "docs/surveillance/phase-5.4/evaluation-gradual--z_w28_h3.svg": "c2b7ef087ee178b371527f95fc2a86f1bb0fc4b0ce8f60a16dfc28a7184db9bc",
+          "docs/surveillance/phase-5.4/evaluation-level_shift--cusum_w28_k05_h4.svg": "ef99e294919431e4982164bf22b5a5156fbb3b16f0fe017e98e721f034e4a19e",
+          "docs/surveillance/phase-5.4/evaluation-level_shift--cusum_w28_k05_h5.svg": "4ae754b991e11730052600014ec37c50793ecd398e1cb274fd6b6e5cbed98b6f",
+          "docs/surveillance/phase-5.4/evaluation-level_shift--ewma_w28_l02.svg": "5ac50ac35eb70f2a526ea60dea87552bed5d2d853999b6299ff8db366171025f",
+          "docs/surveillance/phase-5.4/evaluation-level_shift--ewma_w28_l04.svg": "13e40b72da08e9f57fc25fa7126c96a034864cccaa450d8781abec23e4339ec7",
+          "docs/surveillance/phase-5.4/evaluation-level_shift--z_w14_h2.svg": "e84fb59dc374ca6a7f81ddc7c842cf687bf4ca66f0ec4c4f6be750d9e721c300",
+          "docs/surveillance/phase-5.4/evaluation-level_shift--z_w14_h3.svg": "f056e0ccd1eb8a4a093082ac8a7496e1d7d89ce298d4259d25e6ddfb5ece00cb",
+          "docs/surveillance/phase-5.4/evaluation-level_shift--z_w28_h2.svg": "0577202b8c4508b7480a17574abd46f9756df811fa9f914bb0d4167ab3ff33e7",
+          "docs/surveillance/phase-5.4/evaluation-level_shift--z_w28_h3.svg": "816477016a93ef20a93b4ea770defe1660ed587bc54be0bd1a583ab2a3aa6cbb",
+          "docs/surveillance/phase-5.4/evaluation-low_count--cusum_w28_k05_h4.svg": "e9c2d968700329bebc774d9f61bf6437a35bcfa474554bf13283bd5769066fc4",
+          "docs/surveillance/phase-5.4/evaluation-low_count--cusum_w28_k05_h5.svg": "7b60e78912a95f90302d2e34d3007ed90e6f5239dbea81a1728f4823df4aac1c",
+          "docs/surveillance/phase-5.4/evaluation-low_count--ewma_w28_l02.svg": "8cf5ace8bbcd8d1e67a5d81b384e57402515e24c64c7c89bb8a0121e0058cc5f",
+          "docs/surveillance/phase-5.4/evaluation-low_count--ewma_w28_l04.svg": "f338f57671193b4a583d8b767ff72bc3b82c90ecf4f551761e29f0431f0d3355",
+          "docs/surveillance/phase-5.4/evaluation-low_count--z_w14_h2.svg": "4f0ee595c8ef33998491d50966f001b1d09cc2279a8010df7bd71f6a7ce444cb",
+          "docs/surveillance/phase-5.4/evaluation-low_count--z_w14_h3.svg": "8a6a18403962d6f801f68e7f03bf068a66d16ff94ecdc97374dabb7cd2768064",
+          "docs/surveillance/phase-5.4/evaluation-low_count--z_w28_h2.svg": "5a1d98139ac62d141a3a9c549ae5b885c68572715e14e5abff3e9d08ee67fa84",
+          "docs/surveillance/phase-5.4/evaluation-low_count--z_w28_h3.svg": "e2b517c357eed46a1c25857b850ba0417d0e80995d56cdfb38ede9bc3cf30cd3",
+          "docs/surveillance/phase-5.4/evaluation-missing_period--cusum_w28_k05_h4.svg": "07af6c18472dfde2b3424b2bd25869cf34b1caf0dd4407a25b4640ef8b9db76e",
+          "docs/surveillance/phase-5.4/evaluation-missing_period--cusum_w28_k05_h5.svg": "e54a938356d2da4b7074674c854198bf327cd4e7ddd23fdaac3e0107531ff6f7",
+          "docs/surveillance/phase-5.4/evaluation-missing_period--ewma_w28_l02.svg": "0925db6a857726c2d1dd866919d05894b397e89653d5538cd48cce0820fee727",
+          "docs/surveillance/phase-5.4/evaluation-missing_period--ewma_w28_l04.svg": "b013ba8ca6e24ee0d8e027ca15963bfa274da1e478b4047afbc9099a5507c42b",
+          "docs/surveillance/phase-5.4/evaluation-missing_period--z_w14_h2.svg": "f8f42d97a775f3365a7f2232c410574bd3203e06c1895b147955fef1c1cc2b5e",
+          "docs/surveillance/phase-5.4/evaluation-missing_period--z_w14_h3.svg": "2dd4e20e32d1feb947d3608fbcf8b67bb0edcb4ca70ab3a21f8fa468a59775b8",
+          "docs/surveillance/phase-5.4/evaluation-missing_period--z_w28_h2.svg": "9f1d86f71ba05e4a8c5bed43e9c0527d36ca34b7a23a5430051436055815c8ef",
+          "docs/surveillance/phase-5.4/evaluation-missing_period--z_w28_h3.svg": "5b389857a01f22b94b26ac08a79e13caa27fcbb2243a40ad508a7764b79b8833",
+          "docs/surveillance/phase-5.4/evaluation-normal--cusum_w28_k05_h4.svg": "e4fec94ebd3f7f15fff807236223cc40343496851af7e80a0a26643672473c3b",
+          "docs/surveillance/phase-5.4/evaluation-normal--cusum_w28_k05_h5.svg": "a6cf2c6c532fcea67d14895b34d69a1d7484d63e2be7efa774d43b2f9d318065",
+          "docs/surveillance/phase-5.4/evaluation-normal--ewma_w28_l02.svg": "276255479a6ba41778b58b674a01fd54ab74c3d97c2a840b8b26492afa6a71a5",
+          "docs/surveillance/phase-5.4/evaluation-normal--ewma_w28_l04.svg": "6191d34db2a40593a8f30947cd00032f7ad9bd27b840063c4a5d4a240c400c8f",
+          "docs/surveillance/phase-5.4/evaluation-normal--z_w14_h2.svg": "d3c23d833ee085cba4fc93fe74b1eb58633632af8ad6229189ff1093d4d19a87",
+          "docs/surveillance/phase-5.4/evaluation-normal--z_w14_h3.svg": "6a826014c3305882ab65e13edd654a1d5cfcca91e4db0ad2a49bb7cf01bc173c",
+          "docs/surveillance/phase-5.4/evaluation-normal--z_w28_h2.svg": "227290f24016a10ba116b77015b7cb6b2d600801782fe2aefe827fde3397ef5f",
+          "docs/surveillance/phase-5.4/evaluation-normal--z_w28_h3.svg": "9a5e75e69b274157a56e128c0e9d45606a02d61d11fb3b825208961464f942bb",
+          "docs/surveillance/phase-5.4/evaluation-partial_coverage--cusum_w28_k05_h4.svg": "68ca3f4fab9975cd663802899029956c33a23315288f60fbe16f974423d95093",
+          "docs/surveillance/phase-5.4/evaluation-partial_coverage--cusum_w28_k05_h5.svg": "c5c7bf17cd53a258bbf3a2e8139bb0a9dd929781be439335c47db01d30ee2426",
+          "docs/surveillance/phase-5.4/evaluation-partial_coverage--ewma_w28_l02.svg": "5d424f75222354de6d8c4ca49e859d0aacc00de24d10c7da80435aa5f5acf68b",
+          "docs/surveillance/phase-5.4/evaluation-partial_coverage--ewma_w28_l04.svg": "b1eab2578cca1bb4982f49a56ce2a4d91822436ad0aac0fb12f49ef6750541f4",
+          "docs/surveillance/phase-5.4/evaluation-partial_coverage--z_w14_h2.svg": "78b20b9aa4dd7785870e6b657c0babcd4a87e5d921404926fb4a6c0b9f34c4df",
+          "docs/surveillance/phase-5.4/evaluation-partial_coverage--z_w14_h3.svg": "a73d4bdb30cdccb4e9b3a0322fcf504375442c0784d87be6f2f65aebf7caf2f3",
+          "docs/surveillance/phase-5.4/evaluation-partial_coverage--z_w28_h2.svg": "a37e1e43a32f8cd85195b41aab0017c8bbcf44f38b2254acc16ab737afc43194",
+          "docs/surveillance/phase-5.4/evaluation-partial_coverage--z_w28_h3.svg": "e39d0c9d51b96afe1dd631adb876568457604c73be9bea2a361e29b19cd46bd7",
+          "docs/surveillance/phase-5.4/evaluation-persistent_small--cusum_w28_k05_h4.svg": "facc6cfed83568ab9b2069fbfd1a72dd91fc820c68ce406aa1810cada4beb342",
+          "docs/surveillance/phase-5.4/evaluation-persistent_small--cusum_w28_k05_h5.svg": "1fb1b4ef0353774f995d85f31a475a1f65172f679296cfa83619631c931c4857",
+          "docs/surveillance/phase-5.4/evaluation-persistent_small--ewma_w28_l02.svg": "1308c3e6276157a7783679fa639c73f2d894d347b4a19796f6fb741d66e6b9b9",
+          "docs/surveillance/phase-5.4/evaluation-persistent_small--ewma_w28_l04.svg": "b671236014bba5ee77339e983b5ee64a09ba9275d4cc3d8e43404b723e2c7df1",
+          "docs/surveillance/phase-5.4/evaluation-persistent_small--z_w14_h2.svg": "0c0c29a819efcaa7477df4454a8817d1f640b77e91bd4a33d7bd1df8f67e0851",
+          "docs/surveillance/phase-5.4/evaluation-persistent_small--z_w14_h3.svg": "aa04dbd909ef859ab395229f462f26b4d0560206c8a839ebaf0db5d397c44f5a",
+          "docs/surveillance/phase-5.4/evaluation-persistent_small--z_w28_h2.svg": "e037ade0a597ed2cbee40159e9500272d252912ed04ed2f8b5b9ad72a35336de",
+          "docs/surveillance/phase-5.4/evaluation-persistent_small--z_w28_h3.svg": "9af771d16330708cd1a769a6dd165ef28aa450e6049ebbb9df516ad6694554c6",
+          "docs/surveillance/phase-5.4/evaluation-spike--cusum_w28_k05_h4.svg": "8e1c3ab2ffe220170eb2983cc5734e81da97b18dc7bc8a21515c2db8890cef92",
+          "docs/surveillance/phase-5.4/evaluation-spike--cusum_w28_k05_h5.svg": "c375f11209bec929381d35fc30d5971b5eee9da44a5fc9134db9c68091964def",
+          "docs/surveillance/phase-5.4/evaluation-spike--ewma_w28_l02.svg": "cb4f84869fbd47574f783f95cada1130596fdbc483f931c7ada9f12ccd391d4d",
+          "docs/surveillance/phase-5.4/evaluation-spike--ewma_w28_l04.svg": "56281556ffba37386b8780a405e279cfec6f665063de12def41792899baa1b08",
+          "docs/surveillance/phase-5.4/evaluation-spike--z_w14_h2.svg": "f454bc5fa3bb51339dea77029f0fc211ebd26b7620b74598052299dfe0941c62",
+          "docs/surveillance/phase-5.4/evaluation-spike--z_w14_h3.svg": "2d0af4668e5d0217bd4795e9a1f989614782a87e2aeb53daede09ebad14d9962",
+          "docs/surveillance/phase-5.4/evaluation-spike--z_w28_h2.svg": "80c50c42f925663dae0c62fa0ea2106e2f2a8274fac6975abc11d494b3fa0302",
+          "docs/surveillance/phase-5.4/evaluation-spike--z_w28_h3.svg": "f5555d732bdf7eee0f175ed9f7508c87eaf861794a048ae8001381921eed323c",
+          "docs/surveillance/phase-5.4/evaluation-volume_change--cusum_w28_k05_h4.svg": "ed564323407869fd5c3db7bec4b84ec30d75f582e43c4936473c86a037833d1c",
+          "docs/surveillance/phase-5.4/evaluation-volume_change--cusum_w28_k05_h5.svg": "bfc3579078ed1b4dad4762d1bebfe27b287a7d62d1eb253cbb7b10e47b4aeb19",
+          "docs/surveillance/phase-5.4/evaluation-volume_change--ewma_w28_l02.svg": "c4d424a6b5271975b214724d9c73da089e7f46b534a1094a653b023e65b27793",
+          "docs/surveillance/phase-5.4/evaluation-volume_change--ewma_w28_l04.svg": "0710b0b7135f22a7bdca834d19d3897dd67596009131bc6ddaf4dbb17aa5dd62",
+          "docs/surveillance/phase-5.4/evaluation-volume_change--z_w14_h2.svg": "b1a6d9c5ad750ac5864119e938f2bbb96b693b8d61d0e7ed720fc11f4a786c62",
+          "docs/surveillance/phase-5.4/evaluation-volume_change--z_w14_h3.svg": "7c173bb5957f234a280a9a72cf01e10b9fc6620939530fce0cf8e85a7fbf9ddb",
+          "docs/surveillance/phase-5.4/evaluation-volume_change--z_w28_h2.svg": "c16b733a906bffabbf938e6f1968bba884a65553ace63d38aaa3037d5a0ddbf9",
+          "docs/surveillance/phase-5.4/evaluation-volume_change--z_w28_h3.svg": "a91ec3f82adc3059f0dd8c6914423b9ba8d41bdf89048de18289622614194bda",
+          "docs/surveillance/phase-5.4/evaluation-weekday--cusum_w28_k05_h4.svg": "58ad41ec0dcce99249c6c15a6a5b48f79762c06ba18c09dde1c3de1803db979e",
+          "docs/surveillance/phase-5.4/evaluation-weekday--cusum_w28_k05_h5.svg": "b2d0860ed9bb0275f85c8a59cb9506368248a832b090eaa18ecbece3d8868e37",
+          "docs/surveillance/phase-5.4/evaluation-weekday--ewma_w28_l02.svg": "0999d32569c6a7fb4b81512f5a8bfee62395b577c3ec4166b620cf458252b2d7",
+          "docs/surveillance/phase-5.4/evaluation-weekday--ewma_w28_l04.svg": "c963dedddc3ecc06dda1ead85e16c46c7a6dc3520b358f99e291de7be804e302",
+          "docs/surveillance/phase-5.4/evaluation-weekday--z_w14_h2.svg": "80e988fe44a674a61a1e318b20f724aac95d3c01d3580e0481779341b80c20c6",
+          "docs/surveillance/phase-5.4/evaluation-weekday--z_w14_h3.svg": "3bda42ca4ffd61f67e5cfac1768e7382291f6028c59fbad094204e50347fe50d",
+          "docs/surveillance/phase-5.4/evaluation-weekday--z_w28_h2.svg": "c7f413ae44a77621a48d37a2854dfb59c9ee6a8ed88188c7db93fb4dffd2f8fe",
+          "docs/surveillance/phase-5.4/evaluation-weekday--z_w28_h3.svg": "2d40506e279af11fe56a791527dac1c3cae4124d8eaf3dc7ee692c61ad2cdff0",
+          "docs/surveillance/phase-5.4/evaluation-zero_variance--cusum_w28_k05_h4.svg": "fa66562a7301dc374417288ba9c20148438e2baed321177b6dcc740ec6b1603a",
+          "docs/surveillance/phase-5.4/evaluation-zero_variance--cusum_w28_k05_h5.svg": "16ed050778af50e5f2363320708c97964468ff08d52c517f0b9c1e2790bbeb23",
+          "docs/surveillance/phase-5.4/evaluation-zero_variance--ewma_w28_l02.svg": "db8ca7b884b2822cb91eb544302ec4082af034e08016604b7faa3891e743594a",
+          "docs/surveillance/phase-5.4/evaluation-zero_variance--ewma_w28_l04.svg": "22cb7bd3417c85e25b432426b4001075e56332102a19489a7ba75174f3af99bd",
+          "docs/surveillance/phase-5.4/evaluation-zero_variance--z_w14_h2.svg": "ae9edbd39f5c4819ab80f689074899104ecd1df8672b93fa7ee56aebd38df30d",
+          "docs/surveillance/phase-5.4/evaluation-zero_variance--z_w14_h3.svg": "0cd4c1297bb6d2d54b88a13447bbca34fee6652981be7976144186a94a57d4cf",
+          "docs/surveillance/phase-5.4/evaluation-zero_variance--z_w28_h2.svg": "f81416ef10eecf54ccc4cd4f919bbc229826cb4d5aa95f6154c59ac5889810c0",
+          "docs/surveillance/phase-5.4/evaluation-zero_variance--z_w28_h3.svg": "96cae61b68ba81bc6ed63e622f2a5e92eac5fda9b6e2cf831ad27e17769ebf33",
+          "docs/surveillance/phase-5.4/manifest.json": "d75bd29a1ef4c4086c93c5acd01a0ca3e628ba6add5559534ae726bedfdcbe4c",
+          "docs/surveillance/phase-5.4/previous-research-review.json": "449915b3720bd62826dbb5a579698e3898034b40042ba32082adebd873e486c6",
+          "docs/surveillance/phase-5.4/report.md": "22ba49f99e0948e8428ea81e3ec428dfb52a5d2e06615133b446a1e97a285b94",
+          "docs/surveillance/phase-5.4/results.json": "f4e9e90da937963272919bb033836e7536fc222c884f8b635e5d07dcd9fc03c7",
+          "docs/surveillance/phase-5.4/traces.json": "9a88dbd2b02d41e301065b17370c42e1e0198a8a27dcd70c551bebc3e19a82e9"
+        }
+      },
+      "practice": {
+        "file_count": 6,
+        "all_unchanged": true,
+        "sha256_before_and_verified_after": {
+          "backend/handmade.py": "2eb33d111a491e0bc930f25777bb89373edd9a7b8ec5d5de818fcc82f24758b5",
+          "backend/practice2.py": "16f063b488901c2f66ce73c016c513ac6ea6e8df201e0cdb292277dbce76cd91",
+          "backend/practice3.py": "abbcd41f9d0a4fbf57659f4a5abb4974db29bb986375ac94715f0cbad8f6075e",
+          "backend/practice4.py": "766e3a8ec8e1e5c09ce19f6e81d223f205b34471a8710e00ef66ad50131475dd",
+          "backend/practice_history.db": "3719d87fe544baf041bc03f808d9b25e9182644424b8c15d829f131827857451",
+          "backend/practice_storage.py": "13af88d43315ce90eeac3f71b2c97dd155c1c11289a243e799dd2181a5b051db"
+        }
+      },
+      "phase55_existing_work": {
+        "file_count": 17,
+        "all_unchanged": true,
+        "sha256_before_and_verified_after": {
+          "backend/scripts/reconcile_research_lab.py": "417276e8027c2db232fad0aa1c441f97ec4285f1a60c659f89c329b3efc53818",
+          "backend/tests/test_research_lab_api.py": "febdff0b8d3a257b94df3e7dadcc2461c41ad241b91461689278bcb26c8b11d7",
+          "docs/surveillance/phase-5.5-final-independent-review.md": "dd7835a56766d2902b0b14c0ae62c7e0d2e021aeaa5de6068b8cdd84b90b3461",
+          "docs/surveillance/phase-5.5-final-review-evidence.json": "88624d51cd9f6aa419ba02157d70e51d2f393317c297e3ee126f5f9bafd5f4a3",
+          "docs/surveillance/phase-5.5-review.md": "b5e3c2f6f8e77118d31cc476479ad17c063b1e383fb8e51be8ed96a631a106f2",
+          "docs/surveillance/phase-5.5-verification.json": "6e45d3e448637ed3abbe3ef32a04570e974a1d75234940791b2ed5053f54bc8a",
+          "docs/surveillance/phase-5.5/api-examples.json": "4f213e1623c3417cbd965c6d5f431b60377dc39e48f33404bc8b989462d97e4b",
+          "docs/surveillance/phase-5.5/guide.md": "63c56b0bd316fc97b61cedae1cccef9ed77067028736db4a787c0d6d00ea562e",
+          "docs/surveillance/phase-5.5/reconciliation.json": "8ebda4657424b1a2f53a58ce520b6753d1898d388fa93c9832435a7cd065ad4c",
+          "docs/surveillance/phase-5.5/screenshots/desktop-baseline.jpg": "96cc931e684874a8480ab526dda62f05a81960946634bbf8ec19b0c2c896e310",
+          "docs/surveillance/phase-5.5/screenshots/desktop-explorer-chart.jpg": "a11cbf7ede7e9f3d3ab6a46f9f5784814a02105ac938d4c2d435196690b124cd",
+          "docs/surveillance/phase-5.5/screenshots/desktop-explorer.jpg": "25a2835e3f7f93649be88ffe3118b5d4a5f2de80cbffc013fc3e05aa80dfaf36",
+          "docs/surveillance/phase-5.5/screenshots/mobile-320-chart.png": "f47c7a646a0be8b07360ad88ae2658d0a324c6083df648cd8e7bd3d6b8ec31f8",
+          "docs/surveillance/phase-5.5/screenshots/mobile-375-overview.png": "70128d3b2d7a5c1744d4bf8ab17606cacafd9002c424d2704f6eb5cb703f54aa",
+          "docs/surveillance/phase-5.5/screenshots/mobile-375-unavailable.png": "4451436d572c0d61ddd9df6c35cfa4b1d351f9c55ddbe6f6b1087966ef9e138a",
+          "docs/surveillance/phase-5.5/screenshots/tablet-768-overview.jpg": "7b55c898439821dacd3774f30913df607d26ee1c6a74b34e28e0519740f372f1",
+          "docs/surveillance/phase-5.5/screenshots/tablet-768.png": "19cb5e26e54d2116a3fd8f4352204d2bc30c40be1442a8903677ff28aeebb104"
+        }
+      },
+      "configuration_and_dependencies": {
+        "file_count": 8,
+        "all_unchanged": true,
+        "sha256_before_and_verified_after": {
+          "backend/requirements-dev.txt": "40b4744353cad95cd3f409340baf3c860deb104ef7fb121ad1a97f258ea6210a",
+          "backend/requirements-research.txt": "ac71bd4805f257510e65b0b5bb27a557a65d32b6fb3d22b6a82c227bea7d7484",
+          "backend/requirements.txt": "f6914e48139b91ec5e72842b2fc04381e76d553a9c3d649900e739d41131ee8d",
+          "frontend/.env.example": "cfbbb4f7498856d95db2c9255650adfe958233d3f64b993f84730dbb068ffb73",
+          "frontend/.env.local": "038b2c7ffc7ad04adea175627f61ba774128809a43b06c0e5e373f6ac161be6f",
+          "frontend/next.config.mjs": "1b447dc9052ce72c2dbcbfa134065bfc01afdc600dac9e9464226fe7748b2d59",
+          "frontend/package-lock.json": "08412034ecfa8cf3dda8fb1f130b6bd71f5995edc826ebc072c1d157b49f2a09",
+          "frontend/package.json": "69dc72d2b7b81377ff30447a097acfe8a6b2f1499186ee4a3d7bec7d23b0c1b1"
+        }
+      }
+    },
+    "frozen_v4": {
+      "services/symptom_extractor.py": {
+        "expected": "371df74805e82b04620362c859c0d2adccb8c36724f1a4d0a06d6c3985270b1e",
+        "actual": "371df74805e82b04620362c859c0d2adccb8c36724f1a4d0a06d6c3985270b1e",
+        "matches": true
+      },
+      "services/symptom_lexicon.py": {
+        "expected": "66eb1d8d1909fedda863319c00f87c46efef78d71c76cf9ce0ef74e3b4a71216",
+        "actual": "66eb1d8d1909fedda863319c00f87c46efef78d71c76cf9ce0ef74e3b4a71216",
+        "matches": true
+      },
+      "services/nlp/__init__.py": {
+        "expected": "ee443de66e8c1eccd692bbcef5d22f8e4db10c9a9c5b1351d9a01b7cc6342166",
+        "actual": "ee443de66e8c1eccd692bbcef5d22f8e4db10c9a9c5b1351d9a01b7cc6342166",
+        "matches": true
+      },
+      "services/nlp/text.py": {
+        "expected": "1c4a47f97fd853cf1d389805ef2a8eda44ea62870f6f86b67f3dc6a3a8336f5e",
+        "actual": "1c4a47f97fd853cf1d389805ef2a8eda44ea62870f6f86b67f3dc6a3a8336f5e",
+        "matches": true
+      },
+      "services/nlp/status.py": {
+        "expected": "7a0696a0c9e60d88f50f3e2f156fc14b7c9673d32feaef0903528076cddeea03",
+        "actual": "7a0696a0c9e60d88f50f3e2f156fc14b7c9673d32feaef0903528076cddeea03",
+        "matches": true
+      },
+      "services/nlp/context.py": {
+        "expected": "dce64422c83df511ad6aa16e06ea883f95823f46ae9665e5ed37401f3edbb5c8",
+        "actual": "dce64422c83df511ad6aa16e06ea883f95823f46ae9665e5ed37401f3edbb5c8",
+        "matches": true
+      },
+      "services/nlp/measurements.py": {
+        "expected": "8cedd3c95f54f411f43d5b0c5cef455374550ecee268af8a58a889481b42f7d9",
+        "actual": "8cedd3c95f54f411f43d5b0c5cef455374550ecee268af8a58a889481b42f7d9",
+        "matches": true
+      }
+    }
+  },
+  "reproduction": {
+    "surveillance": {
+      "command": "cd backend && ../.venv/bin/python -m research.surveillance --check",
+      "exit_code": 0,
+      "output": "INFO research.surveillance stage=exploratory_surveillance status=start synthetic=true\nINFO research.surveillance stage=exploratory_surveillance status=complete artifacts=15 mode=check\nPASS: 15 deterministic research artifacts; synthetic only, no predictive claims.\n"
+    },
+    "baselines": {
+      "command": "cd backend && ../.venv/bin/python -m research.baselines --check",
+      "exit_code": 0,
+      "output": "PASS: 18 artifacts; mode=check\n"
+    },
+    "leadlag": {
+      "command": "cd backend && ../.venv/bin/python -m research.leadlag --check",
+      "exit_code": 0,
+      "output": "PASS: 18 synthetic lead-lag artifacts; mode=check\n"
+    },
+    "anomalies": {
+      "command": "cd backend && ../.venv/bin/python -m research.anomalies --check",
+      "exit_code": 0,
+      "output": "PASS: 94 controlled-benchmark artifacts; mode=check\n"
+    }
+  },
+  "api_reconciliation": {
+    "http_status": 200,
+    "request_id": "phase56-coverage-reconciliation",
+    "series_id": "visits.patients",
+    "boundary_rows": [
+      {
+        "date": "2026-06-15",
+        "coverage": "complete",
+        "measure": {
+          "value": 0,
+          "observed_count": 0,
+          "coverage": "complete"
+        }
+      },
+      {
+        "date": "2026-07-12",
+        "coverage": "missing",
+        "measure": {
+          "value": null,
+          "observed_count": 0,
+          "coverage": "missing"
+        }
+      },
+      {
+        "date": "2026-08-15",
+        "coverage": "partial",
+        "measure": {
+          "value": null,
+          "observed_count": 2,
+          "coverage": "partial"
+        }
+      }
+    ],
+    "provenance": [
+      {
+        "artifact": "phase-5.1/audit.json",
+        "sha256": "17ff444af25a5d940d4debb1893b31653c4fa72a113420b687ce835ec8fd0941"
+      },
+      {
+        "artifact": "phase-5.1/daily-series.json",
+        "sha256": "2b41ba8fdc789bff92eec6c288a1598f4b81498c093d0726e6cf7fb5c6c82409"
+      },
+      {
+        "artifact": "phase-5.1/descriptive-statistics.json",
+        "sha256": "6cd430e6d5f757c865a0813ae6a423d448ea9d33ee1951ba5d7692020bf9bfbc"
+      }
+    ],
+    "catalog_section_availability": {
+      "explorer": {
+        "status": "available"
+      },
+      "baseline": {
+        "status": "available"
+      },
+      "time-machine": {
+        "status": "available"
+      },
+      "anomaly": {
+        "status": "available"
+      }
+    },
+    "catalog_provenance": [
+      {
+        "artifact": "phase-5.1/audit.json",
+        "sha256": "17ff444af25a5d940d4debb1893b31653c4fa72a113420b687ce835ec8fd0941"
+      },
+      {
+        "artifact": "phase-5.1/daily-series.json",
+        "sha256": "2b41ba8fdc789bff92eec6c288a1598f4b81498c093d0726e6cf7fb5c6c82409"
+      },
+      {
+        "artifact": "phase-5.1/descriptive-statistics.json",
+        "sha256": "6cd430e6d5f757c865a0813ae6a423d448ea9d33ee1951ba5d7692020bf9bfbc"
+      },
+      {
+        "artifact": "phase-5.2/analysis.json",
+        "sha256": "8155b3ccc70cc6eabf11cd1020eefffea70d3ab7ce97dcdceea99dd388a33ea7"
+      },
+      {
+        "artifact": "phase-5.2/comparison.json",
+        "sha256": "3c1acfd24036dcc45611b3a7c3a832f61e35175b27bd6fdd173b0942e27b2e7b"
+      },
+      {
+        "artifact": "phase-5.3/results.json",
+        "sha256": "b20f408c30ceae5896c2124a6897bfb47858c436d4f143ebe3cd5c2d5b3330fd"
+      },
+      {
+        "artifact": "phase-5.3/prepared-series.json",
+        "sha256": "c3c8ee9e6bbaf501296143ea31817fcafeee88ef208f1211dd61a3058d593670"
+      },
+      {
+        "artifact": "phase-5.3/reporting-evidence.json",
+        "sha256": "3f9527a0899c7b5395e053ea10c4230c7db784baf82c425efb2dbb16611a2076"
+      },
+      {
+        "artifact": "phase-5.4/results.json",
+        "sha256": "f4e9e90da937963272919bb033836e7536fc222c884f8b635e5d07dcd9fc03c7"
+      },
+      {
+        "artifact": "phase-5.4/traces.json",
+        "sha256": "9a88dbd2b02d41e301065b17370c42e1e0198a8a27dcd70c551bebc3e19a82e9"
+      },
+      {
+        "artifact": "anomaly-benchmark-v1/manifest.json",
+        "sha256": "cbcdf7a0ff27b83385b987c1970b5c7bc1220d1bc304c7ae16281cd1ea6139ce"
+      },
+      {
+        "artifact": "anomaly-benchmark-v1/observations.json",
+        "sha256": "a890aad33dee3f793c0a3ab5edab8beeee33b75031bb6e06979685ab1ba5a5b4"
+      },
+      {
+        "artifact": "anomaly-benchmark-v1/labels.json",
+        "sha256": "9dd005f835648375269c53b4c3b37f66bcb88cedd1c326783b05eb6e8f57c0b6"
+      },
+      {
+        "artifact": "anomaly-benchmark-v1/configurations.json",
+        "sha256": "c1f5597452f6966fa304860c7874ef7816c1325e17c66ed71cd3f1d2af8538c1"
+      }
+    ],
+    "source_census_preserved": {
+      "explorer_series": 31,
+      "baseline_configurations": 60,
+      "lag_records": 10440,
+      "anomaly_results": 176
+    }
+  },
+  "contrast": {
+    "method": "WCAG sRGB relative luminance; 3:1 graphical-object threshold",
+    "line_before": "#e8833a",
+    "line_after": "#B4501A",
+    "ratios": {
+      "surface": {
+        "old": 2.6678,
+        "new": 5.0317
+      },
+      "cream": {
+        "old": 2.5041,
+        "new": 4.723
+      },
+      "opaque_truth_band": {
+        "old": 2.0096,
+        "new": 3.7903
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "docs/surveillance/phase-5.6/screenshots/desktop-hidden-keyboard.jpg",
+      "sha256": "6d34dc4c78b38288987df52c8c5afb51353cf9488dbb7f77d7c000bbb0b88b8b",
+      "note": "Native browser capture; emulated mobile/tablet rather than physical device."
+    },
+    {
+      "file": "docs/surveillance/phase-5.6/screenshots/desktop-influenza-after.jpg",
+      "sha256": "b586b776c5efac61e73d1193595b14ecb81fe71c650a88c5bcaf51a3db603449",
+      "note": "Native browser capture; emulated mobile/tablet rather than physical device."
+    },
+    {
+      "file": "docs/surveillance/phase-5.6/screenshots/mobile-320-final.jpg",
+      "sha256": "ad5be2a1d0f164f58aad6386634d76ebd41345cceffb1f968b5d107685c6beff",
+      "note": "Native browser capture; emulated mobile/tablet rather than physical device."
+    },
+    {
+      "file": "docs/surveillance/phase-5.6/screenshots/mobile-375-chart-after.png",
+      "sha256": "f98f58625f23357c73e80aa72466062eecbe0fef1ef3d8c003a1482191def4ca",
+      "note": "Transient clipped emulation capture, superseded by mobile-375-final.png; retained honestly, not acceptance evidence."
+    },
+    {
+      "file": "docs/surveillance/phase-5.6/screenshots/mobile-375-final.png",
+      "sha256": "50aea80ff11bad33a33801e4f21931b344fcd9d67f62b806bd71261521bd57fb",
+      "note": "Native browser capture; emulated mobile/tablet rather than physical device."
+    },
+    {
+      "file": "docs/surveillance/phase-5.6/screenshots/mounted-after.jpg",
+      "sha256": "f1a2e11ef9bcdf84201f4ea4d4a397fa55e863bcac5f0986fa4395f21b77f23a",
+      "note": "Native browser capture; emulated mobile/tablet rather than physical device."
+    },
+    {
+      "file": "docs/surveillance/phase-5.6/screenshots/mounted-before.jpg",
+      "sha256": "19075d346efba2e8c5f9d97d25ea50cd5a16367fa7b5be69c2f1b697572038e2",
+      "note": "Native browser capture; emulated mobile/tablet rather than physical device."
+    },
+    {
+      "file": "docs/surveillance/phase-5.6/screenshots/mounted-final.jpg",
+      "sha256": "47b48c655e49b528d1d013ecc931ae9ed6ad3b3e8a51275bfe4e52edeac9453e",
+      "note": "Native browser capture; emulated mobile/tablet rather than physical device."
+    },
+    {
+      "file": "docs/surveillance/phase-5.6/screenshots/tablet-768-final.jpg",
+      "sha256": "b9e5ecdc18133ef15165562ccd53de4afb911c14de29691af731bab777772ba8",
+      "note": "Native browser capture; emulated mobile/tablet rather than physical device."
+    }
+  ],
+  "changed_files": [
+    "backend/repositories/research_lab_repository.py",
+    "backend/schemas/research_lab.py",
+    "backend/services/research_lab_service.py",
+    "frontend/css/research-lab.css",
+    "frontend/components/research/TimeMachine.jsx",
+    "frontend/components/research/ResearchLab.jsx",
+    "frontend/components/research/Shared.jsx",
+    "backend/tests/test_research_lab_hardening.py",
+    "frontend/tests/research-hardening.test.js",
+    "frontend/tests/browser/jsx-loader.cjs",
+    "frontend/tests/browser/build.cjs",
+    "frontend/tests/browser/research-components.jsx",
+    "docs/surveillance/phase-5.6-remediation-plan.md",
+    "docs/surveillance/phase-5.6-review.md",
+    "docs/surveillance/phase-5.6-evidence.json",
+    "docs/surveillance/phase-5.6/screenshots/desktop-hidden-keyboard.jpg",
+    "docs/surveillance/phase-5.6/screenshots/desktop-influenza-after.jpg",
+    "docs/surveillance/phase-5.6/screenshots/mobile-320-final.jpg",
+    "docs/surveillance/phase-5.6/screenshots/mobile-375-chart-after.png",
+    "docs/surveillance/phase-5.6/screenshots/mobile-375-final.png",
+    "docs/surveillance/phase-5.6/screenshots/mounted-after.jpg",
+    "docs/surveillance/phase-5.6/screenshots/mounted-before.jpg",
+    "docs/surveillance/phase-5.6/screenshots/mounted-final.jpg",
+    "docs/surveillance/phase-5.6/screenshots/tablet-768-final.jpg"
+  ],
+  "limitations": [
+    "No screen-reader audit, physical device tests, automated WCAG scanner, forced colors or exhaustive zoom/text-spacing audit.",
+    "Full-period chart remains dense on small screens; exact tables and precomputed smoothing remain available.",
+    "Generic JSON payload typing and integration version alias remain; provenance is the actual returned-byte identity.",
+    "Cache invalidation is process-local and explicit; no hot artifact deployment supported. Replace approved bundles with workers stopped/restarted, not concurrent in-place edits.",
+    "Catalog validates section dependencies at cold load; it does not execute research. Startup parsing cost remains.",
+    "Static review server requires explicit .html URLs for hard loads; production hosting rewrites and CORS are not deployment-verified.",
+    "A transient clipped emulation image and a temporary white initial render were rechecked by refreshing; final screenshots are the acceptance evidence. Favicon 404 and unused preload warnings were observed."
+  ],
+  "dependencies_installed": false,
+  "configuration_files_changed": false,
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "phase6_started": false
+}

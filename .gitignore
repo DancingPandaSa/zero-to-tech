@@ -1,0 +1,27 @@
+# Frontend build output and dependencies
+node_modules/
+.next/
+out/
+dist/
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.venv-research/
+
+# Local environment variables (keep the example)
+.env*
+!.env.example
+
+# System files and logs
+.DS_Store
+*.log
+
+# Test cache
+.pytest_cache/
+
+# Research datasets (downloaded by backend/research/download_data.py, never committed)
+backend/research/data/
+backend/*.db

@@ -1,10 +1,12 @@
+.map-card { display: flex; flex-direction: column; gap: 18px; }
 .map-container {
-    min-height: 300px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #f1f5f9;
-    border: 1px solid #cbd5e1;
-    border-radius: 12px;
-    color: #64748b;
+    min-height: 320px;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background-color: var(--color-cream);
+    background-image: var(--texture-dots);
+    background-size: var(--texture-size);
+    border: var(--border);
+    border-radius: var(--border-radius);
 }

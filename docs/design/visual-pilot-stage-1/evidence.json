@@ -1,0 +1,862 @@
+{
+ "stage": "Visual Pilot Stage 1 (Scientific Minimalism)",
+ "generated": "2026-12-09",
+ "scope": {
+  "in": [
+   "design tokens (--gl-*)",
+   "typography and spacing foundation",
+   "global header and top navigation with Menu button below 900 px",
+   "Virus Tracker page: page header, KPI strip, chart styling, filter controls, empty/error states"
+  ],
+  "out": [
+   "Symptom Watch",
+   "Germ Detective",
+   "Research Lab",
+   "Infection Map",
+   "mascot/emoji file deletion"
+  ]
+ },
+ "files": {
+  "added": [
+   "docs/design/visual-pilot-stage-1/screenshots/after-dashboard-1280.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/after-dashboard-1440.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/after-dashboard-375.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/after-dashboard-390.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/after-dashboard-768.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/after-dashboard-899.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/after-dashboard-901.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/after-detective-390.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/after-focus-date-1280.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/after-index-1440.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/after-map-390.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/after-nav-open-390.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/after-nav-open-899.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/after-research-1440.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/after-state-invalid-1280.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/after-state-no-tests-1280.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/after-surveillance-1440.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/before-dashboard-1440.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/before-dashboard-390.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/before-dashboard-768.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/before-detective-390.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/before-index-1440.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/before-map-390.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/before-research-1440.jpg",
+   "docs/design/visual-pilot-stage-1/screenshots/before-surveillance-1440.jpg",
+   "frontend/components/Icon.jsx",
+   "frontend/components/KpiStrip.jsx",
+   "frontend/components/PageHeader.jsx",
+   "frontend/components/icons.js",
+   "frontend/css/scientific.css",
+   "frontend/lib/chartTheme.js",
+   "frontend/lib/format.js",
+   "frontend/lib/pathogenSummary.js",
+   "frontend/tests/scientific-design.test.js"
+  ],
+  "modified": [
+   "frontend/app/dashboard/page.jsx",
+   "frontend/app/layout.jsx",
+   "frontend/components/BIDashboard.jsx",
+   "frontend/components/Header.jsx",
+   "frontend/components/InfectionTrends.jsx",
+   "frontend/components/Nav.jsx",
+   "frontend/components/PathogenSummary.jsx",
+   "frontend/components/StatePanel.jsx",
+   "frontend/css/bi.css",
+   "frontend/css/header.css",
+   "frontend/css/nav.css",
+   "frontend/css/state-panel.css",
+   "frontend/css/tokens.css",
+   "frontend/data/pageData.js",
+   "frontend/data/siteData.js"
+  ],
+  "removed": []
+ },
+ "existing_uncommitted_work": {
+  "tracked_changes_before": 11,
+  "byte_identical_after": 11,
+  "note": "Every pre-existing uncommitted diff (including Research Lab and backend files) is byte-identical after the pilot. No pilot file had uncommitted changes when the pilot started, so no conflict arose."
+ },
+ "protected_hashes": {
+  "source_and_coverage": {
+   "files": 18,
+   "mismatched": [
+    "frontend/data/pageData.js",
+    "frontend/data/siteData.js"
+   ],
+   "missing": []
+  },
+  "research_code_and_results": {
+   "files": 188,
+   "mismatched": [],
+   "missing": []
+  },
+  "practice": {
+   "files": 6,
+   "mismatched": [],
+   "missing": []
+  },
+  "phase55_existing_work": {
+   "files": 17,
+   "mismatched": [],
+   "missing": []
+  },
+  "configuration_and_dependencies": {
+   "files": 8,
+   "mismatched": [],
+   "missing": []
+  },
+  "frozen_v4": {
+   "files": 7,
+   "mismatched": [],
+   "missing": []
+  },
+  "frozen_manifests": {
+   "files": 2,
+   "mismatched": [],
+   "missing": []
+  }
+ },
+ "protected_hash_note": "source_and_coverage differs only in frontend/data/siteData.js (approved title 'Germ Lab', emoji nav icons replaced by icon ids; routes unchanged) and frontend/data/pageData.js (approved professional wording for the Virus Tracker header). frozen_v4 and frozen_manifests are unchanged.",
+ "tests": {
+  "frontend_npm_test": {
+   "before": {
+    "pass": 51,
+    "fail": 0
+   },
+   "after": {
+    "pass": 62,
+    "fail": 0,
+    "new_file": "frontend/tests/scientific-design.test.js (11 tests)"
+   }
+  },
+  "backend_pytest": {
+   "before": "458 passed, 1 warning",
+   "after": "458 passed, 1 warning in 43.00s"
+  },
+  "mounted_browser_regressions": "PASS: mounted React regressions",
+  "research_reproducibility": [
+   "== research.surveillance",
+   "PASS: 15 deterministic research artifacts; synthetic only, no predictive claims.",
+   "exit 0",
+   "== research.baselines",
+   "PASS: 18 artifacts; mode=check",
+   "exit 0",
+   "== research.leadlag",
+   "PASS: 18 synthetic lead-lag artifacts; mode=check",
+   "exit 0",
+   "== research.anomalies",
+   "PASS: 94 controlled-benchmark artifacts; mode=check",
+   "exit 0"
+  ],
+  "build": "next build: success, 8 static routes",
+  "git_diff_check": "clean"
+ },
+ "data_integrity": {
+  "method": "Before and after static builds, same backend; date ranges set through the real inputs; chart SVG geometry (every path d, circle centre, bar rect, title, axis label), readouts, tooltip text, both daily tables and KPI numbers compared.",
+  "ranges": {
+   "2026-11-01..2026-11-30": {
+    "positivityGeometry": true,
+    "testingGeometry": true,
+    "testSelection": true,
+    "selectedDate": true,
+    "readouts": true,
+    "tooltip": true,
+    "tables": true,
+    "kpiAfter": [
+     "COVID-19 positivity | 1.0% | 1 positive of 98 test result items",
+     "Influenza A+B positivity | 17.2% | 42 positive of 244 test result items",
+     "Period | 30 days | 2026-11-01 to 2026-11-30"
+    ],
+    "kpiBefore": [
+     "COVID-19 | 98 | Total test result items | 2026-11-01 | 2026-11-30 | 1 positive results | 1.0% positivity",
+     "Influenza | 244 | Total test result items | 2026-11-01 | 2026-11-30 | 42 positive results | 17.2% positivity"
+    ],
+    "diffs": []
+   },
+   "2026-06-01..2026-07-20": {
+    "positivityGeometry": true,
+    "testingGeometry": true,
+    "testSelection": true,
+    "selectedDate": true,
+    "readouts": true,
+    "tooltip": true,
+    "tables": true,
+    "kpiAfter": [
+     "COVID-19 positivity | 10.9% | 10 positive of 92 test result items",
+     "Influenza A+B positivity | 3.6% | 6 positive of 166 test result items",
+     "Period | 50 days | 2026-06-01 to 2026-07-20"
+    ],
+    "kpiBefore": [
+     "COVID-19 | 92 | Total test result items | 2026-06-01 | 2026-07-20 | 10 positive results | 10.9% positivity",
+     "Influenza | 166 | Total test result items | 2026-06-01 | 2026-07-20 | 6 positive results | 3.6% positivity"
+    ],
+    "diffs": []
+   },
+   "2026-06-01..2026-11-30": {
+    "positivityGeometry": true,
+    "testingGeometry": true,
+    "testSelection": true,
+    "selectedDate": true,
+    "readouts": true,
+    "tooltip": true,
+    "tables": true,
+    "kpiAfter": [
+     "COVID-19 positivity | 7.7% | 35 positive of 454 test result items",
+     "Influenza A+B positivity | 7.6% | 79 positive of 1,034 test result items",
+     "Period | 183 days | 2026-06-01 to 2026-11-30"
+    ],
+    "kpiBefore": [
+     "COVID-19 | 454 | Total test result items | 2026-06-01 | 2026-11-30 | 35 positive results | 7.7% positivity",
+     "Influenza | 1,034 | Total test result items | 2026-06-01 | 2026-11-30 | 79 positive results | 7.6% positivity"
+    ],
+    "diffs": []
+   }
+  }
+ },
+ "interactions": {
+  "nav": {
+   "901: links inline, Menu button hidden": {
+    "pass": true,
+    "detail": {
+     "toggleShown": false,
+     "expanded": "false",
+     "controls": true,
+     "listShown": true,
+     "focusOnToggle": false,
+     "path": "/dashboard.html",
+     "current": [
+      "Virus Tracker"
+     ]
+    }
+   },
+   "901: current page marked with aria-current": {
+    "pass": true,
+    "detail": [
+     "Virus Tracker"
+    ]
+   },
+   "899: Menu button shown, list collapsed, aria-expanded=false": {
+    "pass": true,
+    "detail": {
+     "toggleShown": true,
+     "expanded": "false",
+     "controls": true,
+     "listShown": false,
+     "focusOnToggle": false,
+     "path": "/dashboard.html",
+     "current": [
+      "Virus Tracker"
+     ]
+    }
+   },
+   "Enter on Menu opens the list (aria-expanded=true)": {
+    "pass": true,
+    "detail": {
+     "toggleShown": true,
+     "expanded": "true",
+     "controls": true,
+     "listShown": true,
+     "focusOnToggle": true,
+     "path": "/dashboard.html",
+     "current": [
+      "Virus Tracker"
+     ]
+    }
+   },
+   "Escape closes and returns focus to the Menu button": {
+    "pass": true,
+    "detail": {
+     "toggleShown": true,
+     "expanded": "false",
+     "controls": true,
+     "listShown": false,
+     "focusOnToggle": true,
+     "path": "/dashboard.html",
+     "current": [
+      "Virus Tracker"
+     ]
+    }
+   },
+   "Click outside closes the list": {
+    "pass": true,
+    "detail": {
+     "toggleShown": true,
+     "expanded": "false",
+     "controls": true,
+     "listShown": false,
+     "focusOnToggle": false,
+     "path": "/dashboard.html",
+     "current": [
+      "Virus Tracker"
+     ]
+    }
+   },
+   "Choosing a link navigates and closes the list": {
+    "pass": true,
+    "detail": {
+     "toggleShown": true,
+     "expanded": "false",
+     "controls": true,
+     "listShown": false,
+     "focusOnToggle": false,
+     "path": "/detective/",
+     "current": [
+      "Germ Detective"
+     ]
+    }
+   },
+   "Germ Detective keeps its cartoon page (no gl-scope)": {
+    "pass": true,
+    "detail": null
+   }
+  },
+  "targets": {
+   "390: interactive controls at least 44 px tall (checkbox/range sit inside larger targets)": {
+    "pass": true,
+    "detail": [
+     {
+      "el": "site-nav__toggle",
+      "h": 44
+     },
+     {
+      "el": "site-nav__link site-nav__link--tracker",
+      "h": 44
+     },
+     {
+      "el": "site-nav__link site-nav__link--detective",
+      "h": 44
+     },
+     {
+      "el": "site-nav__link site-nav__link--map",
+      "h": 44
+     },
+     {
+      "el": "site-nav__link site-nav__link--surveillance",
+      "h": 44
+     },
+     {
+      "el": "site-nav__link site-nav__link--research",
+      "h": 44
+     },
+     {
+      "el": "cartoon-input",
+      "h": 44
+     },
+     {
+      "el": "cartoon-input",
+      "h": 44
+     },
+     {
+      "el": "cartoon-button cartoon-button--primary",
+      "h": 44
+     },
+     {
+      "el": "trend-toggle",
+      "h": 44
+     },
+     {
+      "el": "trend-toggle",
+      "h": 44
+     },
+     {
+      "el": "summary",
+      "h": 44
+     },
+     {
+      "el": "summary",
+      "h": 44
+     }
+    ]
+   }
+  },
+  "keyboard": {
+   "Tab reaches skip link, brand, nav, filters, toggles, chart regions, slider and disclosures": {
+    "pass": true,
+    "detail": [
+     {
+      "tag": "a",
+      "label": "Skip to content",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "a",
+      "label": "Germ Lab home",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "a",
+      "label": "Virus Tracker",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "a",
+      "label": "Germ Detective",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "a",
+      "label": "Infection Map",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "a",
+      "label": "Symptom Watch",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "a",
+      "label": "Research Lab",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "input:date",
+      "label": "Start date",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "input:date",
+      "label": "Start date",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "input:date",
+      "label": "Start date",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "input:date",
+      "label": "Start date",
+      "focusVisible": false,
+      "ringed": true
+     },
+     {
+      "tag": "input:date",
+      "label": "End date",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "input:date",
+      "label": "End date",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "input:date",
+      "label": "End date",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "input:date",
+      "label": "End date",
+      "focusVisible": false,
+      "ringed": true
+     },
+     {
+      "tag": "button:button",
+      "label": "All dates",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "input:checkbox",
+      "label": "COVID-19",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "input:checkbox",
+      "label": "Influenza A+B",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "div",
+      "label": "Positivity rate chart (scrolls sideways on small screens)",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "input:range",
+      "label": "Select a date for positivity rates",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "div",
+      "label": "Daily testing chart (scrolls sideways on small screens)",
+      "focusVisible": true,
+      "ringed": true
+     },
+     {
+      "tag": "summary",
+      "label": "Daily testing data (table)",
+      "focusVisible": true,
+      "ringed": true
+     }
+    ]
+   },
+   "Every focused element shows a 2 px focus indicator": {
+    "pass": true,
+    "detail": []
+   },
+   "Series toggle label draws the ring when its checkbox has keyboard focus": {
+    "pass": true,
+    "detail": {
+     "note": "checked via :has(input:focus-visible); programmatic focus may not set :focus-visible",
+     "outline": "solid"
+    }
+   }
+  },
+  "chart": {
+   "Arrow key on the slider moves the selected date": {
+    "pass": true,
+    "detail": {
+     "r0": "2026-11-30COVID-19 0.00% · 0 positive / 5 testsInfluenza 20.00% · 2 positive / 10 tests",
+     "r1": "2026-11-29COVID-19 0.00% · 0 positive / 4 testsInfluenza 0.00% · 0 positive / 10 tests"
+    }
+   },
+   "Hover over day 11 selects 2026-11-11 (pickDate uses the widened view box)": {
+    "pass": true,
+    "detail": "2026-11-11COVID-19 0.00% · 0 positive / 3 testsInfluenza 16.67% · 1 positive / 6 tests"
+   },
+   "Tooltip and readout show the same date": {
+    "pass": true,
+    "detail": "2026-11-11"
+   },
+   "Hiding COVID-19 removes its line and its end label": {
+    "pass": true,
+    "detail": {
+     "paths": 1,
+     "labels": [
+      "Influenza A+B"
+     ]
+    }
+   },
+   "Hiding both shows the status message and no lines": {
+    "pass": true,
+    "detail": {
+     "status": "Select at least one pathogen to display its trend.",
+     "paths": 0
+    }
+   },
+   "No end labels while both series are hidden": {
+    "pass": true,
+    "detail": 0
+   }
+  },
+  "states": {
+   "Start after end: inline alert, aria-invalid on both dates, empty panel, no figures": {
+    "pass": true,
+    "detail": {
+     "alert": "The start date must not be later than the end date.",
+     "invalid": [
+      "true",
+      "true"
+     ],
+     "panel": "No date range selectedChoose a start date and an end date on or after it.",
+     "role": "status",
+     "kpi": false,
+     "charts": 0
+    }
+   },
+   "Cleared end date: empty panel, no alert, no figures": {
+    "pass": true,
+    "detail": {
+     "alert": false,
+     "panel": "No date range selectedChoose a start date and an end date on or after it.",
+     "kpi": false
+    }
+   },
+   "Day with no tests: KPI shows — and 'No tests in this period', table shows empty state, no line drawn, readout says no tests": {
+    "pass": true,
+    "detail": {
+     "kpi": [
+      "COVID-19 positivity—No tests in this period",
+      "Influenza A+B positivity—No tests in this period",
+      "Period1 day2026-06-03 to 2026-06-03"
+     ],
+     "panel": "No test results in this periodChoose a different date range.",
+     "covidPath": "",
+     "readout": "2026-06-03COVID-19 — (no tests) · 0 positive / 0 testsInfluenza — (no tests) · 0 positive / 0 tests"
+    }
+   }
+  }
+ },
+ "non_pilot_pages": {
+  "method": "Computed styles (24 properties) of every element inside <main> on /, /detective, /map, /surveillance, /research at 1440 and 390, on direct load and after client navigation from the Virus Tracker; animations paused at t=0.",
+  "main_identical_everywhere": true,
+  "footer_identical_everywhere": true,
+  "body_difference": "height only (the approved global header is shorter)",
+  "cases": {
+   "index@1440:direct": {
+    "elements": [
+     146,
+     146
+    ],
+    "mainIdentical": true
+   },
+   "index@1440:afterNavigation": {
+    "elements": [
+     146,
+     146
+    ],
+    "mainIdentical": true
+   },
+   "detective@1440:direct": {
+    "elements": [
+     290,
+     290
+    ],
+    "mainIdentical": true
+   },
+   "detective@1440:afterNavigation": {
+    "elements": [
+     290,
+     290
+    ],
+    "mainIdentical": true
+   },
+   "map@1440:direct": {
+    "elements": [
+     74,
+     74
+    ],
+    "mainIdentical": true
+   },
+   "map@1440:afterNavigation": {
+    "elements": [
+     74,
+     74
+    ],
+    "mainIdentical": true
+   },
+   "surveillance@1440:direct": {
+    "elements": [
+     1231,
+     1231
+    ],
+    "mainIdentical": true
+   },
+   "surveillance@1440:afterNavigation": {
+    "elements": [
+     1231,
+     1231
+    ],
+    "mainIdentical": true
+   },
+   "research@1440:direct": {
+    "elements": [
+     2304,
+     2304
+    ],
+    "mainIdentical": true
+   },
+   "research@1440:afterNavigation": {
+    "elements": [
+     2304,
+     2304
+    ],
+    "mainIdentical": true
+   },
+   "index@390:direct": {
+    "elements": [
+     146,
+     146
+    ],
+    "mainIdentical": true
+   },
+   "index@390:afterNavigation": {
+    "elements": [
+     146,
+     146
+    ],
+    "mainIdentical": true
+   },
+   "detective@390:direct": {
+    "elements": [
+     290,
+     290
+    ],
+    "mainIdentical": true
+   },
+   "detective@390:afterNavigation": {
+    "elements": [
+     290,
+     290
+    ],
+    "mainIdentical": true
+   },
+   "map@390:direct": {
+    "elements": [
+     74,
+     74
+    ],
+    "mainIdentical": true
+   },
+   "map@390:afterNavigation": {
+    "elements": [
+     74,
+     74
+    ],
+    "mainIdentical": true
+   },
+   "surveillance@390:direct": {
+    "elements": [
+     1190,
+     1190
+    ],
+    "mainIdentical": true
+   },
+   "surveillance@390:afterNavigation": {
+    "elements": [
+     1190,
+     1190
+    ],
+    "mainIdentical": true
+   },
+   "research@390:direct": {
+    "elements": [
+     2303,
+     2303
+    ],
+    "mainIdentical": true
+   },
+   "research@390:afterNavigation": {
+    "elements": [
+     2303,
+     2303
+    ],
+    "mainIdentical": true
+   }
+  }
+ },
+ "layout": {
+  "widths": [
+   1440,
+   1280,
+   901,
+   899,
+   768,
+   390,
+   375
+  ],
+  "after": {
+   "dashboard@1440": {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": [],
+    "consoleErrors": []
+   },
+   "dashboard@1280": {
+    "width": 1280,
+    "scrollWidth": 1280,
+    "overflow": [],
+    "consoleErrors": []
+   },
+   "dashboard@901": {
+    "width": 901,
+    "scrollWidth": 901,
+    "overflow": [],
+    "consoleErrors": []
+   },
+   "dashboard@899": {
+    "width": 899,
+    "scrollWidth": 899,
+    "overflow": [],
+    "consoleErrors": []
+   },
+   "dashboard@768": {
+    "width": 768,
+    "scrollWidth": 768,
+    "overflow": [],
+    "consoleErrors": []
+   },
+   "dashboard@390": {
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": [],
+    "consoleErrors": []
+   },
+   "dashboard@375": {
+    "width": 375,
+    "scrollWidth": 375,
+    "overflow": [],
+    "consoleErrors": []
+   },
+   "index@1440": {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": [],
+    "consoleErrors": []
+   },
+   "index@390": {
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": [],
+    "consoleErrors": []
+   },
+   "surveillance@1440": {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": [],
+    "consoleErrors": []
+   },
+   "surveillance@390": {
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": [],
+    "consoleErrors": []
+   },
+   "research@1440": {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": [],
+    "consoleErrors": []
+   },
+   "research@390": {
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": [],
+    "consoleErrors": []
+   },
+   "detective@1440": {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": [],
+    "consoleErrors": []
+   },
+   "detective@390": {
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": [],
+    "consoleErrors": []
+   },
+   "map@1440": {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": [],
+    "consoleErrors": []
+   },
+   "map@390": {
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": [],
+    "consoleErrors": []
+   }
+  },
+  "note": "The 600 px minimum-width charts scroll inside a labelled, focusable region (role=region) on phones, as before; the page itself never scrolls sideways."
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "_about": "Wording Germ Detective must never use (docs/germ-detective/medical-safety.md). Read by frontend/tests/copyRules.test.js and backend/tests/test_copy_rules.py. Patterns are case-insensitive regular expressions. The Chinese patterns were removed with the Chinese interface (v4); they are in git history.",
+  "patterns": [
+    {"id": "percent-chance", "pattern": "\\d+(\\.\\d+)?\\s*%\\s*(chance|probability|likelihood|risk)", "why": "presents a model score as a personal probability"},
+    {"id": "you-have-disease", "pattern": "\\byou (probably |likely |may |might |most likely )?(have|got|caught) (covid|the flu|flu|influenza)", "why": "a diagnosis"},
+    {"id": "recommend-test", "pattern": "\\b(we|i) (recommend|suggest) (that you )?(get |take )?(a |an )?(pcr|antigen|rapid|flu|covid)? ?test", "why": "a clinical recommendation; say 'tests you could discuss with a clinician'"},
+    {"id": "should-test", "pattern": "\\byou should (get|take) (a |an )?(pcr|antigen|rapid|flu|covid)? ?test", "why": "a clinical recommendation"},
+    {"id": "safe-reassurance", "pattern": "\\b(you are|you're|you seem|you look) (safe|fine|okay|ok|healthy|not infected|in the clear)\\b|\\ball clear\\b", "why": "false reassurance"},
+    {"id": "no-emergency", "pattern": "\\bno emergency\\b|\\bnot an emergency\\b|\\bno need to worry\\b|\\bnothing (serious|to worry about)\\b", "why": "the tool cannot rule out an emergency"},
+    {"id": "no-care-needed", "pattern": "\\byou (do not|don't) need (to see )?(a )?(doctor|medical (care|help|advice)|to see a doctor)", "why": "the tool cannot decide that care is unnecessary"},
+    {"id": "low-risk", "pattern": "\\byour risk is (low|minimal|small)\\b|\\b(low|no) risk of (covid|flu|influenza|infection)", "why": "an unvalidated personal risk statement"}
+  ]
+}

@@ -1,0 +1,535 @@
+  [link] Skip to content
+    "Skip to content"
+  [banner]
+    [link] Germ Lab home
+      "Germ Lab"
+    [navigation] Main
+      [list]
+        [listitem · level 1]
+          [link] Virus Tracker
+            "Virus Tracker"
+        [listitem · level 1]
+          [link] Germ Detective
+            "Germ Detective"
+        [listitem · level 1]
+          [link] Infection Map
+            "Infection Map"
+        [listitem · level 1]
+          [link] Symptom Watch
+            "Symptom Watch"
+        [listitem · level 1]
+          [link] Research Lab
+            "Research Lab"
+  [main]
+    [sectionheader]
+        "SYMPTOM WATCH"
+      [heading · level 1] Symptom and laboratory surveillance
+        "Symptom and laboratory surveillance"
+        "Distinct patients with documented symptoms and laboratory-positive specimens in a synthetic surveillance dataset. Counts are not diagnoses or forecasts."
+        "Symptoms by visit date · Laboratory results by specimen collection date · Synthetic data"
+    [region] Page filters
+      [heading · level 2] Page filters
+        "Page filters"
+      "Changes every count"
+        "Follow documented symptoms and laboratory-positive patients. Counts are not diagnoses or forecasts."
+      [form]
+          [Legend]
+            "Date range (inclusive)"
+            "Start date"
+            [Date] Start date
+                  [spinbutton] Year Year
+                    "2026"
+                  "/"
+                  [spinbutton] Month Month
+                    "06"
+                  "/"
+                  [spinbutton] Day Day
+                    "01"
+              [button] Show date picker Show date picker
+            "End date"
+            [Date] End date
+                  [spinbutton] Year Year
+                    "2026"
+                  "/"
+                  [spinbutton] Month Month
+                    "11"
+                  "/"
+                  [spinbutton] Day Day
+                    "30"
+              [button] Show date picker Show date picker
+          [button] All dates
+            "All dates"
+          "Selected day"
+          [Date] Selected day
+                [spinbutton] Year Year
+                  "2026"
+                "/"
+                [spinbutton] Month Month
+                  "11"
+                "/"
+                [spinbutton] Day Day
+                  "30"
+            [button] Show date picker Show date picker
+          "Visit type"
+          [combobox · collapsed] Visit type
+            [MenuListPopup]
+              [option] All visits
+              [option] Outpatient
+              [option] Emergency
+              [option] Inpatient
+        [button] Apply filters
+          "Apply filters"
+    [region] Data coverage information
+      [strong]
+        "Symptom feed"
+        "complete"
+        "Complete synthetic feed (zero encounters is valid)."
+      [strong]
+        "Laboratory feed"
+        "complete"
+        "Simulated independent day-five reconciliation confirms all finalized collected-result items for this date. Untested patients and uncollected orders are not negative specimens."
+        "Asia/Taipei"
+        "· Snapshot"
+        "2026-12-06T00:00:00+08:00"
+        "·"
+        "laboratory-feed-v1"
+    [region] Daily symptom snapshot
+      [heading · level 2] Daily symptom snapshot
+        "Daily symptom snapshot"
+        "2026-11-30"
+        "· Visit date"
+      [DescriptionList] Symptom counts for 2026-11-30
+          [term] Fever
+            "Fever"
+          [definition]
+            "0"
+          [definition]
+            "Unique patients"
+          [definition]
+            "0 vs previous day · no percentage baseline"
+          [term] Cough
+            "Cough"
+          [definition]
+            "1"
+          [definition]
+            "Unique patients"
+          [definition]
+            "+1 vs previous day · no percentage baseline"
+          [term] Sore throat
+            "Sore throat"
+          [definition]
+            "0"
+          [definition]
+            "Unique patients"
+          [definition]
+            "0 vs previous day · no percentage baseline"
+          [term] Runny nose
+            "Runny nose"
+          [definition]
+            "1"
+          [definition]
+            "Unique patients"
+          [definition]
+            "+1 vs previous day · no percentage baseline"
+          [term] Headache
+            "Headache"
+          [definition]
+            "0"
+          [definition]
+            "Unique patients"
+          [definition]
+            "0 vs previous day · no percentage baseline"
+          [term] Fatigue
+            "Fatigue"
+          [definition]
+            "1"
+          [definition]
+            "Unique patients"
+          [definition]
+            "+1 vs previous day · no percentage baseline"
+          [term] Shortness of breath
+            "Shortness of breath"
+          [definition]
+            "0"
+          [definition]
+            "Unique patients"
+          [definition]
+            "0 vs previous day · no percentage baseline"
+          [term] Total symptomatic patients
+            "Total symptomatic patients"
+          [definition]
+            "1"
+          [definition]
+            "Unique patients"
+          [definition]
+            "+1 vs previous day · no percentage baseline"
+          [term] Influenza-like illness (ILI)
+            "Influenza-like illness (ILI)"
+          [definition]
+            "0"
+          [definition]
+            "Unique patients"
+          [definition]
+            "0 vs previous day · no percentage baseline"
+    [region] Daily symptom distribution
+      [heading · level 2] Daily symptom distribution
+        "Daily symptom distribution"
+        "2026-11-30"
+        "· Visit date"
+        "Distinct patients per symptom. A patient can appear in multiple bars; do not add the bars to obtain a patient total."
+      "Cough"
+      [image] Cough: 1 patients
+      [strong]
+        "1"
+      "Runny nose"
+      [image] Runny nose: 1 patients
+      [strong]
+        "1"
+      "Fatigue"
+      [image] Fatigue: 1 patients
+      [strong]
+        "1"
+      "Fever"
+      [image] Fever: 0 patients
+      [strong]
+        "0"
+      "Sore throat"
+      [image] Sore throat: 0 patients
+      [strong]
+        "0"
+      "Headache"
+      [image] Headache: 0 patients
+      [strong]
+        "0"
+      "Shortness of breath"
+      [image] Shortness of breath: 0 patients
+      [strong]
+        "0"
+        [DisclosureTriangle · collapsed] View symptom counts as a table
+          "View symptom counts as a table"
+    [region] Shared trend date-range navigator
+      [heading · level 2] Chart display window
+        "Chart display window"
+      "Charts only"
+        [button · pressed=false] 7D
+          "7D"
+        [button · pressed=false] 14D
+          "14D"
+        [button · pressed=false] 30D
+          "30D"
+        [button · pressed=true] 90D
+          "90D"
+        [button · pressed=false] All
+          "All"
+        "Chart start:"
+        "2026-09-02"
+        [slider] Chart start: 2026-09-02
+        "Chart end:"
+        "2026-11-30"
+        [slider] Chart end: 2026-11-30
+        [button · pressed=false] Daily counts
+          "Daily counts"
+        [button · pressed=true] 7-day average
+          "7-day average"
+        "Drag either range handle or use arrow keys. Both charts share these dates and the hover cursor. Snapshot cards use the selected day above."
+    [region] Symptom trends
+      [heading · level 2] Symptom trends
+        "Symptom trends"
+      "Trailing 7-day average"
+        "Visit date · Distinct patients per symptom, per day."
+      [button · pressed=true] Fever
+        "Fever"
+      [button · pressed=true] Cough
+        "Cough"
+      [button · pressed=true] Sore throat
+        "Sore throat"
+      [button · pressed=false] Runny nose
+        "Runny nose"
+      [button · pressed=false] Headache
+        "Headache"
+      [button · pressed=false] Fatigue
+        "Fatigue"
+      [button · pressed=false] Shortness of breath
+        "Shortness of breath"
+      [region] Symptom trends. Use the shared range navigator to explore dates.
+        [image] Symptom trends. Gaps mean unavailable complete counts. Use the shared date-range navigator or touch a point to read exact values.
+            "0"
+            "1"
+            "2"
+            "3"
+            "4"
+            "09/02"
+            "09/17"
+            "10/02"
+            "10/17"
+            "11/01"
+            "11/16"
+            "11/30"
+          [graphics-symbol] 2026-11-30: Fever, 0.29 patients, 7-day average
+          [graphics-symbol] 2026-11-30: Cough, 0.43 patients, 7-day average
+          [graphics-symbol] 2026-11-30: Sore throat, 0.57 patients, 7-day average
+      [status · live=polite]
+        [strong]
+          "2026-11-30"
+        "Fever"
+        ":"
+        [strong]
+          "0.29"
+        "Cough"
+        ":"
+        [strong]
+          "0.43"
+        "Sore throat"
+        ":"
+        [strong]
+          "0.57"
+        "A patient may appear in several symptom series."
+        "Lines stop at unavailable values."
+        "Averages require seven complete calendar days; observed-only values are not averaged."
+        [DisclosureTriangle · collapsed] View symptom trend data as a table
+          "View"
+          "symptom"
+          "trend data as a table"
+    [region] Laboratory-positive patient trends
+      [heading · level 2] Laboratory-positive patient trends
+        "Laboratory-positive patient trends"
+      "Trailing 7-day average"
+        "Specimen collection date · Latest result revision available at the requested snapshot."
+      [button · pressed=true] COVID-19
+        "COVID-19"
+      [button · pressed=true] Influenza A
+        "Influenza A"
+      [button · pressed=true] Influenza B
+        "Influenza B"
+      [region] Laboratory-positive patient trends. Use the shared range navigator to explore dates.
+        [image] Laboratory-positive patient trends. Gaps mean unavailable complete counts. Use the shared date-range navigator or touch a point to read exact values.
+            "0"
+            "1"
+            "2"
+            "3"
+            "4"
+            "09/02"
+            "09/17"
+            "10/02"
+            "10/17"
+            "11/01"
+            "11/16"
+            "11/30"
+          [graphics-symbol] 2026-11-30: COVID-19, 0.14 patients, 7-day average
+          [graphics-symbol] 2026-11-30: Influenza A, 0.29 patients, 7-day average
+          [graphics-symbol] 2026-11-30: Influenza B, 0.29 patients, 7-day average
+      [status · live=polite]
+        [strong]
+          "2026-11-30"
+        "COVID-19"
+        ":"
+        [strong]
+          "0.14"
+        "Influenza A"
+        ":"
+        [strong]
+          "0.29"
+        "Influenza B"
+        ":"
+        [strong]
+          "0.29"
+        "Positive specimens are not new infections. Hollow markers are observed evidence only, never complete daily totals; they are not connected."
+        "Lines stop at unavailable values."
+        "Averages require seven complete calendar days; observed-only values are not averaged."
+        [DisclosureTriangle · collapsed] View laboratory trend data as a table
+          "View"
+          "laboratory"
+          "trend data as a table"
+    [region] Symptom-to-laboratory outcomes
+      [heading · level 2] Symptom-to-laboratory outcomes
+        "Symptom-to-laboratory outcomes"
+      "This section only"
+      "Linked synthetic cohort"
+        "Follow one explicitly linked index encounter per patient using synthetic symptom and laboratory records."
+      [strong]
+        "Cohort selection:"
+        "2026-06-01"
+        "to"
+        "2026-11-30"
+      "emergency"
+      "·"
+      "Asia/Taipei visit dates"
+        "Uses applied page dates and visit type. Snapshot day and trend navigator are independent."
+      [form]
+          "Index symptom or syndrome"
+          [combobox · collapsed] Index symptom or syndrome
+            [MenuListPopup]
+              [option] Any tracked symptom
+              [option] Fever
+              [option] Cough
+              [option] Sore throat
+              [option] Runny nose
+              [option] Headache
+              [option] Fatigue
+              [option] Shortness of breath
+              [option] Influenza-like illness (ILI)
+          "Historical as_of (timezone required)"
+          [textbox · desc: The cutoff includes evidence available by that instant; include its timezone. Clear to use the page snapshot. Specimens: [index visit, +168 hours), even beyond the selection end. Experimental, not a clinical standard.] Historical as_of (timezone required)
+              "2026-12-06T00:00:00+08:00"
+        "Specimen follow-up"
+        [strong]
+          "7"
+          "days · Experimental"
+        [button] Apply cohort filters
+          "Apply cohort filters"
+        "The cutoff includes evidence available by that instant; include its timezone. Clear to use the page snapshot. Specimens: [index visit, +168 hours), even beyond the selection end. Experimental, not a clinical standard."
+        "Showing"
+        "Any tracked symptom"
+        "· Evidence available as of"
+        [strong]
+          "2026-12-06T00:00:00+08:00"
+      "Index feed:"
+      "incomplete"
+      "Untested: Not established"
+        "No visible laboratory record does not prove that testing did not occur. Untested ascertainment remains unavailable."
+      [DescriptionList] Observed cohort summary
+          [term] Total cohort patients
+            "Total cohort patients"
+          [definition]
+            "221"
+          [definition]
+            "Observed patients"
+          [definition]
+            "Complete count: N/A"
+          [term] Mature cohort patients
+            "Mature cohort patients"
+          [definition]
+            "84"
+          [definition]
+            "Observed patients"
+          [definition]
+            "Complete count: N/A"
+          [term] Incomplete follow-up
+            "Incomplete follow-up"
+          [definition]
+            "137"
+          [definition]
+            "Observed patients"
+          [definition]
+            "Complete count: N/A"
+          [term] All COVID-19 positive patients
+            "All COVID-19 positive patients"
+          [definition]
+            "24"
+          [definition]
+            "Observed patients"
+          [definition]
+            "Complete count: N/A"
+          [term] Influenza A positive patients
+            "Influenza A positive patients"
+          [definition]
+            "27"
+          [definition]
+            "Observed patients"
+          [definition]
+            "Complete count: N/A"
+          [term] Influenza B positive patients
+            "Influenza B positive patients"
+          [definition]
+            "20"
+          [definition]
+            "Observed patients"
+          [definition]
+            "Complete count: N/A"
+          [term] Unknown / unavailable outcomes
+            "Unknown / unavailable outcomes"
+          [definition]
+            "157"
+          [definition]
+            "Observed patients"
+          [definition]
+            "Complete count: N/A"
+        "Observed evidence is labelled; N/A means the complete count is unavailable. Mature follow-up is not a finalized panel. All COVID-19 positives include multiple-target detections and known positives with incomplete follow-up. COVID-19-only is a separate outcome."
+        [DisclosureTriangle · collapsed] Compare pathogen denominators
+          "Compare pathogen denominators"
+        [button · pressed=true] Sankey diagram
+          "Sankey diagram"
+        [button · pressed=false] Horizontal bar chart
+          "Horizontal bar chart"
+        "Observed cohort classifications · All categories come from the API. Unknown and excluded patients remain accounted for. No categories are merged."
+        "Flow width represents observed patients on one shared scale. Focus, hover or tap a node or flow for its exact count. On a small screen, pan the diagram or switch to bars."
+      [region] Cohort Sankey diagram, scroll horizontally to see every column
+          [button · desc: Observed index cohort → Mature / assessable follow-up: 84 observed patients] Observed index cohort → Mature / assessable follow-up: 84 observed patients
+          [button · desc: Observed index cohort → Incomplete follow-up: 137 observed patients] Observed index cohort → Incomplete follow-up: 137 observed patients
+          [button · desc: Mature / assessable follow-up → COVID-19 only: 7 observed patients] Mature / assessable follow-up → COVID-19 only: 7 observed patients
+          [button · desc: Mature / assessable follow-up → Incomplete or indeterminate testing: 14 observed patients] Mature / assessable follow-up → Incomplete or indeterminate testing: 14 observed patients
+          [button · desc: Mature / assessable follow-up → Influenza A only: 7 observed patients] Mature / assessable follow-up → Influenza A only: 7 observed patients
+          [button · desc: Mature / assessable follow-up → Influenza B only: 3 observed patients] Mature / assessable follow-up → Influenza B only: 3 observed patients
+          [button · desc: Mature / assessable follow-up → Multiple pathogens detected: 5 observed patients] Mature / assessable follow-up → Multiple pathogens detected: 5 observed patients
+          [button · desc: Mature / assessable follow-up → Negative for all three targets: 21 observed patients] Mature / assessable follow-up → Negative for all three targets: 21 observed patients
+          [button · desc: Mature / assessable follow-up → Pending only: 7 observed patients] Mature / assessable follow-up → Pending only: 7 observed patients
+          [button · desc: Mature / assessable follow-up → Unknown or unavailable: 20 observed patients] Mature / assessable follow-up → Unknown or unavailable: 20 observed patients
+          [button · desc: Incomplete follow-up → Unknown or unavailable: 137 observed patients] Incomplete follow-up → Unknown or unavailable: 137 observed patients
+          [button · desc: Observed index cohort: 221 observed patients] Observed index cohort: 221 observed patients
+          [button · desc: Mature / assessable follow-up: 84 observed patients] Mature / assessable follow-up: 84 observed patients
+          [button · desc: Incomplete follow-up: 137 observed patients] Incomplete follow-up: 137 observed patients
+          [button · desc: COVID-19 only: 7 observed patients] COVID-19 only: 7 observed patients
+          [button · desc: Influenza A only: 7 observed patients] Influenza A only: 7 observed patients
+          [button · desc: Influenza B only: 3 observed patients] Influenza B only: 3 observed patients
+          [button · desc: Multiple pathogens detected: 5 observed patients] Multiple pathogens detected: 5 observed patients
+          [button · desc: Negative for all three targets: 21 observed patients] Negative for all three targets: 21 observed patients
+          [button · desc: Incomplete or indeterminate testing: 14 observed patients] Incomplete or indeterminate testing: 14 observed patients
+          [button · desc: Pending only: 7 observed patients] Pending only: 7 observed patients
+          [button · desc: Unknown or unavailable: 157 observed patients] Unknown or unavailable: 157 observed patients
+      [status · live=polite]
+        [strong]
+          "Observed index cohort"
+        "221"
+        "observed patients"
+        [DisclosureTriangle · expanded] Outcome color key and unavailable categories
+          "Outcome color key and unavailable categories"
+          [button] COVID-19 only 7 observed
+            "COVID-19 only"
+              "7"
+              "observed"
+          [button] Influenza A only 7 observed
+            "Influenza A only"
+              "7"
+              "observed"
+          [button] Influenza B only 3 observed
+            "Influenza B only"
+              "3"
+              "observed"
+          [button] Multiple pathogens detected 5 observed
+            "Multiple pathogens detected"
+              "5"
+              "observed"
+          [button] Negative for all three targets 21 observed
+            "Negative for all three targets"
+              "21"
+              "observed"
+          [button] Incomplete or indeterminate testing 14 observed
+            "Incomplete or indeterminate testing"
+              "14"
+              "observed"
+          [button] Pending only 7 observed
+            "Pending only"
+              "7"
+              "observed"
+          [button] Untested (ascertainment unavailable) Not established
+            "Untested (ascertainment unavailable)"
+              "Not established"
+          [button] Unknown or unavailable 157 observed
+            "Unknown or unavailable"
+              "157"
+              "observed"
+          [button] Linkage excluded 0 observed
+            "Linkage excluded"
+              "0"
+              "observed"
+        [DisclosureTriangle · collapsed] View all outcome counts and proportions as a table
+          "View all outcome counts and proportions as a table"
+        [DisclosureTriangle · collapsed] View Sankey links as a table
+          "View Sankey links as a table"
+        [DisclosureTriangle · collapsed] Coverage, cohort definitions and limitations
+          "Coverage, cohort definitions and limitations"
+      [DisclosureTriangle · collapsed] Data quality and definitions
+        "Data quality and definitions"
+  [contentinfo]
+      "Personal portfolio project · Synthetic data only · Educational use, not medical advice."
+    [alert · live=assertive]

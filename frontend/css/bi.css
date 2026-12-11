@@ -1,29 +1,98 @@
-.statistics {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+/* Virus Tracker (Visual Pilot Stage 1, Scientific Minimalism). Values come from the --gl-* tokens
+   in css/tokens.css. Every rule is scoped to .bi-dashboard, which only
+   the Virus Tracker renders, so this file cannot restyle another page even though Next.js keeps it
+   loaded after client-side navigation. The shared DateRangeFilter is styled by css/scientific.css
+   (.gl-scope .date-range-filter): both pages that use it are now migrated (Stage 2 removed the old
+   unscoped filter block from this file). */
+
+/* ----- layout ----- */
+
+.bi-dashboard { display: flex; flex-direction: column; gap: var(--gl-space-5); min-width: 0; }
+.bi-dashboard .bi-filter { gap: var(--gl-space-3); }
+.bi-dashboard .bi-section-title { margin: var(--gl-space-3) 0 0; font-size: var(--gl-text-h2); }
+
+/* ----- trend panels ----- */
+
+/* minmax(0, 1fr) + min-width: 0 let the panels shrink below the chart's 600px min-width,
+   so the chart scrolls inside .trend-chart-scroll instead of widening the whole page. */
+.bi-dashboard .infection-trends { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gl-space-5); }
+.bi-dashboard .trend-heading { display: flex; justify-content: space-between; align-items: start; gap: var(--gl-space-3) var(--gl-space-5); flex-wrap: wrap; }
+.bi-dashboard .trend-heading h2 { margin: 0 0 var(--gl-space-1); font-size: var(--gl-text-h2); line-height: 1.25; }
+.bi-dashboard .trend-formula { margin: 0; font-size: var(--gl-text-md); color: var(--gl-color-text-secondary); }
+
+/* Legend + toggles: text stays in text colours; identity lives in the line sample (colour + dash). */
+.bi-dashboard .trend-legend, .bi-dashboard .trend-legend span, .bi-dashboard .trend-selected span { display: inline-flex; align-items: center; gap: var(--gl-space-2); }
+.bi-dashboard .trend-legend { gap: var(--gl-space-4); font-size: var(--gl-text-sm); color: var(--gl-color-text); }
+.bi-dashboard .legend-bar { display: inline-block; width: 12px; height: 12px; background: var(--gl-color-tests); border-top: 2px solid var(--gl-color-input-border); }   /* matches the bar top edge */
+
+.bi-dashboard .trend-toggles { display: flex; gap: var(--gl-space-2); flex-wrap: wrap; margin: 0; padding: 0; border: 0; }
+.bi-dashboard .trend-toggle {
+    display: inline-flex; align-items: center; gap: var(--gl-space-2);
+    min-height: var(--gl-touch-target); padding: 0 var(--gl-space-3);
+    background: var(--gl-color-surface);
+    border: var(--gl-border-control); border-radius: var(--gl-radius-control);
+    font-size: var(--gl-text-md); font-weight: 500; cursor: pointer;
+    transition: background-color var(--gl-motion);
+}
+.bi-dashboard .trend-toggle:has(input:checked) { background: var(--gl-color-accent-tint); border-color: var(--gl-color-accent); }
+.bi-dashboard .trend-toggle:has(input:focus-visible) { outline: var(--gl-focus-ring); outline-offset: 2px; }
+.bi-dashboard .trend-toggles input { width: 18px; height: 18px; margin: 0; accent-color: var(--gl-color-accent); }
+
+.bi-dashboard .trend-chart-scroll { overflow-x: auto; }
+.bi-dashboard .trend-chart { display: block; width: 100%; min-width: 600px; }
+.bi-dashboard .trend-axes { font-size: 14px; fill: var(--gl-color-text-secondary); font-variant-numeric: tabular-nums; }
+.bi-dashboard .trend-axes line { stroke: var(--gl-color-grid); stroke-width: 1; }
+.bi-dashboard .trend-axes .trend-axes__zero { stroke: var(--gl-color-input-border); }
+.bi-dashboard .trend-end-labels { font-size: 14px; font-weight: 600; fill: var(--gl-color-text); }
+.bi-dashboard .trend-tooltip { font-size: 13px; fill: var(--gl-color-text); font-variant-numeric: tabular-nums; }
+.bi-dashboard .trend-test-selection { margin: 0; font-size: var(--gl-text-md); color: var(--gl-color-text-secondary); font-variant-numeric: tabular-nums; }
+
+.bi-dashboard .trend-scrubber {
+    padding: var(--gl-space-3) var(--gl-space-4);
+    background: var(--gl-color-subtle);
+    border-radius: var(--gl-radius-panel);
+    font-size: var(--gl-text-md);
+}
+.bi-dashboard .trend-selected { display: flex; justify-content: space-between; gap: var(--gl-space-2) var(--gl-space-4); flex-wrap: wrap; }
+.bi-dashboard .trend-selected div { display: flex; gap: var(--gl-space-2) var(--gl-space-5); flex-wrap: wrap; }
+.bi-dashboard .trend-selected strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bi-dashboard .trend-selected span { font-variant-numeric: tabular-nums; }
+.bi-dashboard .trend-scrubber input { width: 100%; height: 32px; margin: var(--gl-space-2) 0 0; accent-color: var(--gl-color-accent); cursor: pointer; }   /* taller touch target */
+.bi-dashboard .trend-scrubber p { margin: 0; font-size: var(--gl-text-sm); color: var(--gl-color-text-secondary); }
+.bi-dashboard .trend-footnote { margin: 0; padding-top: var(--gl-space-3); border-top: var(--gl-border); }
+
+/* ----- daily tables ----- */
+
+/* Phones scroll the table sideways inside this box (never the page). The date column stays put,
+   and a soft edge shadow appears only while more columns are hidden: the first two layers move
+   with the content ("local") and cover the shadows ("scroll") at either end. */
+.bi-dashboard .daily-table-container {
+    overflow: auto; max-height: 460px; margin-top: var(--gl-space-3);
+    border: var(--gl-border); border-radius: var(--gl-radius-panel);
+    background:
+        linear-gradient(to right, var(--gl-color-surface) 30%, transparent) left / 40px 100% no-repeat local,
+        linear-gradient(to left, var(--gl-color-surface) 30%, transparent) right / 40px 100% no-repeat local,
+        radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.12), transparent) right / 14px 100% no-repeat scroll,
+        var(--gl-color-surface);
+}
+.bi-dashboard .daily-table { width: 100%; border-collapse: collapse; font-size: var(--gl-text-md); font-variant-numeric: tabular-nums; }
+.bi-dashboard .daily-table caption { text-align: left; padding: var(--gl-space-3); font-size: var(--gl-text-sm); color: var(--gl-color-text-secondary); }
+.bi-dashboard .daily-table th, .bi-dashboard .daily-table td { padding: var(--gl-space-2) var(--gl-space-3); text-align: right; border-bottom: 1px solid var(--gl-color-grid); white-space: nowrap; font-weight: 400; }
+.bi-dashboard .daily-table thead th { position: sticky; top: 0; z-index: 1; background: var(--gl-color-subtle); border-bottom: var(--gl-border-control); font-weight: 600; color: var(--gl-color-text); }
+.bi-dashboard .daily-table tbody tr:hover, .bi-dashboard .daily-table tbody tr:hover th { background: var(--gl-color-accent-tint); }
+.bi-dashboard .daily-table th:first-child { text-align: left; }
+/* The date stays visible while the numbers scroll sideways. */
+.bi-dashboard .daily-table th:first-child { position: sticky; left: 0; box-shadow: inset -1px 0 0 var(--gl-color-divider); }
+.bi-dashboard .daily-table tbody th { background: var(--gl-color-surface); }
+.bi-dashboard .daily-table thead th:first-child { z-index: 2; }
+.bi-dashboard .daily-details .gl-note { margin-top: var(--gl-space-3); }
+/* Phones: tighter cells and wrapping header labels. Below about 430px the five columns still need
+   more room than the screen has, so the box scrolls sideways (measured: docs/germ-detective/responsive-tables.md). */
+@media (max-width: 640px) {
+    .bi-dashboard .daily-table th, .bi-dashboard .daily-table td { padding: var(--gl-space-2); }
+    .bi-dashboard .daily-table thead th { white-space: normal; vertical-align: bottom; }
 }
 
-.stat-card {
-    background-color: #f0f7ff;
-    border: 1px solid #dbeafe;
-    border-radius: 12px;
-    padding: 20px;
-    text-align: center;
-}
-
-.stat-card h3 {
-    margin: 0;
-    color: #334155;
-}
-
-.stat-card .number {
-    font-size: 36px;
-    font-weight: bold;
-    color: #2563eb;
-    font-variant-numeric: tabular-nums;
-}
-
-.stat-card p {
-    margin: 12px 0;
+@media (prefers-reduced-motion: reduce) {
+    .bi-dashboard .trend-toggle { transition: none; }
 }

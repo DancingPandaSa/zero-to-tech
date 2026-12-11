@@ -1,0 +1,291 @@
+/* Scientific Minimalism foundation (Visual Pilot Stage 1).
+
+   Scoping rule: every selector here is either a gl- class or sits under .gl-scope. A page opts in
+   by wrapping its content in .gl-scope (only the Virus Tracker in Stage 1), so pages that have not
+   been migrated keep their cartoon styling even when this file is loaded on every route.
+   Values come from the --gl-* tokens in css/tokens.css. */
+
+/* ----- page base: applies only while a .gl-scope page is shown ----- */
+
+body:has(.gl-scope) {
+    background: var(--gl-color-background);
+    background-image: none;
+    color: var(--gl-color-text);
+}
+body:has(.gl-scope) .site-footer p {
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    font-size: var(--gl-text-xs);
+    font-weight: 400;
+    color: var(--gl-color-text-secondary);
+}
+body:has(.gl-scope) .skip-link {
+    background: var(--gl-color-surface);
+    color: var(--gl-color-accent);
+    border: var(--gl-focus-ring);
+    border-radius: var(--gl-radius-control);
+    font-weight: 600;
+}
+
+/* Series colours. lib/surveillance.js and lib/cohort-outcomes.js colour their marks with the legacy
+   variable names (var(--color-symptom-fever), ...). Re-pointing those names here, inside the scope only,
+   gives migrated pages the approved palette without changing the chart code, while Research Lab and
+   other unmigrated pages keep reading the original values. */
+.gl-scope {
+    --color-covid-line: var(--gl-color-covid);
+    --color-influenza-line: var(--gl-color-influenza-line);
+    --color-influenza-b-line: var(--gl-color-influenza-b-line);
+    --color-symptom-fever: var(--gl-color-symptom-fever);
+    --color-symptom-cough: var(--gl-color-symptom-cough);
+    --color-symptom-throat: var(--gl-color-symptom-throat);
+    --color-symptom-nose: var(--gl-color-symptom-nose);
+    --color-symptom-headache: var(--gl-color-symptom-headache);
+    --color-symptom-fatigue: var(--gl-color-symptom-fatigue);
+    --color-symptom-breath: var(--gl-color-symptom-breath);
+    --color-ink-muted: var(--gl-color-text-secondary);
+    --color-surface: var(--gl-color-surface);
+}
+.gl-scope {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-space-6);
+    font-family: var(--gl-font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--gl-color-text);
+}
+.gl-scope h1, .gl-scope h2 {
+    font-family: var(--gl-font-serif);
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--gl-color-text);
+}
+.gl-scope h3, .gl-scope h4 {
+    font-family: var(--gl-font-sans);
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--gl-color-text);
+}
+.gl-scope :focus-visible {
+    outline: var(--gl-focus-ring);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.gl-icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ----- PageHeader ----- */
+
+.gl-page-header { display: flex; flex-direction: column; gap: 10px; max-width: 760px; padding-top: var(--gl-space-3); }
+.gl-page-header__eyebrow {
+    font-size: var(--gl-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gl-color-accent);
+}
+.gl-page-header h1 { margin: 0; font-size: var(--gl-text-h1); line-height: 1.15; }
+.gl-page-header__dek { font-size: var(--gl-text-lead); line-height: 1.6; color: var(--gl-color-text-secondary); }
+.gl-page-header__meta { font-size: var(--gl-text-sm); color: var(--gl-color-text-secondary); }
+
+/* ----- KpiStrip: one divided strip; 1 px gaps over the divider colour draw the rules,
+   so the dividers stay correct however the grid wraps. ----- */
+
+.gl-kpi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    margin: 0;
+    background: var(--gl-color-surface);
+    border: var(--gl-border);
+    border-radius: var(--gl-radius-panel);
+    overflow: hidden;
+}
+.gl-kpi__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-space-1);
+    position: relative;
+    min-width: 0;
+    padding: var(--gl-space-4) 20px;
+    background: var(--gl-color-surface);
+}
+/* Dividers: each item draws its right and bottom rule into the 1 px grid gap. Rules on the outer edge fall
+   outside the padding box and are clipped, so the strip has clean dividers however many items a row holds,
+   and an incomplete last row shows white space, not filler cells. */
+.gl-kpi__item::after {
+    content: "";
+    position: absolute;
+    inset: 0 -1px -1px 0;
+    border-right: var(--gl-border);
+    border-bottom: var(--gl-border);
+    pointer-events: none;
+}
+.gl-kpi__label { display: flex; align-items: center; gap: var(--gl-space-2); font-size: var(--gl-text-sm); color: var(--gl-color-text-secondary); }
+.gl-kpi__value {
+    margin: 0;
+    font-size: var(--gl-text-kpi);
+    font-weight: 600;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    color: var(--gl-color-text);
+}
+.gl-kpi__detail { margin: 0; font-size: var(--gl-text-sm); color: var(--gl-color-text-secondary); font-variant-numeric: tabular-nums; }
+.gl-swatch { flex: none; overflow: visible; }
+
+/* ----- section headings inside panels (shared cartoon class, restyled in scope) ----- */
+
+.gl-scope .section-heading { align-items: center; gap: var(--gl-space-2) var(--gl-space-3); }
+.gl-scope .section-heading h2 { font-size: var(--gl-text-h2); line-height: 1.25; }
+.gl-scope .section-heading p { margin: 0; font-size: var(--gl-text-sm); font-weight: 400; color: var(--gl-color-text-secondary); }
+
+/* ----- panel, notes, tags ----- */
+
+.gl-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-space-4);
+    min-width: 0;
+    padding: var(--gl-space-5);
+    background: var(--gl-color-surface);
+    border: var(--gl-border);
+    border-radius: var(--gl-radius-panel);
+}
+.gl-meta, .gl-note { font-size: var(--gl-text-sm); line-height: 1.55; color: var(--gl-color-text-secondary); }
+.gl-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 1px 8px;
+    border: var(--gl-border);
+    border-radius: var(--gl-radius-pill);
+    background: var(--gl-color-subtle);
+    font-size: var(--gl-text-xs);
+    font-weight: 600;
+    color: var(--gl-color-text-secondary);
+    white-space: nowrap;
+}
+
+/* ----- shared controls restyled only inside the scope (class names unchanged, so the same
+   components keep their cartoon look on pages that have not been migrated) ----- */
+
+.gl-scope .cartoon-field { gap: var(--gl-space-1); font-size: var(--gl-text-sm); font-weight: 500; color: var(--gl-color-text-secondary); }
+.gl-scope .cartoon-input {
+    min-height: var(--gl-control-height);
+    padding: 0 10px;
+    background: var(--gl-color-surface);
+    color: var(--gl-color-text);
+    border: var(--gl-border-control);
+    border-radius: var(--gl-radius-control);
+    font-size: var(--gl-text-md);
+    font-weight: 400;
+}
+/* Date inputs focus inner segments and a picker button, so the input matches only :focus or
+   :focus-within, never :focus-visible;
+   ring it on any focus (inputs show a ring on click in every browser anyway). */
+.gl-scope .cartoon-input:focus, .gl-scope .cartoon-input:focus-within { outline: var(--gl-focus-ring); outline-offset: 1px; }
+.gl-scope .cartoon-input[aria-invalid="true"] { border-color: var(--gl-color-alert); background: var(--gl-color-alert-tint); }
+.gl-scope .cartoon-button {
+    min-height: var(--gl-control-height);
+    padding: 0 14px;
+    background: var(--gl-color-surface);
+    color: var(--gl-color-text);
+    border: var(--gl-border-control);
+    border-radius: var(--gl-radius-control);
+    box-shadow: none;
+    font-size: var(--gl-text-md);
+    font-weight: 500;
+    transition: background-color var(--gl-motion), border-color var(--gl-motion);
+}
+.gl-scope .cartoon-button:hover { transform: none; box-shadow: none; border-color: var(--gl-color-accent); }
+.gl-scope .cartoon-button:active { transform: none; box-shadow: none; background: var(--gl-color-accent-tint); }
+.gl-scope .cartoon-button[aria-pressed="true"] { background: var(--gl-color-accent-tint); border-color: var(--gl-color-accent); color: var(--gl-color-text); font-weight: 600; }
+.gl-scope .cartoon-button:disabled { opacity: 0.55; cursor: not-allowed; }
+.gl-scope select.cartoon-input { padding-right: var(--gl-space-6); }
+.gl-scope .cartoon-button--primary { background: var(--gl-color-accent); border-color: var(--gl-color-accent); color: var(--gl-color-surface); }
+.gl-scope .cartoon-button--primary:hover { background: var(--gl-color-text); border-color: var(--gl-color-text); }
+
+.gl-scope .date-range-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--gl-space-3) var(--gl-space-4);
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+.gl-scope .date-range-filter legend {
+    float: left;          /* keeps the legend in the flex row flow as a full-width heading */
+    width: 100%;
+    margin-bottom: var(--gl-space-2);
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    font-family: var(--gl-font-sans);
+    font-size: var(--gl-text-md);
+    font-weight: 600;
+    color: var(--gl-color-text);
+}
+.gl-scope .date-range-filter__error { flex-basis: 100%; color: var(--gl-color-alert); font-weight: 600; font-size: var(--gl-text-sm); }
+
+/* Disclosures: native details/summary, flat rule above and below. */
+.gl-scope details > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--gl-space-2);
+    min-height: var(--gl-touch-target);
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gl-color-text);
+    cursor: pointer;
+}
+.gl-scope details > summary:hover { background: none; color: var(--gl-color-accent); }
+/* display: flex drops the native marker, so draw a chevron: right when closed, down when open. */
+.gl-scope details > summary::-webkit-details-marker { display: none; }
+.gl-scope details > summary::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin: 0 4px 0 2px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform var(--gl-motion);
+}
+.gl-scope details[open] > summary::before { transform: rotate(45deg); }
+
+@media (max-width: 599px) {
+    .gl-scope { gap: var(--gl-space-5); }
+    .gl-page-header h1 { font-size: 28px; }
+    .gl-page-header__dek { font-size: var(--gl-text-base); }
+    .gl-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gl-kpi__item:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* no empty cell when the count is odd */
+    .gl-kpi__item { padding: var(--gl-space-3) var(--gl-space-4); }
+    .gl-kpi__value { font-size: 24px; }
+    .gl-panel { padding: var(--gl-space-4); }
+    .gl-scope .cartoon-input, .gl-scope .cartoon-button { min-height: var(--gl-touch-target); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gl-scope .cartoon-button, .gl-scope details > summary::before { transition: none; }
+}

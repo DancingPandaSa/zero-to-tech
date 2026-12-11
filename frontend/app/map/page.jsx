@@ -1,20 +1,14 @@
-
 import PageHeading from "../../components/PageHeading.jsx";
 import InfectionMap from "../../components/InfectionMap.jsx";
-
+import { Covy } from "../../components/Mascots.jsx";
 import { mapData } from "../../data/pageData.js";
 
 export default function MapPage() {
     return (
-        <section id="map-page" className="tab-content active">
-
-            <PageHeading
-                title={mapData.title}
-                subtitle={mapData.subtitle}
-            />
-
+        <div className="page">
+            <PageHeading eyebrow={mapData.eyebrow} title={mapData.title} subtitle={mapData.subtitle}
+                tone="sky" mascots={<Covy size={96} />} />
             <InfectionMap />
-
-        </section>
+        </div>
     );
 }

@@ -1,0 +1,42 @@
+{
+  "synthetic": true,
+  "inputs": {
+    "backend/data/surveillance/encounters.json": "eb25abcfccca011678c7ade3832ffcc915258852a1c7389b91f136d1499e2329",
+    "backend/data/surveillance/laboratory_results.json": "ab3c761037f462d4e07cee522851a47f81475dd85b2a55a50bc5bf905f7c9c56",
+    "backend/data/surveillance/manifest.json": "1df6f06fb0a26f2d56af1010fea86cef09c75f06e3886f3c3f2fc8d722e8680f",
+    "backend/data/surveillance/quality_report.json": "a2076fbdc4682a6cac9dfe8079de046110fa0dde1bc60b3046ffd50c3f82a424",
+    "backend/data/surveillance/symptoms.json": "ed1bf1f106024e3c930abdf3bea855bdc2001802d16564e458df4800221eaa80",
+    "backend/data/surveillance_coverage/v1/laboratory_feed.json": "0d254961cf23161b41d1fed4d2f2adba6d9784b5468e31a801e14ed9521964c1",
+    "backend/data/surveillance_coverage/v1/manifest.json": "efb8f46bea608f7b92a85eb4f14de2c775d66f66116b093e150cb3d857c316ef",
+    "backend/research/baselines/__init__.py": "a42614caa17bc654a4a476db2074616313976ae5ed77cb1c2def80d0c2b51e46",
+    "backend/research/baselines/__main__.py": "1ceaeb5ab39a4df6551f068d085e3dba79a4788a87a2ef1fb773d82ca8322ee5",
+    "backend/research/baselines/figures.py": "c6ebca7bf2501bc61b632b1d75cef1205b794350b443d69dfbe1bb0b08939351",
+    "backend/research/baselines/report.py": "7083aad703ba67531995a3e8128f81979f7be7a978e921a9a3e5888eff57f019",
+    "backend/research/baselines/statistics.py": "066d1739cd4ad18b6864fd3b6f959705bc4e848eda5739f578e558bd4204ec00",
+    "backend/research/surveillance/__init__.py": "6301f9de552a75ca39bb261692b82d0bf9a82c3dea93c01ee95e58a3802def1c",
+    "backend/research/surveillance/__main__.py": "78e0dc5d82a20239107617b4e8b5e8955d857b4e6ab7157108e003eeea3c6332",
+    "backend/research/surveillance/analysis.py": "8430694ed05d9b73d4b940f82b77451af99a83a2b7a3c7864e3b8cd8878b4d7e",
+    "backend/research/surveillance/audit.py": "13956681bd302bf1c13d244f94a7310e00191ca50174bce9493bd8595dcd8c56",
+    "backend/research/surveillance/charts.py": "3503fdf8eb4abc0475379459084dfbf9097c4552c69acb5e734c4a95c6ddeba0",
+    "backend/research/surveillance/report.py": "8cab49e6bc5c5f0ffdaf492b9718d3781630c860aafffe8e9dc58ebe915a500d"
+  },
+  "outputs": {
+    "symptom.fever.patients.svg": "2bd7dcc7846c8511254654cb72858dadd294173e6a2bf4dcd189795aa100ebfd",
+    "symptom.fever.rate.svg": "bea1dcf512c946e60384a381788a7deea1f4abdda1c7d6fc97ab7aa1b8126608",
+    "symptom.cough.patients.svg": "641cf3c9a4f1be59b61cea36b714e76801b3915ce49199da1ea60d385305058f",
+    "symptom.cough.rate.svg": "8f461968643ee263b9f8ec1581ae190bbded4e1250c95bc6e999d97b382ac6d8",
+    "symptom.sore_throat.patients.svg": "6c18bb72859ab2b630f19eb612e163803cc20a4c1f9bd896d1538dad6236afaf",
+    "symptom.sore_throat.rate.svg": "339c65445092b82410e597320d453cf9fac95dedb393aa2613a6a496f35e6556",
+    "symptom.runny_nose.patients.svg": "f6c36e7486712430140daddbf9b640382b78661f1370fac2e73c9509481b7650",
+    "symptom.runny_nose.rate.svg": "71fc88de3d728f8ff5be8a1cf3d912ed925257c789dcc32ba67aeb559d9e969f",
+    "symptom.ili.patients.svg": "a63c20b508cac35128b560b12b3f9601f29ab7baa4bdf148ab87f9f16e0a6ed9",
+    "symptom.ili.rate.svg": "ae11140815e5b2defd91ac83ae8d2d728e4504489335935e02c6c20c9160cbc2",
+    "comparison.svg": "30040d229154ab73deb083ecad42ccfdad448a6c153a0ccd93059675895b14a8",
+    "analysis.json": "8155b3ccc70cc6eabf11cd1020eefffea70d3ab7ce97dcdceea99dd388a33ea7",
+    "comparison.json": "3c1acfd24036dcc45611b3a7c3a832f61e35175b27bd6fdd173b0942e27b2e7b",
+    "reconciliation.json": "4962aded1f1d3f6c56033aba74432ceaf25d03b4ce744a41e277cdec8352cfb5",
+    "source-measures.json": "c564136cf8fc8ef0adddce540f332302576bf81c85c7ebf90babaa767bfa74f9",
+    "report.md": "b9f72b0f9c7cf6e99918840f154789efe6b07dd2f4edf71eb51d369060f1360d",
+    "charts.html": "dc8399169ee056bcc646ec3a32e09559ef2c7b7d6ea5d7d2938df2bac5ca468d"
+  }
+}
