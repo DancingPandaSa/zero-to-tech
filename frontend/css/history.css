@@ -1,0 +1,123 @@
+/* Saved analysis history (history-design.md section 5). Scoped to .gd-history* inside .germ-detective and built
+   only from --gl-* tokens, so no existing rule changes. Shared pieces (.gd-panel, .gd-button, .gd-hint, .gd-error,
+   .gd-actions) come from germ-detective.css. States are text first: tags and statuses are words, never colour alone. */
+
+/* .gd-panel sets display:flex, which would otherwise beat the browser's [hidden] rule. */
+.germ-detective .gd-history[hidden] { display: none; }
+
+/* ----- Save panel ----- */
+
+.germ-detective .gd-history-save h2,
+.germ-detective .gd-history h2 { font-size: var(--gl-text-lead); }
+
+.germ-detective .gd-history-save__option {
+    display: flex;
+    align-items: center;
+    gap: var(--gl-space-2);
+    min-height: var(--gl-touch-target);
+}
+.germ-detective .gd-history-save__option input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex: none;
+    accent-color: var(--gl-color-accent);
+}
+.germ-detective .gd-history-save__option label { cursor: pointer; }
+.germ-detective .gd-history-save__status:empty { display: none; }
+.germ-detective .gd-history-save__status { font-weight: 600; }
+
+/* aria-disabled keeps focus on the button (a real `disabled` would drop it). */
+.germ-detective .gd-button[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+.germ-detective .gd-button--primary[aria-disabled="true"]:hover { background: var(--gl-color-accent); border-color: var(--gl-color-accent); }
+.germ-detective .gd-button:not(.gd-button--primary)[aria-disabled="true"]:hover { background: var(--gl-color-surface); }
+
+/* ----- History section ----- */
+
+.germ-detective .gd-history h2:focus { outline: none; }
+.germ-detective .gd-history h2:focus-visible,
+.germ-detective .gd-history-record h3:focus-visible { outline: var(--gl-focus-ring); outline-offset: 2px; }
+
+.germ-detective .gd-history-list { display: flex; flex-direction: column; }
+.germ-detective .gd-history-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-space-3);
+    padding: var(--gl-space-4) 0;
+    border-top: var(--gl-border);
+    min-width: 0;
+}
+.germ-detective .gd-history-item:last-child { border-bottom: var(--gl-border); }
+
+.germ-detective .gd-history-item__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--gl-space-2) var(--gl-space-3);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.germ-detective .gd-history-item__summary time { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.germ-detective .gd-history-tag {
+    padding: 2px var(--gl-space-2);
+    border: var(--gl-border);
+    border-radius: var(--gl-radius-pill);
+    font-size: var(--gl-text-sm);
+}
+
+.germ-detective .gd-history-confirm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-space-3);
+    padding: var(--gl-space-3) var(--gl-space-4);
+    background: var(--gl-color-alert-tint);
+    border: var(--gl-border);
+    border-left: 4px solid var(--gl-color-alert);
+    border-radius: var(--gl-radius-panel);
+}
+.germ-detective .gd-history-confirm p { font-weight: 600; }
+.germ-detective .gd-history-danger { border-color: var(--gl-color-alert); color: var(--gl-color-alert); }
+
+/* ----- One saved record ----- */
+
+.germ-detective .gd-history-record {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-space-3);
+    padding: var(--gl-space-4);
+    background: var(--gl-color-background);
+    border: var(--gl-border);
+    border-radius: var(--gl-radius-panel);
+    min-width: 0;
+}
+.germ-detective .gd-history-record h3 { font-size: var(--gl-text-md); }
+.germ-detective .gd-history-record h3:focus { outline: none; }
+.germ-detective .gd-history-record h4 { margin: var(--gl-space-2) 0 0; font-size: var(--gl-text-base); }
+
+.germ-detective .gd-history-record__symptoms li,
+.germ-detective .gd-history-record__pair {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--gl-space-1) var(--gl-space-4);
+    padding: var(--gl-space-2) 0;
+    border-bottom: var(--gl-border);
+}
+.germ-detective .gd-history-record__status { font-weight: 600; }
+.germ-detective .gd-history-record__details { margin: 0; }
+.germ-detective .gd-history-record__details dt { color: var(--gl-color-text-secondary); }
+.germ-detective .gd-history-record__details dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+.germ-detective .gd-history-record__text {
+    margin: 0;
+    padding: var(--gl-space-3) var(--gl-space-4);
+    border-left: 4px solid var(--gl-color-divider);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+@media (max-width: 420px) {
+    .germ-detective .gd-history-item .gd-actions .gd-button,
+    .germ-detective .gd-history-confirm .gd-button { flex: 1 1 auto; }
+}
