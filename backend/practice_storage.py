@@ -2,8 +2,9 @@
 import sqlite3
 import json
 from contextlib import closing
+from pathlib import Path
 
-DB_FILE = "practice_history.db"
+DB_FILE = Path(__file__).resolve().parent / "practice_history.db"
 
 
 def get_conn():
@@ -14,9 +15,12 @@ def get_conn():
 
 def init_db():
     with closing(get_conn()) as conn:
+
+        # Create the history table
         conn.execute("""
             CREATE TABLE IF NOT EXISTS history (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
+                session_id TEXT,
                 text TEXT NOT NULL,
                 findings TEXT NOT NULL,
                 labels TEXT NOT NULL,
@@ -26,19 +30,44 @@ def init_db():
                 created_at TEXT NOT NULL
             )
         """)
-                # Create index
+
+        # Check the existing table schema
+        columns = [
+            row["name"]
+            for row in conn.execute(
+                "PRAGMA table_info(history)"
+            )
+        ]
+
+        # Migrate the existing database
+        if "session_id" not in columns:
+            conn.execute("""
+                ALTER TABLE history
+                ADD COLUMN session_id TEXT
+            """)
+
+        # Keep the original index
         conn.execute("""
             CREATE INDEX IF NOT EXISTS idx_history_created
             ON history (created_at DESC, id DESC)
         """)
+
+        # Create a session-based composite index
+        conn.execute("""
+            CREATE INDEX IF NOT EXISTS idx_history_session_created
+            ON history (session_id, created_at DESC, id DESC)
+        """)
+
         conn.commit()
-        conn.close()
 
 
-def save_record(record):
+# MODIFIED: Pass session_id as a separate parameter
+def save_record(session_id, record):
     with closing(get_conn()) as conn:
+
         conn.execute("""
             INSERT INTO history (
+                session_id,
                 text,
                 findings,
                 labels,
@@ -47,8 +76,9 @@ def save_record(record):
                 unsupported_text,
                 created_at
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """, (
+            session_id,  # MODIFIED
             record["text"],
             json.dumps(record["findings"]),
             json.dumps(record["labels"]),
@@ -57,19 +87,23 @@ def save_record(record):
             int(record["unsupported_text"]),
             record["created_at"]
         ))
+
         conn.commit()
 
 
-def get_history(limit=2):
+# Retrieve history for the current session
+def get_history(session_id, limit=2):
     with closing(get_conn()) as conn:
+
         rows = conn.execute("""
             SELECT text, findings, labels,
                    duration_days, measured_temp_c,
                    unsupported_text, created_at
             FROM history
+            WHERE session_id = ?
             ORDER BY created_at DESC, id DESC
             LIMIT ?
-        """, (limit,)).fetchall()
+        """, (session_id, limit)).fetchall()
 
         records = []
 
@@ -77,7 +111,9 @@ def get_history(limit=2):
             record = dict(row)
             record["findings"] = json.loads(record["findings"])
             record["labels"] = json.loads(record["labels"])
-            record["unsupported_text"] = bool(int(record["unsupported_text"]))
+            record["unsupported_text"] = bool(
+                int(record["unsupported_text"])
+            )
             records.append(record)
 
         return records

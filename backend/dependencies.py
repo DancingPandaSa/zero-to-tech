@@ -6,7 +6,9 @@ Tests replace these with app.dependency_overrides.
 import logging
 from functools import lru_cache
 
-from fastapi import Depends
+from collections.abc import Iterator
+
+from fastapi import Depends, Request
 
 from repositories.knowledge_repository import MedicalKnowledge, load_knowledge
 from errors import ApiError
@@ -19,6 +21,10 @@ from schemas.research import CovidpredResearchSummary
 from repositories.surveillance_repository import SurveillanceRepository
 from services.surveillance_service import SurveillanceService
 from services.surveillance_outcomes_service import SurveillanceOutcomesService
+from repositories.history_repository import HistoryRepository
+from services.history_runtime import HistoryRuntime
+from services.history_service import HistoryService
+from services.session_service import SessionService
 
 # Adapters for approved models are registered here. None exist: the covidpred reproduction
 # (Phase 3) failed calibration, so it is shown only as population-level research notes.
@@ -63,3 +69,32 @@ def get_surveillance_outcomes_service(
     service: SurveillanceService = Depends(get_surveillance_service),
 ) -> SurveillanceOutcomesService:
     return SurveillanceOutcomesService(service.repository)
+
+
+# ----- Germ Detective analysis history (design section 7.9) -----
+
+def get_history_runtime(request: Request) -> HistoryRuntime:
+    """The runtime built at start-up; "disabled" if the lifespan did not run (for example in a bare app)."""
+    return getattr(request.app.state, "history", None) or HistoryRuntime("disabled")
+
+
+def get_history_service(request: Request) -> Iterator[HistoryService]:
+    """One database connection per request, closed afterwards. 503 when history is disabled or unavailable,
+    which never affects any other endpoint."""
+    runtime = get_history_runtime(request)
+    if runtime.status == "disabled":
+        raise ApiError(503, "HISTORY_DISABLED", "Analysis history is turned off on this server.")
+    if not runtime.enabled:
+        raise ApiError(503, "HISTORY_UNAVAILABLE", "Analysis history is unavailable right now.")
+    try:
+        connection = runtime.connect()
+    except Exception as error:   # logged by type only; the request gets a stable 503
+        logging.getLogger("germ_lab.history").error("stage=history_connect status=failed error=%s", type(error).__name__)
+        raise ApiError(503, "HISTORY_UNAVAILABLE", "Analysis history is unavailable right now.") from None
+    try:
+        repository = HistoryRepository(connection)
+        yield HistoryService(repository, SessionService(repository, runtime.settings, runtime.secret),
+                             get_analysis_service(), get_knowledge(), runtime.settings, runtime.secret,
+                             runtime.save_limiter, runtime.session_limiter)
+    finally:
+        connection.close()

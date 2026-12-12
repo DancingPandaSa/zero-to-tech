@@ -25,3 +25,18 @@ venv/
 # Research datasets (downloaded by backend/research/download_data.py, never committed)
 backend/research/data/
 backend/*.db
+
+# Germ Detective analysis history (docs/germ-detective/history-design.md, section 7.10): the default
+# location, SQLite databases and their WAL/SHM/journal side files anywhere, and backup folders.
+# config.py only accepts .db, .sqlite or .sqlite3 database paths, so a custom path is covered too.
+# Production paths (GERM_LAB_DB_PATH, GERM_LAB_BACKUP_DIR) belong outside the repository.
+backend/var/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+**/backups/
