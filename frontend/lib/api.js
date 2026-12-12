@@ -19,7 +19,8 @@ function newRequestId() {
 }
 
 // Shared by every endpoint: base URL, JSON, X-Request-ID and error handling.
-async function request(path, { method = "GET", body } = {}) {
+// `credentials` and extra `headers` are used only by the history calls; other calls send exactly what they did before.
+async function request(path, { method = "GET", body, credentials, headers } = {}) {
     if (!API_URL) {
         throw new ApiError("NEXT_PUBLIC_API_URL is not set. Copy frontend/.env.example to .env.local.",
             { code: "CONFIG_MISSING" });
@@ -31,14 +32,15 @@ async function request(path, { method = "GET", body } = {}) {
     try {
         response = await fetch(url, {
             method,
-            headers: { "Content-Type": "application/json", "X-Request-ID": requestId },
-            body: body === undefined ? undefined : JSON.stringify(body)
+            headers: { "Content-Type": "application/json", "X-Request-ID": requestId, ...headers },
+            body: body === undefined ? undefined : JSON.stringify(body),
+            ...(credentials ? { credentials } : {})
         });
     } catch (cause) {
         throw new ApiError("Cannot reach the Germ Lab server.", { code: "NETWORK_ERROR", requestId });
     }
 
-    const payload = await response.json().catch(() => null);
+    const payload = await response.json().catch(() => null);   // null for 204 No Content
     if (!response.ok) {
         const error = payload?.error;
         throw new ApiError(error?.message ?? `Request failed with status ${response.status}.`, {
@@ -129,4 +131,58 @@ export function getResearchLab(section = "catalog", parameters = {}) {
     const path = `/api/research/lab/${section}${query ? `?${query}` : ""}`;
     if (!researchInFlight.has(path)) researchInFlight.set(path, request(path).finally(() => researchInFlight.delete(path)));
     return researchInFlight.get(path);
+}
+
+// ----- Saved analysis history (docs/germ-detective/history-design.md, section 5.4) -----
+// Only these calls send the HttpOnly session cookie (credentials: "include"). The CSRF token lives in memory only:
+// after a reload getHistorySession() fetches it again, because the server can recompute it from the cookie.
+
+let csrfToken = null;
+
+function historyRequest(path, options = {}) {
+    return request(`/api/history${path}`, { ...options, credentials: "include" });
+}
+
+export async function getHistorySession() {
+    const info = await historyRequest("/session");
+    csrfToken = info.csrf_token ?? null;
+    return info;
+}
+
+// Saves and deletions carry the token. CSRF_FAILED (the server key changed, or another tab cleared the history)
+// refreshes it once and retries once; any other error, or a second failure, goes to the caller.
+async function withCsrf(path, options) {
+    const send = () => historyRequest(path, { ...options, headers: csrfToken ? { "X-CSRF-Token": csrfToken } : {} });
+    try {
+        return await send();
+    } catch (error) {
+        if (error.code !== "CSRF_FAILED") throw error;
+        await getHistorySession();
+        return send();
+    }
+}
+
+// body: { analysis, consent: true, save_message, idempotency_key, displayed }. 201 new or 200 repeat.
+export async function saveAnalysis(body) {
+    const saved = await withCsrf("", { method: "POST", body });
+    csrfToken = saved.csrf_token;
+    return saved;
+}
+
+export function listHistory(limit = 20) {
+    return historyRequest(`?limit=${encodeURIComponent(limit)}`);
+}
+
+export function getHistoryRecord(id) {
+    return historyRequest(`/${encodeURIComponent(id)}`);
+}
+
+export function deleteHistoryRecord(id) {
+    return withCsrf(`/${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
+// Deletes every record and ends the session; the server also removes the cookie.
+export async function clearHistory() {
+    await withCsrf("", { method: "DELETE" });
+    csrfToken = null;
 }

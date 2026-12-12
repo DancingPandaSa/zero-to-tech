@@ -27,7 +27,9 @@ function SymptomPicker({ t, answers, onCycle, disabled }) {
     );
 }
 
-export default function SymptomInput({ t, message, answers, busy, canSubmit, onMessage, onCycle, onSubmit }) {
+// onViewHistory / historyOpen are optional: without them (history off) the form is exactly as before.
+export default function SymptomInput({ t, message, answers, busy, canSubmit, onMessage, onCycle, onSubmit,
+    onViewHistory, historyOpen = false }) {
     const inputId = useId();
 
     function handleSubmit(event) {
@@ -54,6 +56,12 @@ export default function SymptomInput({ t, message, answers, busy, canSubmit, onM
             <button type="submit" className="gd-button gd-button--primary" disabled={!canSubmit}>
                 {busy ? t.investigating : t.investigate}
             </button>
+            {onViewHistory && (
+                <button type="button" id="gd-history-toggle" className="gd-button" onClick={onViewHistory}
+                    aria-expanded={historyOpen} aria-controls="gd-history">
+                    {historyOpen ? t.history.hide : t.history.view}
+                </button>
+            )}
         </form>
     );
 }

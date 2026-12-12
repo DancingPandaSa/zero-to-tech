@@ -1,8 +1,9 @@
 # Germ Detective Analysis History: design (Phase 0)
 
-Status: **Phases 0 and 1 approved with conditions; Phase 2 conditionally accepted (2026-12-12). Phase 3 (History API)
-and Phase 3.1 (configuration hardening) implemented, waiting for approval.** Phases 4–6 have not started. The six endpoints exist but history is off unless
-`HISTORY_ENABLED=true`; the frontend does not use them yet, and nothing is deployed. Not production-ready (section 10.3).
+Status: **Phases 0 and 1 approved with conditions; Phase 2 conditionally accepted (2026-12-12). Phases 3 and 3.1
+approved and merged. Phase 4 (frontend) implemented, waiting for approval.** Phases 5–6 have not started. History is
+off unless `HISTORY_ENABLED=true`; with it off, the Germ Detective page is unchanged. Nothing is deployed. Not
+production-ready (section 10.3).
 Date: 2026-12-12. Scope: the official Germ Lab application (`frontend/`, `backend/`).
 The practice files (`backend/practice*.py`, `practice_storage.py`, `practice_history.db`) are references only and stay unchanged.
 
@@ -390,7 +391,7 @@ request, its response or its headers, and it never sets a cookie.
 | Save | idle / saving / saved / error | The button is disabled while saving. "Saved." is announced via `role="status"`. Errors use the existing `StatePanel` with the request ID. |
 | History section | loading | `StatePanel kind="loading"` "Loading your history…" |
 | | empty | `StatePanel kind="empty"` "No saved analyses. Saved analyses appear here for 30 days." |
-| | list | A list, newest first. Each item has a `<time dateTime>` timestamp, the triage level in words, the present symptoms and "Text saved" when applicable. |
+| | list | A list, newest first. Each item has a `<time dateTime>` timestamp, the present symptoms, "Warning signs described" for an emergency-level record, and "Text saved" when applicable. A "none" level is not labelled in the list: shown alone next to every item it would read as reassurance (safety rule S2). The record view says "None recognised. The tool can miss warning signs." |
 | | record open | A read-only view: symptoms with statuses, duration, temperature, triage, model status, versions and the saved text (if any). A new component; `DetectedSymptoms` is not reused because it has correction controls. |
 | | confirm delete | Inline "Delete this analysis?" with **Delete** and **Cancel**. Focus moves to Delete; afterwards focus goes to the next item, or to the heading if the list is empty. |
 | | confirm clear | Inline "Delete all saved analyses and end this history session?" with **Delete all** and **Cancel**. |
@@ -752,7 +753,9 @@ Handling, in three parts:
 If the recomputed result has open follow-up questions, the server returns `409 FOLLOW_UP_PENDING` and stores nothing
 (version 1 saves completed results only). **Open decision for Phase 4:** the frontend lets a user skip the follow-up
 questions and still shows a result. Under this rule such a result cannot be saved. Phase 4 must either hide Save in
-that state (recommended, no backend change) or the rule must be changed with your approval.
+that state (recommended, no backend change) or the rule must be changed with your approval. **Resolved in Phase 4:**
+Save is hidden in that state and a note says "To save this analysis, answer the follow-up questions first: only
+completed analyses can be saved." The backend rule is unchanged.
 
 ---
 
@@ -956,7 +959,20 @@ exact-origin parser for CORS and history (an invalid origin now stops start-up i
 Blank `COOKIE_SAMESITE` and `PUBLIC_ORIGIN` now mean the default, like every other variable. `.gitignore` also covers
 private keys and certificates. Tests: `tests/test_config_env.py`.
 
-### Phase 4: frontend
+### Phase 4: frontend (implemented 2026-12-12, waiting for approval)
+
+*Result:* `lib/api.js` (history calls only send `credentials: "include"`; the CSRF token is kept in memory and
+recovered from `GET /session`; one refresh and retry on `CSRF_FAILED`), `historyState.js` (reducer),
+`HistorySave.jsx`, `HistorySection.jsx`, `HistoryRecord.jsx`, `css/history.css`, and small additions to
+`GermDetective.jsx`, `SymptomInput.jsx` and `copy.js`. Save sends the exact request behind the result on screen
+(`analysedRequest`), never the form's current contents. A late save reply for an earlier result is ignored by its
+idempotency key. The Save button uses `aria-disabled` while saving and after saving, so keyboard focus is not lost.
+`tests/history.test.js`: 30 tests; frontend 103 passed. Browser checks (headless Brave on an isolated build and a
+temporary backend): 40 checks with history enabled (save, reload, second profile, cookie flags, keyboard-only delete
+with focus moves, clear, contrast, no overflow at 1440/768/390/375 px), 5 each with history disabled and unavailable,
+and the skipped-questions note. Computed styles of every element on the other five pages are identical before and
+after at 1440 and 390 px; on Germ Detective with history enabled only the new button's 60 px changes sizes and
+positions, and with history disabled the page is identical.
 
 *Purpose:* `fetch` with credentials, consent design, accessible confirmations, isolation from the redesign.
 
@@ -1032,7 +1048,7 @@ private keys and certificates. Tests: `tests/test_config_env.py`.
 5. **Follow-up questions:** completed results only.
 6. **Proxy or `StaticFiles`:** deferred until after the deployment lessons.
 7. **`GERM_LAB_RELEASE`:** approved and stored with every record.
-8. **Open (Phase 4):** saving a result reached by skipping follow-up questions (section 7.13).
+8. **Skipped follow-up questions (Phase 4):** Save is hidden and a note explains why; backend unchanged (section 7.13).
 
 ### 10.3 Public-deployment blockers
 

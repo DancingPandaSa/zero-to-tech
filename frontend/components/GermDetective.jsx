@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useReducer, useRef, useState } from "react";
-import { analyzeSymptoms, getCovidpredResearch, getPreventionInformation, getTestInformation } from "../lib/api.js";
+import { analyzeSymptoms, clearHistory, deleteHistoryRecord, getCovidpredResearch, getHistoryRecord, getHistorySession,
+    getPreventionInformation, getTestInformation, listHistory, saveAnalysis } from "../lib/api.js";
 import { buildRequest, canInvestigate, correctedAnswer, initialState, reducer } from "./germ-detective/state.js";
 import { TEXT as t } from "./germ-detective/copy.js";
 import SymptomInput from "./germ-detective/SymptomInput.jsx";
@@ -13,7 +14,12 @@ import SafetyNotice from "./germ-detective/SafetyNotice.jsx";
 import { PreventionTips, TestExplorer } from "./germ-detective/KnowledgeSections.jsx";
 import { LoadingPanel, ErrorPanel } from "./germ-detective/StatusPanels.jsx";
 import ResearchNotes from "./germ-detective/ResearchNotes.jsx";
+import HistorySave from "./germ-detective/HistorySave.jsx";
+import HistorySection from "./germ-detective/HistorySection.jsx";
+import { buildSaveRequest, canOfferSave, historyReducer, initialHistoryState, saveBlockedByQuestions }
+    from "./germ-detective/historyState.js";
 import "../css/germ-detective.css";
+import "../css/history.css";
 
 function toErrorInfo(error) {
     return { message: error.message, code: error.code ?? "UNKNOWN", requestId: error.requestId ?? null };
@@ -33,6 +39,62 @@ function useKnowledge(loader) {
     return state;
 }
 
+const newKey = () => crypto.randomUUID();
+
+// Focus targets after history actions (confirmations, deletions, opening a record). One Germ Detective per page.
+const FOCUS_IDS = { heading: "gd-history-heading", toggle: "gd-history-toggle", confirm: "gd-history-confirm",
+    clear: "gd-history-clear", record: "gd-history-record-heading" };
+
+// Saved analysis history: session check on load, then list, record, save and delete actions.
+function useHistory() {
+    const [history, dispatch] = useReducer(historyReducer, undefined, initialHistoryState);
+
+    useEffect(() => {
+        let active = true;
+        getHistorySession()
+            .then((info) => active && dispatch({ type: "SESSION_LOADED", info }))
+            .catch(() => active && dispatch({ type: "SESSION_FAILED" }));
+        return () => { active = false; };
+    }, []);
+
+    useEffect(() => {
+        if (!history.focus) return;
+        const { kind, id } = history.focus;
+        document.getElementById(kind === "item" ? `gd-history-item-${id}` : FOCUS_IDS[kind])?.focus();
+        dispatch({ type: "FOCUS_DONE" });
+    }, [history.focus]);
+
+    const actions = {
+        async loadList() {
+            dispatch({ type: "LIST_START" });
+            try { dispatch({ type: "LIST_SUCCESS", list: await listHistory() }); }
+            catch (error) { dispatch({ type: "LIST_FAILURE", error: toErrorInfo(error) }); }
+        },
+        async open(id) {
+            dispatch({ type: "OPEN_RECORD", id });
+            try { dispatch({ type: "RECORD_SUCCESS", record: await getHistoryRecord(id) }); }
+            catch (error) { dispatch({ type: "RECORD_FAILURE", id, error: toErrorInfo(error) }); }
+        },
+        async remove(id) {
+            dispatch({ type: "DELETE_START" });
+            try { await deleteHistoryRecord(id); dispatch({ type: "DELETE_SUCCESS", id, key: newKey() }); }
+            catch (error) { dispatch({ type: "MUTATION_FAILURE", error: toErrorInfo(error) }); }
+        },
+        async clear() {
+            dispatch({ type: "DELETE_START" });
+            try { await clearHistory(); dispatch({ type: "CLEAR_SUCCESS", key: newKey() }); }
+            catch (error) { dispatch({ type: "MUTATION_FAILURE", error: toErrorInfo(error) }); }
+        },
+        async save(request) {
+            const key = request.idempotency_key;          // replies for an earlier result are ignored by key
+            dispatch({ type: "SAVE_START" });
+            try { dispatch({ type: "SAVE_SUCCESS", key, saved: await saveAnalysis(request) }); }
+            catch (error) { dispatch({ type: "SAVE_FAILURE", key, error: toErrorInfo(error) }); }
+        }
+    };
+    return [history, dispatch, actions];
+}
+
 export default function GermDetective() {
     const [state, dispatch] = useReducer(reducer, undefined, initialState);
     // After a correction: the sentence announced to screen readers (truthy also shows "Update analysis").
@@ -40,15 +102,23 @@ export default function GermDetective() {
     const requestCounter = useRef(0);
     const tests = useKnowledge(getTestInformation);
     const prevention = useKnowledge(getPreventionInformation);
+    const [history, historyDispatch, historyActions] = useHistory();
+    // The exact request behind the result on screen: Save sends this, not the form's current contents.
+    const analysedRequest = useRef(null);
     const { result, phase } = state;
 
     async function investigate() {
         const requestNumber = ++requestCounter.current;
+        const body = buildRequest(state);
         dispatch({ type: "INVESTIGATE" });
         setCorrected(false);
         try {
-            const response = await analyzeSymptoms(buildRequest(state));
-            if (requestNumber === requestCounter.current) dispatch({ type: "SUCCESS", result: response });
+            const response = await analyzeSymptoms(body);
+            if (requestNumber === requestCounter.current) {
+                analysedRequest.current = body;
+                dispatch({ type: "SUCCESS", result: response });
+                historyDispatch({ type: "RESULT_SHOWN", key: newKey() });
+            }
         } catch (error) {
             if (requestNumber === requestCounter.current) dispatch({ type: "FAILURE", error: toErrorInfo(error) });
         }
@@ -58,6 +128,14 @@ export default function GermDetective() {
         requestCounter.current += 1;   // ignore any response still on its way
         setCorrected(false);
         dispatch({ type: "RESET" });
+    }
+
+    const historyOn = history.status === "enabled";
+    const view = { status: history.status, phase, result, corrected };
+
+    function toggleHistory() {
+        if (!history.open) historyActions.loadList();
+        historyDispatch({ type: "TOGGLE_OPEN" });
     }
 
     const announcement = corrected ? corrected : phase === "result" ? t.announceResult(
@@ -76,7 +154,8 @@ export default function GermDetective() {
                 busy={phase === "investigating"} canSubmit={canInvestigate(state)}
                 onMessage={(message) => dispatch({ type: "SET_MESSAGE", message })}
                 onCycle={(id) => dispatch({ type: "CYCLE_CARD", id })}
-                onSubmit={investigate} />
+                onSubmit={investigate}
+                onViewHistory={historyOn ? toggleHistory : undefined} historyOpen={history.open} />
 
             <SafetyNotice t={t} items={result?.limitations ?? t.safetyNotice} />
 
@@ -105,7 +184,26 @@ export default function GermDetective() {
                         <GeneralAdvice t={t} triage={result.triage} />
                     </>
                 )}
+                {canOfferSave(view) && (
+                    <HistorySave t={t} save={history.save} retentionDays={history.retentionDays}
+                        hasText={Boolean(analysedRequest.current?.message)}
+                        onToggleText={() => historyDispatch({ type: "TOGGLE_SAVE_TEXT", key: newKey() })}
+                        onSave={() => historyActions.save(buildSaveRequest({ analysis: analysedRequest.current, result,
+                            key: history.save.key, saveText: history.save.saveText }))}
+                        onReanalyse={investigate} />
+                )}
+                {saveBlockedByQuestions(view) && <p className="gd-hint">{t.history.needsAnswers}</p>}
             </div>
+
+            {historyOn && (
+                <HistorySection t={t} history={history} onRetryList={historyActions.loadList}
+                    onOpen={historyActions.open} onRetryRecord={historyActions.open}
+                    onClose={() => historyDispatch({ type: "CLOSE_RECORD" })}
+                    onAskDelete={(id) => historyDispatch({ type: "ASK_DELETE", id })}
+                    onAskClear={() => historyDispatch({ type: "ASK_CLEAR" })}
+                    onCancel={() => historyDispatch({ type: "CANCEL_CONFIRM" })}
+                    onDelete={historyActions.remove} onClear={historyActions.clear} />
+            )}
 
             <TestExplorer t={t} state={tests} />
             <PreventionTips t={t} state={prevention} />
