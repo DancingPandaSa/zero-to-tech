@@ -1045,7 +1045,18 @@ rule, and the deletion notice in the Save panel and the History section. Tests: 
   * `python -m scripts.restore_history_db <file>` on a copy
   * `PRAGMA integrity_check;`
 
-### Phase 6: deployment rehearsal (with your course; no provider chosen here)
+### Phase 6: deployment rehearsal (rehearsed locally 2026-12-12, waiting for approval)
+
+*Result:* [`history-operations.md`](history-operations.md) is the runbook: what runs, what any reverse proxy must do,
+production variables, first start, routine backups and purges, checks, backup and restore, troubleshooting, and the
+rehearsal record. The rehearsal used macOS's built-in Apache as the reverse proxy (no installation; your course's
+proxy can replace it if it meets the runbook's checklist), one origin over HTTP and over HTTPS with a self-signed
+certificate. Results: records survive a uvicorn restart; deleting the volume folder deletes every history; the backup
+and restore drill replayed a "Delete all" made after the backup, so a copied cookie stayed useless; with history
+behind the proxy, `FORWARDED_ALLOW_IPS` decides whether rate limits see each visitor or only the proxy; zero CORS
+preflights with one origin; `Secure` cookie over HTTPS. No code changed in this phase.
+Finding: section 7.8 says the app warns at start-up when file modes are wider than intended. The code resets the
+database file to `0600` on every start but does not check an existing folder; the runbook adds a weekly manual check.
 
 *Purpose:* see how pages, API and database run together and what "persistent" means.
 
