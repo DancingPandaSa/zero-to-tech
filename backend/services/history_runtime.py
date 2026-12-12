@@ -12,11 +12,11 @@ When history is disabled, no database file is opened or created.
 import asyncio
 import logging
 import sqlite3
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 
-from config import ConfigError, HistorySettings, history_settings
+from config import ConfigError, HistorySettings, history_enabled, history_settings
 from repositories.history_db import HistoryDatabaseError, connect, open_database
 from repositories.history_repository import HistoryRepository
 from services.rate_limit import SlidingWindowLimiter
@@ -59,16 +59,18 @@ class HistoryRuntime:
             logger.error("stage=history_purge status=failed error=%s", type(error).__name__)
 
 
-def start_history(load_settings: Callable[[], HistorySettings] = history_settings) -> HistoryRuntime:
+def start_history(env: Mapping[str, str] | None = None) -> HistoryRuntime:
+    """Start history from the environment (os.environ by default). Never raises: failures become "unavailable"."""
     try:
-        settings = load_settings()
+        # The switch first: when history is off, no other history setting is read, so none can break it.
+        if not history_enabled(env):
+            logger.info("stage=history_init status=disabled")
+            return HistoryRuntime("disabled")
+        settings = history_settings(env)
     except ConfigError as error:
         # The message names the variable and rule, never the value (config.ConfigError).
         logger.error("stage=history_init status=failed error=ConfigError detail=%s", error)
         return HistoryRuntime("unavailable")
-    if not settings.enabled:
-        logger.info("stage=history_init status=disabled")
-        return HistoryRuntime("disabled", settings)
     try:
         secret = resolve_secret(settings)
         open_database(settings.db_path).close()     # create, set WAL, migrate; requests reconnect per request

@@ -1,4 +1,12 @@
-"""Settings read from environment variables."""
+"""Settings read from environment variables.
+
+The application reads only the process environment (os.environ). A .env file is loaded into it by the runner:
+`uvicorn main:app --env-file .env` (python-dotenv, already part of uvicorn[standard]). Variables already set in the
+shell win over the file. See backend/.env.example for every variable, its default and its allowed values.
+
+Empty and missing usually mean the same thing (the default). The one exception is CORS_ORIGINS: missing means the
+local development default, empty means "no cross-origin callers" (same-origin production).
+"""
 
 import os
 import re
@@ -9,13 +17,9 @@ from pathlib import Path
 DEFAULT_CORS_ORIGINS = "http://localhost:3000,http://localhost:3005"
 
 
-def cors_origins() -> list[str]:
-    raw = os.getenv("CORS_ORIGINS", DEFAULT_CORS_ORIGINS)
-    return [origin.strip() for origin in raw.split(",") if origin.strip()]
-
-
 # ----- Germ Detective analysis history (docs/germ-detective/history-design.md, section 8.3) -----
-# Read once at application start-up (main.py lifespan) when HISTORY_ENABLED=true; history is off by default.
+# At start-up (main.py lifespan) only HISTORY_ENABLED is read. The other history settings are read and validated
+# only when it is true, so a mistake in them cannot affect an app that has history turned off.
 
 BACKEND_DIR = Path(__file__).resolve().parent
 _RELEASE_PATTERN = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
@@ -103,18 +107,34 @@ def _origin(value: str, name: str) -> str:
     return origin
 
 
+def cors_origins(env: Mapping[str, str] | None = None) -> list[str]:
+    """Exact origins allowed to call the API from another origin (credentialed CORS).
+
+    Missing → DEFAULT_CORS_ORIGINS; empty → none. Every entry must be an exact origin: a browser never matches
+    "http://localhost:3000/" or "HTTP://LOCALHOST:3000", so those are refused here instead of failing silently.
+    Raises ConfigError, which stops start-up: the CORS middleware is configured when main.py is imported.
+    """
+    env = os.environ if env is None else env
+    return [_origin(item, "CORS_ORIGINS")
+            for item in env.get("CORS_ORIGINS", DEFAULT_CORS_ORIGINS).split(",") if item.strip()]
+
+
+def history_enabled(env: Mapping[str, str] | None = None) -> bool:
+    """Only the history switch; raises ConfigError if it is not a recognised true/false value."""
+    return _flag(os.environ if env is None else env, "HISTORY_ENABLED", default=False)
+
+
 def _session_settings(env: Mapping[str, str]) -> dict:
     secure = _flag(env, "COOKIE_SECURE", default=False)
-    samesite = (env.get("COOKIE_SAMESITE") or "lax").strip().lower()
+    samesite = (env.get("COOKIE_SAMESITE") or "").strip().lower() or "lax"      # blank means the default
     if samesite not in SAMESITE_VALUES:
         raise ConfigError("COOKIE_SAMESITE must be lax, strict or none.")
     if samesite == "none" and not secure:
         raise ConfigError("COOKIE_SAMESITE=none requires COOKIE_SECURE=true.")   # browsers reject it otherwise
-    public_origin = _origin(env.get("PUBLIC_ORIGIN") or "http://localhost:3000", "PUBLIC_ORIGIN")
+    public_origin = _origin((env.get("PUBLIC_ORIGIN") or "").strip() or "http://localhost:3000", "PUBLIC_ORIGIN")
     if secure and not public_origin.startswith("https://"):
         raise ConfigError("PUBLIC_ORIGIN must use https when COOKIE_SECURE=true.")
-    cors = [_origin(item, "CORS_ORIGINS")
-            for item in env.get("CORS_ORIGINS", DEFAULT_CORS_ORIGINS).split(",") if item.strip()]
+    cors = cors_origins(env)                    # the same parser as the CORS middleware, so the two lists agree
     secret = env.get("GERM_LAB_SECRET_KEY")
     secret = secret.strip() if secret and secret.strip() else None
     if secret is not None and not MIN_SECRET_LENGTH <= len(secret) <= 512:
@@ -138,7 +158,7 @@ def history_settings(env: Mapping[str, str] | None = None) -> HistorySettings:
     if release is not None and not _RELEASE_PATTERN.match(release):
         raise ConfigError("GERM_LAB_RELEASE must be 1-64 letters, digits, '.', '_' or '-'.")
     return HistorySettings(
-        enabled=_flag(env, "HISTORY_ENABLED", default=False),
+        enabled=history_enabled(env),
         db_path=_database_path(env),
         backup_dir=_path(env, "GERM_LAB_BACKUP_DIR", BACKEND_DIR / "var" / "backups"),
         session_ttl_days=_integer(env, "SESSION_TTL_DAYS", 30, 1, 365),

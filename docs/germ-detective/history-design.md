@@ -1,7 +1,7 @@
 # Germ Detective Analysis History: design (Phase 0)
 
 Status: **Phases 0 and 1 approved with conditions; Phase 2 conditionally accepted (2026-12-12). Phase 3 (History API)
-implemented, waiting for approval.** Phases 4–6 have not started. The six endpoints exist but history is off unless
+and Phase 3.1 (configuration hardening) implemented, waiting for approval.** Phases 4–6 have not started. The six endpoints exist but history is off unless
 `HISTORY_ENABLED=true`; the frontend does not use them yet, and nothing is deployed. Not production-ready (section 10.3).
 Date: 2026-12-12. Scope: the official Germ Lab application (`frontend/`, `backend/`).
 The practice files (`backend/practice*.py`, `practice_storage.py`, `practice_history.db`) are references only and stay unchanged.
@@ -697,11 +697,16 @@ backend/var/
 
 * The rate limits are kept **in memory only.** IP addresses are never stored in the database or written to logs. This
   fits the single-instance design.
-* The application never reads `X-Forwarded-For` or `X-Real-IP` itself; it uses the connection address
-  (`request.client.host`). A test proves a client cannot escape the limit by sending those headers. Behind the
-  same-origin proxy, uvicorn replaces the address from `X-Forwarded-For` **only** for connections from the addresses in
-  `--forwarded-allow-ips`; that value must name the real proxy and never `*`. Without it, every visitor behind the
-  proxy shares one limit (safe, but strict).
+* The application never reads `X-Forwarded-For` or `X-Real-IP` itself; it uses `request.client.host`. **But uvicorn
+  may rewrite that address before the app sees the request** (corrected in Phase 3.1): its proxy-header handling is
+  on by default and trusts `X-Forwarded-For` from the addresses in `FORWARDED_ALLOW_IPS` (or `--forwarded-allow-ips`),
+  which defaults to `127.0.0.1,::1`. So with the default, a client on the same machine can choose its rate-limit
+  address. The Phase 3 test used TestClient, which skips uvicorn, so it could not see this.
+* The rule, now in `backend/.env.example` and tested in `tests/test_config_env.py`:
+  * local development, or a server reached directly: `FORWARDED_ALLOW_IPS=` (empty) trusts no address, so every
+    client keeps its real one;
+  * behind a reverse proxy: set it to that proxy's address only, so visitors get their own limits; never `*`;
+  * if the proxy is not listed, every visitor behind it shares one limit (safe, but strict).
 * The limiter tracks at most `HISTORY_RATE_LIMIT_MAX_KEYS` addresses (default 10,000). When full, the longest-idle
   address is forgotten. A flood from many addresses can therefore reset the count for older ones; the total-session
   cap still bounds the damage. The limits are per process and reset on restart.
@@ -796,6 +801,7 @@ design). Avoid unrelated domains such as `*.vercel.app` plus `*.onrender.com`: t
 | `COOKIE_SAMESITE` | `lax` | `lax` (`strict` allowed; `none` only with `COOKIE_SECURE=true`, and not recommended) |
 | `HISTORY_SAVES_PER_HOUR` / `HISTORY_NEW_SESSIONS_PER_HOUR` | `30` / `10` per IP | same |
 | `HISTORY_RATE_LIMIT_MAX_KEYS` | `10000` (10–1,000,000) addresses tracked in memory | same |
+| `FORWARDED_ALLOW_IPS` (read by uvicorn) | empty: trust no proxy (missing would trust `127.0.0.1,::1`) | the reverse proxy's address only; never `*` |
 | `PUBLIC_ORIGIN` | `http://localhost:3000` | `https://germlab.example` |
 | `CORS_ORIGINS` | `http://localhost:3000` | `https://germlab.example`, or empty when only same origin is used |
 | `SESSION_TTL_DAYS` / `HISTORY_RETENTION_DAYS` | `30` / `30` | `30` / `30` |
@@ -803,8 +809,14 @@ design). Avoid unrelated domains such as `*.vercel.app` plus `*.onrender.com`: t
 | `HISTORY_MAX_RECORDS_PER_SESSION` / `HISTORY_MAX_SESSIONS` / `HISTORY_MAX_BODY_BYTES` | `100` / `10000` / `16384` | same |
 | `GERM_LAB_RELEASE` | unset | e.g. the git commit (1–64 letters, digits, `.`, `_`, `-`) |
 
-`config.history_settings()` implements and validates every variable above (Phases 1–3); it is read once at start-up,
-and only when `HISTORY_ENABLED=true`. Origins must be exactly
+`config.history_settings()` implements and validates every variable above (Phases 1–3). At start-up only
+`HISTORY_ENABLED` is read first (`config.history_enabled()`); the other history settings are read and validated only
+when it is true, so a mistake in them cannot affect an app with history off (corrected in Phase 3.1). `CORS_ORIGINS`
+is parsed once by `config.cors_origins()` for both the CORS middleware and the history allowlist; an invalid entry
+stops start-up with a `ConfigError` naming the variable. Blank and missing mean the default for every variable except
+`CORS_ORIGINS` (empty means no cross-origin callers) and `FORWARDED_ALLOW_IPS` (empty means trust no proxy). Every
+variable, with its default and allowed values, is in `backend/.env.example`; load it with
+`uvicorn main:app --env-file .env`, where variables already set in the shell win over the file. Origins must be exactly
 `scheme://host[:port]` in lowercase; `HISTORY_ALLOWED_ORIGINS` from the earlier draft is not a separate variable: the
 allowlist is `PUBLIC_ORIGIN` plus `CORS_ORIGINS`, without duplicates. `GERM_LAB_SECRET_KEY` is excluded from the
 settings' printed form, so it cannot reach a log through `repr`. An invalid value raises `ConfigError` naming the variable and the rule, never the value.
@@ -935,6 +947,15 @@ two curl visitors confirmed every endpoint, and its server log contained no toke
   * then repeat it to see the replay;
   * then try a wrong Origin.
 
+### Phase 3.1: configuration hardening (implemented 2026-12-12, waiting for approval)
+
+*Result:* `backend/.env.example` lists every backend variable with its default and allowed values, and a test proves
+its names match `config.py` and its values are the built-in defaults. Three corrections: uvicorn's proxy-header
+default documented and the template trusts no proxy; history settings are not validated while history is off; one
+exact-origin parser for CORS and history (an invalid origin now stops start-up instead of silently never matching).
+Blank `COOKIE_SAMESITE` and `PUBLIC_ORIGIN` now mean the default, like every other variable. `.gitignore` also covers
+private keys and certificates. Tests: `tests/test_config_env.py`.
+
 ### Phase 4: frontend
 
 *Purpose:* `fetch` with credentials, consent design, accessible confirmations, isolation from the redesign.
@@ -1025,7 +1046,7 @@ these has an approved resolution:
 | Encryption at rest and production storage protection | Health-related text is plain text in the file and backups (section 7.1) |
 | Analyze endpoint review | Its validation, rate limits and logging were reviewed only for history (section 7.12) |
 | Physical erasure expectations | Snapshots and storage media are outside the app's control; the privacy text must match section 7.5 |
-| Production proxy and rate-limit configuration | `--forwarded-allow-ips` must name the real proxy; limits are in memory, per process and reset on restart; the access log of the proxy and uvicorn records request paths (record ids) and addresses, and needs its own retention rule |
+| Production proxy and rate-limit configuration | `FORWARDED_ALLOW_IPS` (or `--forwarded-allow-ips`) must name the real proxy, never `*`; limits are in memory, per process and reset on restart; the access log of the proxy and uvicorn records request paths (record ids) and addresses, and needs its own retention rule |
 
 ---
 
