@@ -29,6 +29,24 @@ test("history starts as checking and shows controls only when the server says en
     assert.equal(run([{ type: "SESSION_FAILED" }]).status, "unavailable");
 });
 
+test("the deletion window comes from the server and is absent when the server does not state it", () => {
+    assert.equal(initialHistoryState().deletionDays, null);
+    assert.equal(run([{ type: "SESSION_LOADED", info: { status: "enabled", retention_days: 30, deletion_days: 8 } }])
+        .deletionDays, 8);
+    assert.equal(run([enabled]).deletionDays, null);
+    assert.equal(run([{ type: "SESSION_LOADED", info: { status: "disabled", deletion_days: null } }]).deletionDays, null);
+});
+
+// Phase 5: the privacy text must match history-design.md section 7.5: hidden at once, removed from the service's
+// own storage (backups included) within the stated days, outside copies named as not covered, no erasure promise.
+test("the deletion notice promises only what section 7.5 guarantees", () => {
+    const notice = TEXT.history.deletionNotice(8);
+    assert.match(notice, /disappear from your history at once/);
+    assert.match(notice, /removed from this service's storage, including its backups, within 8 days/);
+    assert.match(notice, /Copies outside the service, such as hosting snapshots, are not covered/);
+    assert.doesNotMatch(notice, /permanent|erase|wipe|secure|forever|guarantee|cannot be recovered/i);
+});
+
 test("Save is offered only for an enabled, completed and uncorrected result", () => {
     const base = { status: "enabled", phase: "result", result: result(), corrected: false };
     assert.equal(canOfferSave(base), true);

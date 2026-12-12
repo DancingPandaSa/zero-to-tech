@@ -143,7 +143,7 @@ def test_history_is_disabled_by_default_and_opens_no_database(configure, db_path
     with running(configure, HISTORY_ENABLED=None) as client:
         assert client.get("/api/history/session").json() == {
             "status": "disabled", "active": False, "csrf_token": None, "retention_days": None,
-            "session_expires_at": None, "record_count": 0, "max_records": None}
+            "deletion_days": None, "session_expires_at": None, "record_count": 0, "max_records": None}
         assert client.get("/api/history").status_code == 503
         assert client.get("/api/history").json()["error"]["code"] == "HISTORY_DISABLED"
         analysis, displayed = completed_analysis(client)
@@ -506,6 +506,33 @@ def test_using_history_renews_the_cookie_with_the_same_attributes(saved):
     assert renewed.value == created.value
     for attribute in ("path", "httponly", "samesite", "max-age", "secure"):
         assert renewed[attribute] == created[attribute], attribute
+
+
+def test_a_new_save_re_sends_the_cookie_so_the_browser_keeps_it_as_long_as_the_record(saved):
+    """Phase 5: the server extends the session to the new record's expiry; the browser's Max-Age must follow,
+    even within the hour in which ordinary use does not renew the cookie (design 7.5)."""
+    client, analysis, displayed, first = saved
+    token = token_from(first)
+    second = save(client, analysis, displayed, csrf=first.json()["csrf_token"])     # a new key: a new record
+    assert second.status_code == 201
+    resent, _ = cookies_set(second)[0]
+    assert resent.value == token and resent["max-age"] == str(30 * 86_400)
+
+
+def test_a_replayed_save_does_not_need_to_re_send_the_cookie(saved):
+    client, analysis, displayed, first = saved
+    key = str(uuid.uuid4())
+    created = save(client, analysis, displayed, key=key, csrf=first.json()["csrf_token"])
+    replayed = save(client, analysis, displayed, key=key, csrf=first.json()["csrf_token"])
+    assert created.status_code == 201 and cookies_set(created)
+    assert replayed.status_code == 200 and replayed.json()["replayed"] is True
+    assert cookies_set(replayed) == []                    # nothing new to keep; renewal follows the usual hour
+
+
+def test_session_info_states_the_deletion_window(saved):
+    client, *_ = saved
+    info = client.get("/api/history/session").json()
+    assert info["retention_days"] == 30 and info["deletion_days"] == 8     # 7 days of backups + 1 day of purge
 
 
 def test_secure_cookies_in_production_mode(configure):

@@ -144,7 +144,7 @@ class HistoryService:
     def session_info(self, cookie: str | None, now: datetime) -> tuple[SessionInfo, CookieAction]:
         session, action = self._resolve(cookie, now)
         common = {"status": "enabled", "retention_days": self._settings.retention_days,
-                  "max_records": self._settings.max_records_per_session}
+                  "deletion_days": self._settings.deletion_days, "max_records": self._settings.max_records_per_session}
         if session is None:
             return SessionInfo(active=False, **common), action
         renewed = self._renew(session, now, cookie)
@@ -204,7 +204,13 @@ class HistoryService:
         if outcome.outcome is SaveOutcome.SESSION_NOT_ACTIVE:
             raise ApiError(409, "HISTORY_SESSION_ENDED", "Your history session ended. Please save again.")
 
-        action = CookieAction("set", new_token) if new_token else self._renew(session, now, cookie)
+        if new_token:
+            action = CookieAction("set", new_token)
+        else:
+            renewed = self._renew(session, now, cookie)
+            # A new record must stay reachable until it expires, so the cookie is re-sent with its full lifetime
+            # (Max-Age = SESSION_TTL_DAYS, at least the retention). The session itself was extended by save_record.
+            action = CookieAction("set", cookie) if outcome.outcome is SaveOutcome.CREATED else renewed
         result = SaveResult(record=_detail(outcome.record), csrf_token=self._sessions.csrf_token(session),
                             replayed=outcome.outcome is SaveOutcome.REPLAYED)
         return (201 if outcome.outcome is SaveOutcome.CREATED else 200), result, action

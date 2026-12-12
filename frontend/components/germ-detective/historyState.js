@@ -12,6 +12,7 @@ export function initialHistoryState() {
     return {
         status: "checking",
         retentionDays: null,
+        deletionDays: null,     // days until deleted or expired data has left the service's storage (backups too)
         save: { phase: "idle", key: null, saveText: false, recordId: null, error: null },
         open: false,
         list: { phase: "idle", items: [], total: 0, error: null },
@@ -29,7 +30,8 @@ export function historyReducer(state, action) {
     switch (action.type) {
         case "SESSION_LOADED": {
             const { info } = action;
-            return { ...state, status: info.status, retentionDays: info.retention_days ?? null };
+            return { ...state, status: info.status, retentionDays: info.retention_days ?? null,
+                deletionDays: info.deletion_days ?? null };
         }
         case "SESSION_FAILED":
             return { ...state, status: "unavailable" };

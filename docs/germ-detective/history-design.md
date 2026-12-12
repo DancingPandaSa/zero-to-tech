@@ -291,6 +291,8 @@ request, its response or its headers, and it never sets a cookie.
   "active": true,                      // a valid, unexpired session cookie was sent
   "csrf_token": "b1c9…",               // only when active; see section 7.4
   "retention_days": 30,
+  "deletion_days": 8,                  // Phase 5: deleted or expired data leaves all storage the service controls
+                                       // (backups included) within this many days: BACKUP_RETENTION_DAYS + next purge
   "session_expires_at": "2027-01-11T09:30:00Z",
   "record_count": 3,
   "max_records": 100
@@ -458,7 +460,8 @@ sequenceDiagram
 | 4 | `frontend/css/history.css` | New | Scoped styles |
 | 4 | `frontend/tests/history.test.js` | New | |
 | 5 | `backend/scripts/purge_history.py` | New | One-off purge for a host scheduler |
-| 5 | `backend/scripts/backup_history_db.py`, `restore_history_db.py` | New | Section 7.7 |
+| 5 | `backend/services/history_lifecycle.py` | New | Backup, prune, restore, purge (section 7.7) |
+| 5 | `backend/scripts/backup_history_db.py`, `restore_history_db.py`, `purge_history.py` | New | Section 7.7 |
 | 5 | `backend/tests/test_history_lifecycle.py` | New | Expiry, purge, tombstones, restore |
 | 6 | `docs/germ-detective/history-operations.md` | New | Runbook: variables, volume, HTTPS, backup and restore drill |
 | 6 | `backend/README.md`, `frontend/README.MD` | Modified | New variables and feature summary |
@@ -494,7 +497,7 @@ Application-level encryption must be reviewed before public storage of health te
 | `Secure` | `COOKIE_SECURE=true` in production | Sent only over HTTPS |
 | `SameSite` | `Lax` | Not sent on cross-site requests; fine for same origin and same site |
 | `Path` | `/api/history` | The analyze endpoint and every other route never receive it |
-| `Max-Age` | `SESSION_TTL_DAYS × 86400`, re-sent when the session slides | |
+| `Max-Age` | `SESSION_TTL_DAYS × 86400`, re-sent when the session slides and on every new save | The browser keeps the cookie at least as long as the newest record |
 | Created | Only on the first successful save | Visitors who never save get no cookie |
 
 ### 7.3 Session isolation
@@ -561,6 +564,18 @@ Because sessions slide and records do not, **a session never ends before its new
 creates or touches the last record, and both expire 30 days after it. Cascade deletion therefore never removes a record
 early.
 
+How the code enforces it (Phase 5; before, a session could end up to an hour before its newest record, because sliding
+expiry writes at most once an hour):
+
+* `save_record` sets `sessions.expires_at = max(expires_at, record.expires_at)` in the same transaction as the insert;
+* a `201` save always re-sends the cookie, so the browser's `Max-Age` follows;
+* configuration refuses `SESSION_TTL_DAYS` < `HISTORY_RETENTION_DAYS` (start-up fails with a `ConfigError`).
+
+The privacy text in the interface (`copy.js`, `TEXT.history.deletionNotice`) says exactly what this section guarantees,
+with N = `deletion_days` from `GET /api/history/session`: *"Deleted and expired analyses disappear from your history at
+once. They are removed from this service's storage, including its backups, within N days. Copies outside the service,
+such as hosting snapshots, are not covered."* It never promises physical erasure.
+
 ### 7.6 Duplicate saves
 
 * When a result arrives, the browser creates `idempotency_key = crypto.randomUUID()` for it. Saving the same result
@@ -594,30 +609,43 @@ early.
 2. **Start-up purge,** when the app starts.
 3. **Scheduled purge:** a background task in `lifespan` runs every `PURGE_INTERVAL_MINUTES` (default 60) in a worker
    thread. It deletes expired sessions (records go with them by cascade), expired records and tombstones past
-   `purge_after`, then runs `PRAGMA wal_checkpoint(TRUNCATE)`. Each run logs counts only. (Phase 1 implements the
-   database operation `purge_expired`; the scheduled task arrives in Phase 3/5.)
+   `purge_after`, then runs `PRAGMA wal_checkpoint(TRUNCATE)`. Since Phase 5 it also removes old backups. Each run
+   logs counts only.
 4. **External purge:** `python -m scripts.purge_history` does the same once, for a host scheduler (cron), in case the
    app is idle or asleep.
+
+All three operations live in `services/history_lifecycle.py`; the scripts are thin wrappers that print file names and
+counts only and exit with code 1 on failure. They read the same environment variables as the app
+(`set -a; . ./.env; set +a` loads a `.env` file into the shell first).
 
 **Backups:**
 
 * `scripts/backup_history_db.py` uses SQLite's online backup API (`sqlite3.Connection.backup`). It makes a consistent
-  copy while the app runs: `GERM_LAB_BACKUP_DIR/germ_lab-YYYYMMDDTHHMMSSZ.db`, mode `0600`.
-* It deletes backups older than `BACKUP_RETENTION_DAYS` (default 7). So **a deletion is complete everywhere within
+  copy while the app runs: `GERM_LAB_BACKUP_DIR/germ_lab-YYYYMMDDTHHMMSSZ.db`, mode `0600`, folder `0700`. The copy is
+  written to a temporary file, switched to a single-file journal, checked with `PRAGMA integrity_check`, and only then
+  linked to its final name; an existing backup is never overwritten.
+* It deletes backups older than `BACKUP_RETENTION_DAYS` (default 7), judged by the time in the file name. Only regular
+  files with exactly that name pattern are touched; anything else in the folder is left alone. So **a deletion is complete everywhere within
   purge interval + 7 days** for storage the app controls, with the limits in section 7.5. The privacy text must say
   exactly that.
 * Backups are never stored in Git or in `out/`. Off-host copies must be encrypted (section 7.8).
 
 **Restore (without resurrecting deleted or expired data):**
 
-`scripts/restore_history_db.py <backup>` follows these steps, with the app stopped:
+`scripts/restore_history_db.py <backup>` follows these steps. Without `--apply` it is a **dry run**: steps 1-3 run on
+the copy, the counts are printed and the live file is not touched. `--apply` performs step 4 and needs the app stopped.
 
 1. Copy the backup to a temporary file and run `PRAGMA integrity_check`. Stop if it fails.
 2. Re-apply deletions. If the current live database is readable, copy its `deletion_tombstones` into the copy, then
    delete every record with a `record` tombstone and **every session with a `session` tombstone** (matched by token
    hash; its records go by cascade). A revoked session therefore stays revoked after a restore.
 3. Purge everything already expired by **time** in the copy.
-4. Move the copy into place, keeping file mode `0600`, then start the app.
+4. Remove the live file's `-wal`, `-shm` and `-journal` (stale frames must never be applied to the restored file),
+   move the copy into place, keeping file mode `0600`, then start the app.
+
+If the live database is missing or unreadable, step 2 is impossible and the script refuses, unless `--live-db-lost`
+is given: that accepts the gap below and prints a warning. A file that fails the integrity check or is not a history
+database (`user_version` 0) is refused, and a backup from an older schema is migrated.
 
 Why this is enough:
 
@@ -906,7 +934,7 @@ and reverted. Nothing is wired into an endpoint or into start-up yet.
   * `python -c "import secrets; print(secrets.token_urlsafe(32))"`
   * hash it with `hashlib`, and compare `hmac.compare_digest` with `==`.
 
-### Phase 3: History API (implemented 2026-12-12, waiting for approval)
+### Phase 3: History API (approved and merged, 2026-12-12)
 
 *Purpose:* HTTP contracts, credentialed CORS and preflight, proving isolation, and proving the analyze contract did not
 change.
@@ -950,7 +978,7 @@ two curl visitors confirmed every endpoint, and its server log contained no toke
   * then repeat it to see the replay;
   * then try a wrong Origin.
 
-### Phase 3.1: configuration hardening (implemented 2026-12-12, waiting for approval)
+### Phase 3.1: configuration hardening (approved and merged, 2026-12-12)
 
 *Result:* `backend/.env.example` lists every backend variable with its default and allowed values, and a test proves
 its names match `config.py` and its values are the built-in defaults. Three corrections: uvicorn's proxy-header
@@ -959,7 +987,7 @@ exact-origin parser for CORS and history (an invalid origin now stops start-up i
 Blank `COOKIE_SAMESITE` and `PUBLIC_ORIGIN` now mean the default, like every other variable. `.gitignore` also covers
 private keys and certificates. Tests: `tests/test_config_env.py`.
 
-### Phase 4: frontend (implemented 2026-12-12, waiting for approval)
+### Phase 4: frontend (approved and merged, 2026-12-12)
 
 *Result:* `lib/api.js` (history calls only send `credentials: "include"`; the CSRF token is kept in memory and
 recovered from `GET /session`; one refresh and retry on `CSRF_FAILED`), `historyState.js` (reducer),
@@ -990,7 +1018,15 @@ positions, and with history disabled the page is identical.
   * other pages' computed styles are unchanged.
 * **Acceptance:** the above pass; no change to the analysis interface beyond the new button and panel.
 
-### Phase 5: lifecycle and privacy hardening
+### Phase 5: lifecycle and privacy hardening (implemented 2026-12-12, waiting for approval)
+
+*Result:* `services/history_lifecycle.py` (backup, pruning by name time, restore with tombstone replay and time purge,
+purge) and three scripts: `backup_history_db`, `restore_history_db` (dry run unless `--apply`; `--live-db-lost`),
+`purge_history`. The scheduled purge also prunes backups. One bug fixed: the session/record invariant of section 7.5
+was not enforced (a session could end up to an hour before its newest record, and the cascade would delete the
+record early); see section 7.5. New: `SessionInfo.deletion_days`, the `SESSION_TTL_DAYS ≥ HISTORY_RETENTION_DAYS`
+rule, and the deletion notice in the Save panel and the History section. Tests: `tests/test_history_lifecycle.py`
+(26), 3 API tests, 2 frontend tests; backend 725 passed, frontend 105 passed; 16 of 16 deliberate mutations caught.
 
 *Purpose:* retention and deletion as code that can be tested.
 

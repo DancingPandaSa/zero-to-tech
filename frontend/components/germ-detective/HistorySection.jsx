@@ -103,6 +103,8 @@ export default function HistorySection({ t, history, onRetryList, onOpen, onRetr
                 </>
             )}
             {mutationError && <ErrorBlock t={t} title={h.deleteError} error={mutationError} />}
+            {list.phase === "ready" && history.deletionDays != null &&
+                <p className="gd-hint">{h.deletionNotice(history.deletionDays)}</p>}
         </section>
     );
 }

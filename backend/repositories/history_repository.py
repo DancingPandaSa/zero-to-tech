@@ -145,6 +145,13 @@ class SaveResult:
 
 
 @dataclass(frozen=True)
+class ReplayCounts:
+    tombstones_copied: int
+    records: int            # deleted one by one, or with a cleared session
+    sessions: int
+
+
+@dataclass(frozen=True)
 class PurgeCounts:
     sessions: int
     records: int
@@ -239,6 +246,8 @@ class HistoryRepository:
 
         One IMMEDIATE transaction holds the write lock for the whole check-then-insert, so two identical
         requests cannot both insert. The UNIQUE constraint is the second guarantee.
+        A new record also extends its session to at least the record's expiry, in the same transaction, so a
+        session never ends before its newest record and the cascade never deletes a record early (section 7.5).
         """
         record.validate()
         if max_records < 1:
@@ -276,6 +285,8 @@ class HistoryRepository:
                  record.knowledge_schema_version, record.knowledge_reviewed_at, record.model_status,
                  record.model_version, record.app_release, record.triage_level, len(record.present_symptoms),
                  _encode(list(record.present_symptoms)), _encode(dict(record.result)), record.message_text))
+            self._db.execute("UPDATE sessions SET expires_at = max(expires_at, ?) WHERE id = ?",
+                             (to_db_time(record.expires_at), session_id))
             created = self._db.execute(f"SELECT {_RECORD_COLUMNS} FROM analysis_records WHERE id = ?",
                                        (record_id,)).fetchone()
         return SaveResult(SaveOutcome.CREATED, _record(created))
@@ -337,6 +348,33 @@ class HistoryRepository:
         """(kind, ref) pairs, for a backup restore to replay deletions (Phase 5)."""
         return [(row["kind"], row["ref"]) for row in
                 self._db.execute("SELECT kind, ref FROM deletion_tombstones ORDER BY kind, ref").fetchall()]
+
+    def export_tombstones(self) -> list[tuple[str, str, str, str]]:
+        """Every tombstone as stored (kind, ref, deleted_at, purge_after), to carry into a restored backup."""
+        return [tuple(row) for row in self._db.execute(
+            "SELECT kind, ref, deleted_at, purge_after FROM deletion_tombstones ORDER BY kind, ref").fetchall()]
+
+    def replay_tombstones(self, tombstones: list[tuple[str, str, str, str]]) -> ReplayCounts:
+        """Restore step 2 (design section 7.7): copy the live database's tombstones into this (restored) database,
+        then delete every record and every session they name. Sessions are matched by token hash, so a cleared
+        history stays cleared; their records go by cascade. One transaction: all or nothing."""
+        with transaction(self._db):
+            copied = 0
+            for kind, ref, deleted_at, purge_after in tombstones:
+                copied += self._db.execute(
+                    """INSERT INTO deletion_tombstones (kind, ref, deleted_at, purge_after) VALUES (?, ?, ?, ?)
+                       ON CONFLICT (kind, ref) DO NOTHING""", (kind, ref, deleted_at, purge_after)).rowcount
+            records = self._db.execute(
+                """DELETE FROM analysis_records
+                   WHERE id IN (SELECT ref FROM deletion_tombstones WHERE kind = 'record')""").rowcount
+            cascaded = self._db.execute(
+                """SELECT count(*) FROM analysis_records WHERE session_id IN
+                   (SELECT id FROM sessions WHERE token_hash IN
+                    (SELECT ref FROM deletion_tombstones WHERE kind = 'session'))""").fetchone()[0]
+            sessions = self._db.execute(
+                """DELETE FROM sessions
+                   WHERE token_hash IN (SELECT ref FROM deletion_tombstones WHERE kind = 'session')""").rowcount
+        return ReplayCounts(tombstones_copied=copied, records=records + cascaded, sessions=sessions)
 
     def _add_tombstone(self, kind: str, ref: str, now: datetime, purge_after: datetime) -> None:
         if purge_after <= now:

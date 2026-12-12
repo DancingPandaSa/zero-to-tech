@@ -298,7 +298,8 @@ def test_a_failed_revocation_changes_nothing(repo, db, monkeypatch):
 
 def test_purge_removes_only_expired_data(repo, db):
     expired = _session(repo, "old", days=1)
-    _save(repo, expired, 1)                                  # goes with its session (cascade)
+    # Expires with its session and goes by cascade. (A 30-day record would keep the session alive: Phase 5.)
+    _save(repo, expired, 1, retention=DAY)
     active = _session(repo, "new", days=60)
     _save(repo, active, 2, retention=DAY)                    # expired record in an active session
     kept = _save(repo, active, 3).record

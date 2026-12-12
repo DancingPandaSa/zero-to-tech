@@ -42,6 +42,7 @@ class SessionInfo(_Strict):
     active: bool
     csrf_token: str | None = None
     retention_days: int | None = None
+    deletion_days: int | None = None        # deleted or expired analyses leave all service storage within this
     session_expires_at: str | None = None
     record_count: int = 0
     max_records: int | None = None

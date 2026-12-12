@@ -102,6 +102,8 @@ export const TEXT = {
         savedAnnouncement: "Saved. You can find it under View history.",
         saveText: "Also save the text I typed",
         saveNotice: (days) => `Saved for ${days} days in this browser only. Only structured results are kept unless you tick the box. You can delete it at any time.`,
+        // Design section 7.5: deletion from storage the service controls within stated times, never physical erasure.
+        deletionNotice: (days) => `Deleted and expired analyses disappear from your history at once. They are removed from this service's storage, including its backups, within ${days} days. Copies outside the service, such as hosting snapshots, are not covered.`,
         needsAnswers: "To save this analysis, answer the follow-up questions first: only completed analyses can be saved.",
         saveError: "The analysis was not saved.",
         loading: "Loading your history…",
