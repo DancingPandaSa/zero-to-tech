@@ -25,7 +25,21 @@ cd backend
 uvicorn main:app --reload --port 8000
 ```
 
-`CORS_ORIGINS` (comma-separated) overrides the allowed origins. Default: `http://localhost:3000,http://localhost:3005`.
+## Configuration
+
+Settings come from environment variables; every one has a working default, so the command above needs none.
+`.env.example` lists them all, with defaults and allowed values. To use a file instead of exporting variables:
+
+```sh
+cd backend
+cp .env.example .env                          # .env is private and ignored by Git
+uvicorn main:app --env-file .env --port 8000  # restart after editing .env
+```
+
+Precedence: a variable set in the shell wins over `.env`, which wins over the default in `config.py`.
+Blank means the default, except `CORS_ORIGINS` (blank: no cross-origin callers; default
+`http://localhost:3000,http://localhost:3005`) and `FORWARDED_ALLOW_IPS` (blank: trust no proxy).
+An invalid `CORS_ORIGINS` entry, such as a trailing slash, stops start-up with a message naming the variable.
 
 ## Test
 

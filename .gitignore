@@ -15,6 +15,13 @@ venv/
 .env*
 !.env.example
 
+# Private keys, certificates and secret files (none belong in the repository)
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+
 # System files and logs
 .DS_Store
 *.log
