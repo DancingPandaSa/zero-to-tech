@@ -2,6 +2,7 @@
 
 Status: design approved. **All four stages are approved:** Virus Tracker with header and navigation, Symptom Watch,
 Germ Detective, and Research Lab ([Stage 4 report](visual-pilot-stage-4/README.md)).
+**Stage 5 (home and Infection Map) is approved (2026-12-12)** ([Stage 5 report](visual-pilot-stage-5/README.md)).
 Implementation reports: [Stage 1](visual-pilot-stage-1/README.md), [Stage 2](visual-pilot-stage-2/README.md),
 [Stage 3](visual-pilot-stage-3/README.md). Section 11 below walks through the real code.
 
@@ -496,6 +497,29 @@ The first version of `research-lab.css` drew its own disclosure chevron. It look
 specific than the shared `.gl-scope details > summary::before` rule. So it also overrode the shared
 `prefers-reduced-motion` rule, and the chevron kept animating for people who asked for less motion. Deleting the
 copy fixed it. A second copy of a rule does not inherit the first one's fixes.
+
+### 11.22 Stage 5: a map that does not rely on colour (`components/WardMap.jsx`)
+
+The Infection Map shows a **hypothetical** example: three wards drawn as rooms holding bed tiles. The data lives in
+`data/wardMapExample.js`, one short code string per room (`"NCNAN.NB"`), so the example is easy to read and change.
+The page says three times that it is invented: in the header meta line, in a notice and in the home tag.
+
+```jsx
+<li className={`ward-bed ward-bed--${bed.status}`}>
+    <span aria-hidden="true">{byId[bed.status].mark}</span>
+    <span className="ward-visually-hidden">{bed.name}: {byId[bed.status].label}</span>
+</li>
+```
+
+* **What:** each tile carries a letter (C, A, B, –), a border style (thick for a positive result, dashed for an
+  empty bed) and the pathogen colour. A screen reader hears "Bed 2: Influenza A". Each ward also has its counts as
+  text and a collapsible table of every bed.
+* **Why:** the three pathogen colours alone fail for some readers and in greyscale print. With the letter and the
+  border, a tile can be read with no colour at all; the colour only makes a cluster easier to spot.
+* **Counting:** `lib/wardMap.js` counts beds by status and throws on an unknown status, so a typo in the example
+  data fails a test instead of silently disappearing from the counts.
+* **How we checked:** the tile tints use `color-mix()`, which the in-browser contrast script cannot parse, so the
+  tiles were computed separately: letters at least 12.7:1, coloured borders at least 3.0:1 against their tint.
 
 ## 12. Glossary
 

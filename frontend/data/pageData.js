@@ -1,14 +1,14 @@
+// Home (Visual Pilot Stage 5): one entry per page, in navigation order (siteData.navigation ids and icons).
 export const homeData = {
-    eyebrow: "Welcome to the lab",
-    title: "GERM LAB!",
-    subtitle: "Little germs. Big discoveries. Pick an experiment to start.",
+    title: "Germ Lab",
+    dek: "Synthetic infection data, explored with care. Educational use only.",
+    meta: "Five tools · Synthetic data · Not medical advice",
     rooms: [
-        { path: "/dashboard", title: "Virus Tracker", tone: "matcha",
-          text: "Daily COVID-19 and influenza test results, positivity and trends." },
-        { path: "/detective", title: "Germ Detective", tone: "butter",
-          text: "Describe symptoms and see which clues the detective finds — plus tests, prevention and research notes." },
-        { path: "/map", title: "Infection Map", tone: "sky",
-          text: "Where infections show up, ward by ward. Under construction." }
+        { id: "tracker", text: "Daily COVID-19 and influenza test results, positivity and trends." },
+        { id: "detective", text: "Describe symptoms in plain English and see what the tool detects, with sourced tests and prevention." },
+        { id: "map", text: "Infection distribution by ward, shown with a hypothetical example.", status: "Example data" },
+        { id: "surveillance", text: "Daily patients with documented symptoms and laboratory-positive specimens in a synthetic dataset." },
+        { id: "research", text: "Precomputed, versioned analyses of a synthetic surveillance dataset, with their methods and limitations." }
     ]
 };
 
@@ -41,7 +41,11 @@ export const researchData = {
 };
 
 export const mapData = {
-    eyebrow: "Experiment 03",
     title: "Infection Map",
-    subtitle: "Infection distribution by ward."
+    dek: "Infection distribution by ward.",
+    meta: "Hypothetical example · Not real patients",
+    sectionTitle: "Ward map",
+    noticeHeading: "Hypothetical example.",
+    notice: "Every bed and result on this page is invented to show how the map works. No real patients are shown.",
+    legendTitle: "Legend"
 };

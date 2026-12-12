@@ -1,12 +1,89 @@
-.map-card { display: flex; flex-direction: column; gap: 18px; }
-.map-container {
-    min-height: 320px;
-    display: grid;
-    place-items: center;
-    padding: 24px;
-    background-color: var(--color-cream);
-    background-image: var(--texture-dots);
-    background-size: var(--texture-size);
-    border: var(--border);
-    border-radius: var(--border-radius);
+/* Infection Map (Visual Pilot Stage 5, Scientific Minimalism). Every rule is scoped to .infection-map, which
+   only this page renders. The page shows a HYPOTHETICAL example: three areas drawn as schematic floor plans.
+   Bed states never rest on colour alone: each tile has a letter (C, A, B, –), positive results have a thick
+   border, an empty bed has a dashed outline, and every bed's status is also text (hidden label and table).
+   Pathogen colours are the approved --gl-* series colours (each >= 3:1 against white). */
+
+.infection-map h2 { margin: 0; font-size: var(--gl-text-h2); line-height: 1.25; }
+.infection-map h3 { margin: 0; font-size: var(--gl-text-base); line-height: 1.35; }
+.infection-map p { margin: 0; }
+.infection-map ul { list-style: none; margin: 0; padding: 0; }
+.infection-map .ward-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.infection-map .infection-map__notice {
+    padding: var(--gl-space-3) var(--gl-space-4);
+    background: var(--gl-color-warning-tint);
+    border-left: 3px solid var(--gl-color-warning);
+    border-radius: var(--gl-radius-control);
+    font-size: var(--gl-text-md);
+    line-height: 1.55;
+}
+
+/* ----- legend ----- */
+
+.infection-map .infection-map__legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gl-space-2) var(--gl-space-4); }
+.infection-map .infection-map__legend-title { font-size: var(--gl-text-sm); font-weight: 600; color: var(--gl-color-text-secondary); }
+.infection-map .infection-map__legend ul { display: flex; flex-wrap: wrap; gap: var(--gl-space-2) var(--gl-space-4); }
+.infection-map .infection-map__legend li { display: inline-flex; align-items: center; gap: var(--gl-space-2); font-size: var(--gl-text-sm); }
+.infection-map .infection-map__legend .ward-bed { width: 24px; height: 24px; font-size: var(--gl-text-xs); }
+
+/* ----- wards ----- */
+
+.infection-map .infection-map__wards { display: flex; flex-direction: column; gap: var(--gl-space-5); }
+.infection-map .ward {
+    display: flex; flex-direction: column; gap: var(--gl-space-3); min-width: 0;
+    padding-top: var(--gl-space-5); border-top: var(--gl-border);
+}
+.infection-map .ward__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--gl-space-1) var(--gl-space-3); }
+.infection-map .ward__description { font-size: var(--gl-text-sm); color: var(--gl-color-text-secondary); }
+.infection-map .ward__counts { display: flex; flex-wrap: wrap; gap: var(--gl-space-1) var(--gl-space-5); margin: 0; font-size: var(--gl-text-sm); font-variant-numeric: tabular-nums; }
+.infection-map .ward__counts > div { display: flex; gap: var(--gl-space-1); }
+.infection-map .ward__counts dt { color: var(--gl-color-text-secondary); }
+.infection-map .ward__counts dt::after { content: ":"; }
+.infection-map .ward__counts dd { margin: 0; font-weight: 600; }
+
+/* Floor plan: rooms flow like a plan drawing, each a bordered space holding its beds. */
+.infection-map .ward__plan {
+    display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--gl-space-3);
+    padding: var(--gl-space-4);
+    background: var(--gl-color-background);
+    border: 1px solid var(--gl-color-input-border);
+    border-radius: var(--gl-radius-control);
+}
+.infection-map .ward-room {
+    display: flex; flex-direction: column; gap: var(--gl-space-2);
+    padding: var(--gl-space-3);
+    background: var(--gl-color-surface);
+    border: var(--gl-border);
+    border-radius: var(--gl-radius-control);
+}
+.infection-map .ward-room__name { font-size: var(--gl-text-xs); font-weight: 600; color: var(--gl-color-text-secondary); }
+.infection-map .ward-room__beds { display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(4 * 36px + 3 * 6px); }
+
+/* ----- bed tiles ----- */
+
+.infection-map .ward-bed {
+    display: inline-grid; place-items: center; flex: none;
+    width: 36px; height: 36px;
+    border-radius: 3px;
+    font-size: var(--gl-text-sm); font-weight: 700; line-height: 1;
+    color: var(--gl-color-text);       /* letters stay in the text colour on every tint */
+    background: var(--gl-color-surface);
+    border: 1px solid var(--gl-color-input-border);
+}
+.infection-map .ward-bed--covid { border: 3px solid var(--gl-color-covid); background: color-mix(in srgb, var(--gl-color-covid) 14%, white); }
+.infection-map .ward-bed--flu_a { border: 3px solid var(--gl-color-influenza-line); background: color-mix(in srgb, var(--gl-color-influenza-line) 14%, white); }
+.infection-map .ward-bed--flu_b { border: 3px solid var(--gl-color-influenza-b-line); background: color-mix(in srgb, var(--gl-color-influenza-b-line) 14%, white); }
+.infection-map .ward-bed--negative { color: var(--gl-color-text-secondary); }
+.infection-map .ward-bed--empty { background: transparent; border: 1px dashed var(--gl-color-input-border); }
+
+/* ----- table view ----- */
+
+.infection-map .ward__table-scroll { overflow-x: auto; padding-bottom: var(--gl-space-3); }
+.infection-map .ward__table table { border-collapse: collapse; width: 100%; font-size: var(--gl-text-sm); }
+.infection-map .ward__table th, .infection-map .ward__table td { padding: 6px var(--gl-space-3); border-bottom: var(--gl-border); text-align: left; white-space: nowrap; }
+.infection-map .ward__table thead th { color: var(--gl-color-text-secondary); font-weight: 600; border-bottom-color: var(--gl-color-text-secondary); }
+
+@media (max-width: 600px) {
+    .infection-map .ward__plan { padding: var(--gl-space-3); gap: var(--gl-space-2); }
 }
