@@ -1,28 +1,10 @@
-/* Loading / empty / error panels (StatePanel). Values from css/tokens.css. */
-
+/* Loading / empty / error panels (StatePanel), Scientific Minimalism. Values: --gl-* tokens.
+   The cartoon appearance was removed after Visual Pilot Stage 5; these are the former
+   .state-panel--scientific rules, unchanged in effect.
+   Selectors keep the old specificity (one class more than they need), so page rules that lost to
+   them before still lose. */
 .state-panel {
-    display: flex; align-items: center; gap: 16px;
-    padding: 18px;
-    border: var(--border);
-    border-style: dashed;
-    border-radius: var(--border-radius);
-    background: var(--color-surface);
-    font-weight: 700;
-}
-.state-panel--error { background: #FBE3DD; border-style: solid; }
-.state-panel--empty { background: var(--color-cream); }
-.state-panel--loading { background: var(--color-surface); }
-.state-panel__title { font-family: var(--font-heading); font-size: 18px; }
-.state-panel__text { font-weight: 600; color: var(--color-ink-muted); }
-
-@media (max-width: 640px) {
-    .state-panel { flex-direction: column; align-items: flex-start; }
-}
-
-/* Scientific appearance (Visual Pilot). Every rule needs .state-panel--scientific, which only the
-   appearance="scientific" prop adds, so the cartoon panels above are unaffected. Values: --gl-* tokens. */
-.state-panel--scientific {
-    align-items: flex-start; gap: var(--gl-space-3);
+    display: flex; align-items: flex-start; gap: var(--gl-space-3);
     padding: var(--gl-space-4);
     background: var(--gl-color-surface);
     border: var(--gl-border); border-style: solid;
@@ -30,13 +12,10 @@
     border-radius: var(--gl-radius-panel);
     font-weight: 400; color: var(--gl-color-text);
 }
-.state-panel--scientific.state-panel--empty { background: var(--gl-color-subtle); }
-.state-panel--scientific.state-panel--error { background: var(--gl-color-alert-tint); border-left-color: var(--gl-color-alert); }
-.state-panel--scientific .state-panel__icon { width: 20px; height: 20px; margin-top: 1px; color: var(--gl-color-text-secondary); }
-.state-panel--scientific.state-panel--error .state-panel__icon { color: var(--gl-color-alert); }
-.state-panel--scientific.state-panel--error .state-panel__text { color: var(--gl-color-text); }   /* secondary grey is 4.39:1 on the alert tint */
-.state-panel--scientific .state-panel__title { font-family: var(--gl-font-sans); font-size: 15px; font-weight: 600; }
-.state-panel--scientific .state-panel__text { font-size: var(--gl-text-md); font-weight: 400; color: var(--gl-color-text-secondary); }
-@media (max-width: 640px) {
-    .state-panel--scientific { flex-direction: row; }
-}
+.state-panel.state-panel--empty { background: var(--gl-color-subtle); }
+.state-panel.state-panel--error { background: var(--gl-color-alert-tint); border-left-color: var(--gl-color-alert); }
+.state-panel .state-panel__icon { width: 20px; height: 20px; margin-top: 1px; color: var(--gl-color-text-secondary); }
+.state-panel.state-panel--error .state-panel__icon { color: var(--gl-color-alert); }
+.state-panel .state-panel__title { font-family: var(--gl-font-sans); font-size: 15px; font-weight: 600; }
+.state-panel .state-panel__text { font-size: var(--gl-text-md); font-weight: 400; color: var(--gl-color-text-secondary); }
+.state-panel.state-panel--error .state-panel__text { color: var(--gl-color-text); }   /* secondary grey is 4.39:1 on the alert tint */

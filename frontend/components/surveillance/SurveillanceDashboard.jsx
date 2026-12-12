@@ -72,15 +72,15 @@ export default function SurveillanceDashboard() {
                 {invalid && <p role="alert" className="sw-alert">Choose an ordered date range and a selected day inside it.</p>}
             </form>}
         </section>
-        {state.status === "loading" && <StatePanel appearance="scientific" kind="loading" title="Loading Symptom Watch data…"><p>Loading patient counts and independent feed coverage.</p></StatePanel>}
-        {state.status === "error" && <StatePanel appearance="scientific" kind="error" title="Symptom Watch data could not be loaded"><p>{state.error.message}</p>{state.error.requestId && <p>Request ID: {state.error.requestId}</p>}<button className="cartoon-button" onClick={() => setRetry((value) => value + 1)}>Try again</button></StatePanel>}
+        {state.status === "loading" && <StatePanel kind="loading" title="Loading Symptom Watch data…"><p>Loading patient counts and independent feed coverage.</p></StatePanel>}
+        {state.status === "error" && <StatePanel kind="error" title="Symptom Watch data could not be loaded"><p>{state.error.message}</p>{state.error.requestId && <p>Request ID: {state.error.requestId}</p>}<button className="cartoon-button" onClick={() => setRetry((value) => value + 1)}>Try again</button></StatePanel>}
         {bundle && <>
             <section className="sw-coverage gl-panel" aria-label="Data coverage information">
                 <div><strong>Symptom feed</strong><span className="gl-tag">{bundle.summary.data.snapshot.quality.symptom_feed.status}</span><p>{bundle.summary.data.snapshot.quality.symptom_feed.reason}</p></div>
                 <div><strong>Laboratory feed</strong><span className="gl-tag">{bundle.summary.data.snapshot.quality.laboratory_feed.status}</span><p>{bundle.summary.data.snapshot.quality.laboratory_feed.reason}</p></div>
                 <p className="sw-note">{bundle.summary.meta.reporting_timezone} · Snapshot {bundle.summary.meta.filters.as_of} · {bundle.summary.meta.laboratory_coverage_version ?? "No lab coverage supplement"}</p>
             </section>
-            {bundle.summary.data.snapshot.quality.observed_encounters === 0 && <StatePanel appearance="scientific" kind="empty" title={bundle.summary.data.snapshot.quality.symptom_feed.status === "complete" ? "No visits on this day" : "No complete visit count available"}><p>{bundle.summary.data.snapshot.quality.symptom_feed.status === "complete" ? "This is a genuine zero in the synthetic feed. Other dates remain available below." : "No observed visits does not establish zero patients when feed coverage is incomplete."}</p></StatePanel>}
+            {bundle.summary.data.snapshot.quality.observed_encounters === 0 && <StatePanel kind="empty" title={bundle.summary.data.snapshot.quality.symptom_feed.status === "complete" ? "No visits on this day" : "No complete visit count available"}><p>{bundle.summary.data.snapshot.quality.symptom_feed.status === "complete" ? "This is a genuine zero in the synthetic feed. Other dates remain available below." : "No observed visits does not establish zero patients when feed coverage is incomplete."}</p></StatePanel>}
             <SymptomSnapshot snapshot={bundle.summary.data.snapshot} definitions={bundle.summary.meta.definitions} />
             <SymptomDistribution data={bundle.symptoms.data} />
             <section className="gl-panel sw-navigator" aria-labelledby="sw-navigator-title">

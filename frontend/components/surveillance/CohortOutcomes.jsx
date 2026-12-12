@@ -49,8 +49,8 @@ export default function CohortOutcomes({ scope }) {
         </form>
         <p id="co-cutoff-help" className="sw-note">The cutoff includes evidence available by that instant; include its timezone. Clear to use the page snapshot. Specimens: [index visit, +168 hours), even beyond the selection end. Experimental, not a clinical standard.</p>
         {invalid && <p role="alert" className="sw-alert">Enter a valid timestamp with Z or an explicit timezone offset.</p>}
-        {loading && <StatePanel appearance="scientific" kind="loading" title="Loading cohort outcomes…"><p>Loading cohort membership, outcome counts and conserved flows.</p></StatePanel>}
-        {state.key === key && state.status === "error" && <StatePanel appearance="scientific" kind="error" title="Cohort outcomes could not be loaded"><p>{state.error.message}</p>{state.error.requestId && <p>Request ID: {state.error.requestId}</p>}<button className="cartoon-button" onClick={() => setRetry((value) => value + 1)}>Try cohort again</button></StatePanel>}
+        {loading && <StatePanel kind="loading" title="Loading cohort outcomes…"><p>Loading cohort membership, outcome counts and conserved flows.</p></StatePanel>}
+        {state.key === key && state.status === "error" && <StatePanel kind="error" title="Cohort outcomes could not be loaded"><p>{state.error.message}</p>{state.error.requestId && <p>Request ID: {state.error.requestId}</p>}<button className="cartoon-button" onClick={() => setRetry((value) => value + 1)}>Try cohort again</button></StatePanel>}
         {response && <>
             <p className="co-response-scope">Showing {SELECTIONS.find((row) => row.id === response.meta.filters.selection)?.label ?? response.meta.filters.selection} · Evidence available as of <strong>{response.meta.filters.as_of}</strong></p>
             <div className="co-notices"><span className="gl-tag">Index feed: {response.data.quality.index_feed_complete ? "complete" : "incomplete"}</span><span className="gl-tag">Untested: Not established</span><p className="sw-note">No visible laboratory record does not prove that testing did not occur. Untested ascertainment remains unavailable.</p></div>

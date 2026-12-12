@@ -134,7 +134,7 @@ test("site title is Germ Lab and every navigation item has a known icon and a un
 
 // ----- formatting and figures -----
 
-test("formatNumber matches AnimatedNumber and never turns missing data into zero", () => {
+test("formatNumber uses en-US grouping, fixed decimals, and never turns missing data into zero", () => {
     assert.equal(formatNumber(null), "—");
     assert.equal(formatNumber(undefined, 1, "%"), "—");
     assert.equal(formatNumber(0), "0");
@@ -213,10 +213,15 @@ test("legacy series variables are re-pointed to the approved palette inside .gl-
     assert.equal(token("--color-covid-line"), "#2b6e3f");
 });
 
-test("scientific StatePanel rules only apply with the scientific appearance", () => {
+test("StatePanel has one appearance, its rules stay scoped to .state-panel, and the cartoon parts are gone", () => {
     const css = read("../css/state-panel.css");
-    const scientific = css.slice(css.indexOf("/* Scientific appearance"));
-    for (const selector of selectors(scientific)) assert.match(selector, /^\.state-panel--scientific\b/, selector);
+    for (const selector of selectors(css)) assert.match(selector, /^\.state-panel\b/, selector);
+    assert.doesNotMatch(css, /--color-|--font-heading|dashed/);
+    const panel = read("../components/StatePanel.jsx");
+    assert.doesNotMatch(panel, /Mascots|Detective|appearance/);
+    for (const file of ["Mascots.jsx", "PageHeading.jsx", "research/ResearchMascot.jsx"]) {
+        assert.throws(() => read(`../components/${file}`), /ENOENT/, file);
+    }
 });
 
 // Screen-reader pass (docs/design/screen-reader-pass): regressions for the fixed findings.

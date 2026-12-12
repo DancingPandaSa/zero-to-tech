@@ -6,9 +6,9 @@ import { researchCopy } from "./copy.js";
 import { researchNumber as number, researchFraction, researchPath } from "../../lib/research-lab.js";
 
 export function ResearchState({ state, children }) {
-    if (state.loading) return <StatePanel appearance="scientific" kind="loading" title={researchCopy.loading} />;
-    if (state.error) return <StatePanel appearance="scientific" kind="error" title="Research could not be loaded"><p>{state.error.message}</p><small>Request ID: {state.error.requestId ?? "Unavailable"}</small></StatePanel>;
-    if (!state.result?.data || Object.keys(state.result.data).length === 0) return <StatePanel appearance="scientific" kind="empty" title="No research results are available." />;
+    if (state.loading) return <StatePanel kind="loading" title={researchCopy.loading} />;
+    if (state.error) return <StatePanel kind="error" title="Research could not be loaded"><p>{state.error.message}</p><small>Request ID: {state.error.requestId ?? "Unavailable"}</small></StatePanel>;
+    if (!state.result?.data || Object.keys(state.result.data).length === 0) return <StatePanel kind="empty" title="No research results are available." />;
     return children(state.result.data, state.result.metadata);
 }
 export function Select({ label, value, onChange, options }) {
@@ -44,7 +44,7 @@ export function ResearchChart({ title, unit, points, series, bands = [], markers
     const y = value => 224 - (value - min) / span * 190;
     const index = Math.min(active, Math.max(0, points.length - 1)), current = points[index];
     const selectPointer = event => { const box = event.currentTarget.getBoundingClientRect(); const pos = (event.clientX - box.left) / box.width * width; setActive(Math.max(0, Math.min(points.length - 1, Math.round((pos - left) / (right - left) * (points.length - 1))))); };
-    if (!points.length) return <section className="rl-chart" ref={host}><h3>{title}</h3><StatePanel appearance="scientific" kind="empty" title="No chart observations for this selection." /></section>;
+    if (!points.length) return <section className="rl-chart" ref={host}><h3>{title}</h3><StatePanel kind="empty" title="No chart observations for this selection." /></section>;
     return <section className="rl-chart" ref={host}>
         <h3>{title}</h3><p className="rl-note">{unit} · Gaps mean unavailable values. Touch or use the point slider to inspect.</p>
         <div className="rl-legend">{series.map((s,i) => <button type="button" key={s.key} aria-pressed={!hidden.includes(s.key)} onClick={() => setHidden(hidden.includes(s.key) ? hidden.filter(k => k !== s.key) : [...hidden, s.key])}><SeriesSwatch color={s.color} dash={dash(s)} width={22} />{s.label}{i ? " (dashed)" : ""}</button>)}</div>
@@ -70,6 +70,6 @@ export function ResearchChart({ title, unit, points, series, bands = [], markers
 
 export function ResearchSection({ available, children }) {
     return available?.status === "unavailable"
-        ? <StatePanel appearance="scientific" kind="error" title="This research section is unavailable"><p>{available.message} Other research sections remain accessible.</p></StatePanel>
+        ? <StatePanel kind="error" title="This research section is unavailable"><p>{available.message} Other research sections remain accessible.</p></StatePanel>
         : children;
 }

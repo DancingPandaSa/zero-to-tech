@@ -24,7 +24,7 @@ export default function BIDashboard() {
                 <DateRangeFilter {...range} minDate={dataset.meta.periodStart} maxDate={dataset.meta.periodEnd} onChange={setRange} />
                 <p className="gl-meta">Data available {dataset.meta.periodStart} to {dataset.meta.periodEnd}. Dates are specimen collection dates (UTC+08:00).</p>
             </section>
-            {!valid && <StatePanel appearance="scientific" kind="empty" title="No date range selected">Choose a start date and an end date on or after it.</StatePanel>}
+            {!valid && <StatePanel kind="empty" title="No date range selected">Choose a start date and an end date on or after it.</StatePanel>}
             {summary && <>
                 <PathogenSummary daily={summary.daily} />
                 <InfectionTrends key={`${range.startDate}:${range.endDate}`} daily={summary.daily} />
@@ -32,7 +32,7 @@ export default function BIDashboard() {
                     <details className="daily-details">
                         <summary>Daily first-positive cases (table)</summary>
                         <h2 id="daily-cases-heading" className="bi-section-title">Daily first-positive cases</h2>
-                        {!summary.statistics.some((item) => item.totalTests) && <StatePanel appearance="scientific" kind="empty" title="No test results in this period">Choose a different date range.</StatePanel>}
+                        {!summary.statistics.some((item) => item.totalTests) && <StatePanel kind="empty" title="No test results in this period">Choose a different date range.</StatePanel>}
                         {/* A focusable, labelled region so keyboard users can scroll it sideways on phones. */}
                         <div className="daily-table-container" role="region" tabIndex={0} aria-labelledby="daily-cases-caption">
                             <table className="daily-table">
