@@ -2,26 +2,21 @@
 // Medical statements come from the backend knowledge file with their sources, not from here.
 
 export const SYMPTOM_CARDS = [
-    { id: "fever", icon: "🌡️", label: "Fever" },
-    { id: "cough", icon: "😮‍💨", label: "Cough" },
-    { id: "sore_throat", icon: "🫢", label: "Sore throat" },
-    { id: "fatigue", icon: "😴", label: "Fatigue" },
-    { id: "runny_nose", icon: "🤧", label: "Runny nose" },
-    { id: "muscle_pain", icon: "💪", label: "Muscle pain" },
-    { id: "headache", icon: "🤕", label: "Headache" },
-    { id: "shortness_of_breath", icon: "🫁", label: "Short of breath" }
+    { id: "fever", label: "Fever" },
+    { id: "cough", label: "Cough" },
+    { id: "sore_throat", label: "Sore throat" },
+    { id: "fatigue", label: "Fatigue" },
+    { id: "runny_nose", label: "Runny nose" },
+    { id: "muscle_pain", label: "Muscle pain" },
+    { id: "headache", label: "Headache" },
+    { id: "shortness_of_breath", label: "Short of breath" }
 ];
 
 export const VIRUSES = [
-    { id: "covid_19", mascot: "covy", label: "COVID-19", nickname: "Covy" },
-    { id: "influenza_a", mascot: "fluffyA", label: "Influenza A", nickname: "Fluffy A" },
-    { id: "influenza_b", mascot: "fluffyB", label: "Influenza B", nickname: "Fluffy B" }
+    { id: "covid_19", label: "COVID-19" },
+    { id: "influenza_a", label: "Influenza A" },
+    { id: "influenza_b", label: "Influenza B" }
 ];
-
-export const TEST_ICONS = { antigen: "🧪", rapid: "⏱️", pcr: "🧬", multiplex: "🔬" };
-export const PREVENTION_ICONS = {
-    vaccine: "💉", soap: "🧼", tissue: "🤧", sponge: "🧽", window: "🪟", home: "🏠", mask: "😷"
-};
 
 export const TEXT = {
     title: "Germ Detective",
