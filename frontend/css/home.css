@@ -1,34 +1,59 @@
-.lab-rooms { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+/* Home (Visual Pilot Stage 5, Scientific Minimalism). Values come from the --gl-* tokens in css/tokens.css.
+   Every rule is scoped to .home-page, which only this page renders, so this file cannot restyle another page
+   after client-side navigation. Each entry is one link: icon + page name, a one-sentence description, and an
+   optional status tag ("Not built yet") as text, never colour alone. */
 
-.lab-room {
-    height: 100%;
+.home-page .home-rooms {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: var(--gl-space-4);
+}
+.home-page .home-rooms > li { display: flex; min-width: 0; }
+.home-page .home-room {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 22px;
-    color: var(--color-ink);
-    border: var(--border);
-    border-radius: var(--border-radius-large);
-    box-shadow: var(--shadow-cartoon);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    gap: var(--gl-space-2);
+    min-width: 0;
+    padding: var(--gl-space-5);
+    background: var(--gl-color-surface);
+    border: var(--gl-border);
+    border-radius: var(--gl-radius-panel);
+    color: var(--gl-color-text);
+    text-decoration: none;
+    transition: border-color var(--gl-motion);
 }
-.lab-room:hover { transform: translate(-3px, -3px) rotate(-0.6deg); box-shadow: 9px 9px 0 var(--color-ink); }
-.lab-room--matcha { background: var(--color-matcha); }
-.lab-room--butter { background: var(--color-butter); }
-.lab-room--sky { background: var(--color-sky); }
-.lab-room__mascots { display: flex; min-height: 72px; align-items: flex-end; }
-.lab-room__title { font-family: var(--font-heading); font-size: 26px; font-weight: 900; }
-.lab-room__text { font-weight: 600; flex: 1; }
-.lab-room__go {
+.home-page .home-room:hover { border-color: var(--gl-color-accent); }
+.home-page .home-room:hover .home-room__title { color: var(--gl-color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.home-page .home-room__title {
+    display: flex;
+    align-items: center;
+    gap: var(--gl-space-2);
+    font-family: var(--gl-font-serif);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+.home-page .home-room__icon { width: 18px; height: 18px; color: var(--gl-color-accent); }
+.home-page .home-room__text { font-size: var(--gl-text-md); line-height: 1.55; color: var(--gl-color-text-secondary); }
+.home-page .home-room__status {
     align-self: flex-start;
-    padding: 4px 12px;
-    background: var(--color-surface);
-    border: var(--border-thin);
-    border-radius: 999px;
-    font-weight: 800;
+    margin-top: auto;
+    padding: 1px 8px;
+    border: var(--gl-border);
+    border-radius: var(--gl-radius-pill);
+    background: var(--gl-color-subtle);
+    font-size: var(--gl-text-xs);
+    font-weight: 600;
+    color: var(--gl-color-text);   /* main text colour: grey on a tint is < 4.5:1 */
 }
 
-@media (max-width: 860px) { .lab-rooms { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+    .home-page .home-room { padding: var(--gl-space-4); }
+}
 @media (prefers-reduced-motion: reduce) {
-    .lab-room, .lab-room:hover { transition: none; transform: none; }
+    .home-page .home-room { transition: none; }
 }

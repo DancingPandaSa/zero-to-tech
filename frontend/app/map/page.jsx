@@ -1,13 +1,13 @@
-import PageHeading from "../../components/PageHeading.jsx";
+import PageHeader from "../../components/PageHeader.jsx";
 import InfectionMap from "../../components/InfectionMap.jsx";
-import { Covy } from "../../components/Mascots.jsx";
 import { mapData } from "../../data/pageData.js";
 
+// Visual Pilot Stage 5: the Infection Map page in the Scientific Minimalism style (opted in by gl-scope).
+// The map shows a hypothetical, clearly labelled example (data/wardMapExample.js); no real patients.
 export default function MapPage() {
     return (
-        <div className="page">
-            <PageHeading eyebrow={mapData.eyebrow} title={mapData.title} subtitle={mapData.subtitle}
-                tone="sky" mascots={<Covy size={96} />} />
+        <div className="page gl-scope">
+            <PageHeader title={mapData.title} dek={mapData.dek} meta={mapData.meta} />
             <InfectionMap />
         </div>
     );

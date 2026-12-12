@@ -1,0 +1,474 @@
+{
+ "stage": "Visual Pilot Stage 5: home and Infection Map",
+ "generated": "2026-12-11",
+ "baseline": {
+  "head": "144483e"
+ },
+ "files": {
+  "modified": [
+   "frontend/app/page.jsx",
+   "frontend/app/map/page.jsx",
+   "frontend/components/InfectionMap.jsx",
+   "frontend/css/home.css",
+   "frontend/css/map.css",
+   "frontend/data/pageData.js",
+   "frontend/tests/scientific-design.test.js"
+  ],
+  "added": [
+   "frontend/components/WardMap.jsx",
+   "frontend/data/wardMapExample.js",
+   "frontend/lib/wardMap.js"
+  ],
+  "removed": []
+ },
+ "tests": {
+  "frontend_unit": "73/73",
+  "git_diff_check": "clean",
+  "backend": "not affected (no backend file changed)"
+ },
+ "other_pages": {
+  "dashboard@1440:direct (from home)": {
+   "elements": [
+    735,
+    735
+   ],
+   "identical": true
+  },
+  "dashboard@1440:afterNavigation (from home)": {
+   "elements": [
+    735,
+    735
+   ],
+   "identical": true
+  },
+  "detective@1440:direct (from home)": {
+   "elements": [
+    257,
+    257
+   ],
+   "identical": true
+  },
+  "detective@1440:afterNavigation (from home)": {
+   "elements": [
+    257,
+    257
+   ],
+   "identical": true
+  },
+  "surveillance@1440:direct (from home)": {
+   "elements": [
+    1141,
+    1141
+   ],
+   "identical": true
+  },
+  "surveillance@1440:afterNavigation (from home)": {
+   "elements": [
+    1141,
+    1141
+   ],
+   "identical": true
+  },
+  "research@1440:direct (from home)": {
+   "elements": [
+    2356,
+    2356
+   ],
+   "identical": true
+  },
+  "research@1440:afterNavigation (from home)": {
+   "elements": [
+    2356,
+    2356
+   ],
+   "identical": true
+  },
+  "dashboard@390:direct (from home)": {
+   "elements": [
+    735,
+    735
+   ],
+   "identical": true
+  },
+  "dashboard@390:afterNavigation (from home)": {
+   "elements": [
+    735,
+    735
+   ],
+   "identical": true
+  },
+  "detective@390:direct (from home)": {
+   "elements": [
+    257,
+    257
+   ],
+   "identical": true
+  },
+  "detective@390:afterNavigation (from home)": {
+   "elements": [
+    257,
+    257
+   ],
+   "identical": true
+  },
+  "surveillance@390:direct (from home)": {
+   "elements": [
+    1122,
+    1122
+   ],
+   "identical": true
+  },
+  "surveillance@390:afterNavigation (from home)": {
+   "elements": [
+    1122,
+    1122
+   ],
+   "identical": true
+  },
+  "research@390:direct (from home)": {
+   "elements": [
+    2355,
+    2355
+   ],
+   "identical": true
+  },
+  "research@390:afterNavigation (from home)": {
+   "elements": [
+    2355,
+    2355
+   ],
+   "identical": true
+  },
+  "dashboard@1440:direct (from map)": {
+   "elements": [
+    735,
+    735
+   ],
+   "identical": true
+  },
+  "dashboard@1440:afterNavigation (from map)": {
+   "elements": [
+    735,
+    735
+   ],
+   "identical": true
+  },
+  "detective@1440:direct (from map)": {
+   "elements": [
+    257,
+    257
+   ],
+   "identical": true
+  },
+  "detective@1440:afterNavigation (from map)": {
+   "elements": [
+    257,
+    257
+   ],
+   "identical": true
+  },
+  "surveillance@1440:direct (from map)": {
+   "elements": [
+    1141,
+    1141
+   ],
+   "identical": true
+  },
+  "surveillance@1440:afterNavigation (from map)": {
+   "elements": [
+    1141,
+    1141
+   ],
+   "identical": true
+  },
+  "research@1440:direct (from map)": {
+   "elements": [
+    2356,
+    2356
+   ],
+   "identical": true
+  },
+  "research@1440:afterNavigation (from map)": {
+   "elements": [
+    2356,
+    2356
+   ],
+   "identical": true
+  },
+  "dashboard@390:direct (from map)": {
+   "elements": [
+    735,
+    735
+   ],
+   "identical": true
+  },
+  "dashboard@390:afterNavigation (from map)": {
+   "elements": [
+    735,
+    735
+   ],
+   "identical": true
+  },
+  "detective@390:direct (from map)": {
+   "elements": [
+    257,
+    257
+   ],
+   "identical": true
+  },
+  "detective@390:afterNavigation (from map)": {
+   "elements": [
+    257,
+    257
+   ],
+   "identical": true
+  },
+  "surveillance@390:direct (from map)": {
+   "elements": [
+    1122,
+    1122
+   ],
+   "identical": true
+  },
+  "surveillance@390:afterNavigation (from map)": {
+   "elements": [
+    1122,
+    1122
+   ],
+   "identical": true
+  },
+  "research@390:direct (from map)": {
+   "elements": [
+    2355,
+    2355
+   ],
+   "identical": true
+  },
+  "research@390:afterNavigation (from map)": {
+   "elements": [
+    2355,
+    2355
+   ],
+   "identical": true
+  }
+ },
+ "accessibility": {
+  "home": {
+   "targets@390": [],
+   "overflow@390": false,
+   "targets@375": [],
+   "overflow@375": false,
+   "contrast": {
+    "checked": 14,
+    "failures": [],
+    "lowest": {
+     "text": "Synthetic infection data, explored with ",
+     "cls": "gl-page-header__dek",
+     "ratio": 4.67,
+     "need": 4.5
+    }
+   },
+   "keyboard": [
+    {
+     "inMain": true,
+     "name": "Virus Tracker Daily COVID-19 and influenza test results, pos",
+     "ringed": true
+    },
+    {
+     "inMain": true,
+     "name": "Germ Detective Describe symptoms in plain English and see wh",
+     "ringed": true
+    },
+    {
+     "inMain": true,
+     "name": "Infection Map Infection distribution by ward, shown with a h",
+     "ringed": true
+    },
+    {
+     "inMain": true,
+     "name": "Symptom Watch Daily patients with documented symptoms and la",
+     "ringed": true
+    },
+    {
+     "inMain": true,
+     "name": "Research Lab Precomputed, versioned analyses of a synthetic ",
+     "ringed": true
+    }
+   ],
+   "headings": [
+    "H1 Germ Lab"
+   ],
+   "roles": []
+  },
+  "map": {
+   "targets@390": [],
+   "overflow@390": false,
+   "targets@375": [],
+   "overflow@375": false,
+   "contrast": {
+    "checked": 261,
+    "failures": [
+     {
+      "text": "Bed 2: Influenza A",
+      "cls": "ward-visually-hidden",
+      "ratio": 1.34,
+      "need": 4.5
+     },
+     {
+      "text": "Bed 1: COVID-19",
+      "cls": "ward-visually-hidden",
+      "ratio": 1.34,
+      "need": 4.5
+     },
+     {
+      "text": "Bay 2: COVID-19",
+      "cls": "ward-visually-hidden",
+      "ratio": 1.34,
+      "need": 4.5
+     },
+     {
+      "text": "Bay 4: Influenza A",
+      "cls": "ward-visually-hidden",
+      "ratio": 1.34,
+      "need": 4.5
+     },
+     {
+      "text": "Bay 8: Influenza B",
+      "cls": "ward-visually-hidden",
+      "ratio": 1.34,
+      "need": 4.5
+     },
+     {
+      "text": "Bed 1: COVID-19",
+      "cls": "ward-visually-hidden",
+      "ratio": 1.34,
+      "need": 4.5
+     },
+     {
+      "text": "Bed 2: COVID-19",
+      "cls": "ward-visually-hidden",
+      "ratio": 1.34,
+      "need": 4.5
+     },
+     {
+      "text": "Room 2: Influenza A",
+      "cls": "ward-visually-hidden",
+      "ratio": 1.34,
+      "need": 4.5
+     },
+     {
+      "text": "Room 5: Influenza B",
+      "cls": "ward-visually-hidden",
+      "ratio": 1.34,
+      "need": 4.5
+     },
+     {
+      "text": "Seat 3: Influenza A",
+      "cls": "ward-visually-hidden",
+      "ratio": 1.34,
+      "need": 4.5
+     },
+     {
+      "text": "Seat 9: COVID-19",
+      "cls": "ward-visually-hidden",
+      "ratio": 1.34,
+      "need": 4.5
+     },
+     {
+      "text": "Bed 2: COVID-19",
+      "cls": "ward-visually-hidden",
+      "ratio": 1.34,
+      "need": 4.5
+     },
+     {
+      "text": "Bed 1: Influenza A",
+      "cls": "ward-visually-hidden",
+      "ratio": 1.34,
+      "need": 4.5
+     },
+     {
+      "text": "Bed 1: COVID-19",
+      "cls": "ward-visually-hidden",
+      "ratio": 1.34,
+      "need": 4.5
+     },
+     {
+      "text": "Bed 1: Influenza B",
+      "cls": "ward-visually-hidden",
+      "ratio": 1.34,
+      "need": 4.5
+     }
+    ],
+    "lowest": {
+     "text": "Bed 2: Influenza A",
+     "cls": "ward-visually-hidden",
+     "ratio": 1.34,
+     "need": 4.5
+    },
+    "note": "All 15 reported failures are clipped 1x1 px screen-reader labels (class ward-visually-hidden), not visible text; they sit inside tiles whose color-mix() background the script parses as near-black. Visible text has no failures. Bed tiles use color-mix() tints, which the in-page parser does not read, so they were computed separately (tile_contrast).",
+    "visible_failures": []
+   },
+   "keyboard": [
+    {
+     "inMain": true,
+     "name": "Emergency department: every bed as a table",
+     "ringed": true
+    },
+    {
+     "inMain": true,
+     "name": "Outpatient clinic: every bed as a table",
+     "ringed": true
+    },
+    {
+     "inMain": true,
+     "name": "Inpatient ward: every bed as a table",
+     "ringed": true
+    }
+   ],
+   "headings": [
+    "H1 Infection Map",
+    "H2 Ward map",
+    "H3 Emergency department",
+    "H3 Outpatient clinic",
+    "H3 Inpatient ward"
+   ],
+   "roles": [
+    "region: Emergency department: status of every bedAreaBedSt",
+    "region: Outpatient clinic: status of every bedAreaBedStatu",
+    "region: Inpatient ward: status of every bedAreaBedStatusRo"
+   ]
+  },
+  "errors": []
+ },
+ "layout": "no horizontal overflow or console errors at 1440, 768, 390, 375 px (home and map)",
+ "tile_contrast": {
+  "method": "WCAG 2.x; tint = 14% pathogen colour over white; letters in --gl-color-text #20242C",
+  "covid #5289D8": {
+   "letter_on_tint": 13.34,
+   "border_vs_white": 3.54,
+   "border_vs_tint": 3.04
+  },
+  "flu_a #B87A3D": {
+   "letter_on_tint": 13.33,
+   "border_vs_white": 3.57,
+   "border_vs_tint": 3.06
+  },
+  "flu_b #7A4E9C": {
+   "letter_on_tint": 12.71,
+   "border_vs_white": 6.18,
+   "border_vs_tint": 5.05
+  },
+  "negative": {
+   "letter_text_secondary_on_white": 4.97,
+   "border_input_border_vs_white": 3.25
+  }
+ },
+ "map_example": {
+  "data": "hypothetical, frontend/data/wardMapExample.js; no fetch, no real patients",
+  "wards": {
+   "emergency": "12 of 14 occupied; COVID-19 4, Influenza A 2, Influenza B 1",
+   "outpatient": "13 of 16 occupied; COVID-19 1, Influenza A 2, Influenza B 1",
+   "inpatient": "14 of 18 occupied; COVID-19 2, Influenza A 1, Influenza B 1"
+  }
+ }
+}

@@ -189,7 +189,8 @@ test("every rule in scientific.css is a gl- class or inside .gl-scope", () => {
 
 test("page stylesheets are scoped to their page root", () => {
     const roots = { "../css/bi.css": "bi-dashboard", "../css/surveillance.css": "sw-dashboard", "../css/cohort-outcomes.css": "sw-dashboard",
-        "../css/germ-detective.css": "germ-detective", "../css/research-lab.css": "research-lab" };
+        "../css/germ-detective.css": "germ-detective", "../css/research-lab.css": "research-lab",
+        "../css/home.css": "home-page", "../css/map.css": "infection-map" };
     for (const [file, root] of Object.entries(roots)) {
         for (const selector of selectors(read(file))) assert.match(selector, new RegExp(`^\\.${root}\\b`), `${file}: ${selector}`);
     }
@@ -250,4 +251,45 @@ test("research paper has seven sections and takes definitions, limitations and p
     for (const [tab, module] of Object.entries(modules)) assert.equal(tabCopy[tab].check, `python -m research.${module} --check`);
     const paper = read("../components/research/Paper.jsx");
     for (const field of ["m.definitions", "m.limitations", "metadata.provenance", "metadata.phase", "metadata.version"]) assert.ok(paper.includes(field), field);
+});
+
+// Visual Pilot Stage 5: home and Infection Map.
+test("home lists every page once, in navigation order, and labels the map as example data", async () => {
+    const { homeData } = await import("../data/pageData.js");
+    const { siteData } = await import("../data/siteData.js");
+    assert.deepEqual(homeData.rooms.map((room) => room.id), siteData.navigation.map((item) => item.id));
+    for (const room of homeData.rooms) assert.ok(room.text.length > 0, room.id);
+    assert.equal(homeData.rooms.find((room) => room.id === "map").status, "Example data");
+    const home = read("../app/page.jsx");
+    assert.doesNotMatch(home, /Mascots|PageHeading/);
+    assert.doesNotMatch(read("../components/InfectionMap.jsx"), /\p{Extended_Pictographic}/u);
+});
+
+test("the Infection Map example is labelled hypothetical and never relies on colour alone", async () => {
+    const { mapData } = await import("../data/pageData.js");
+    const { WARD_STATUSES, wardMapExample } = await import("../data/wardMapExample.js");
+    assert.match(mapData.meta, /Hypothetical/);
+    assert.match(mapData.notice, /No real patients/);
+    assert.deepEqual(wardMapExample.map((ward) => ward.id), ["emergency", "outpatient", "inpatient"]);
+    const known = new Set(WARD_STATUSES.map((s) => s.id));
+    for (const ward of wardMapExample) {
+        for (const room of ward.rooms) for (const bed of room.beds) assert.ok(known.has(bed.status), bed.id);
+    }
+    // Every positive status has its own letter, so the tiles read without colour.
+    const marks = WARD_STATUSES.filter((s) => s.id !== "empty").map((s) => s.mark);
+    assert.equal(new Set(marks).size, marks.length);
+    for (const mark of marks) assert.ok(mark.length > 0);
+    const wardMap = read("../components/WardMap.jsx");
+    assert.match(wardMap, /ward-visually-hidden/);
+    assert.match(wardMap, /<table/);
+});
+
+test("wardCounts counts beds by status and rejects bad input", async () => {
+    const { wardCounts } = await import("../lib/wardMap.js");
+    const statuses = [{ id: "covid" }, { id: "negative" }, { id: "empty" }];
+    const ward = { rooms: [{ beds: [{ id: "a", status: "covid" }, { id: "b", status: "empty" }] }, { beds: [{ id: "c", status: "negative" }] }] };
+    assert.deepEqual(wardCounts(ward, statuses), { total: 3, occupied: 2, byStatus: { covid: 1, negative: 1, empty: 1 } });
+    assert.deepEqual(wardCounts({ rooms: [] }, statuses), { total: 0, occupied: 0, byStatus: { covid: 0, negative: 0, empty: 0 } });
+    assert.throws(() => wardCounts({ rooms: [{ beds: [{ id: "x", status: "measles" }] }] }, statuses), /unknown status "measles" for x/);
+    assert.throws(() => wardCounts(null, statuses), /ward.rooms is required/);
 });
