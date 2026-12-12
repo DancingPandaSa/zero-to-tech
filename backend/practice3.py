@@ -1,5 +1,10 @@
 
 import uuid
+import os
+
+# MODIFIED: Environment configuration
+from pathlib import Path
+from dotenv import load_dotenv
 
 from fastapi import FastAPI, Request, Response, Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -11,11 +16,30 @@ from services.symptom_extractor import extract
 from practice_storage import get_history, save_record, init_db
 
 
-# Initialize the database
+# ==========================================
+# 1. Environment configuration
+# ==========================================
+
+# MODIFIED: Load backend/.env using an absolute path
+load_dotenv(Path(__file__).resolve().parent / ".env")
+
+# MODIFIED: Read allowed origins from environment
+allow_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:3005"
+    ).split(",")
+    if origin.strip()
+]
+
+
+# ==========================================
+# 2. Initialize database and application
+# ==========================================
+
 init_db()
 
-
-# Create the FastAPI application
 app = FastAPI()
 
 
@@ -24,17 +48,23 @@ class AnalyzeRequest(BaseModel):
     text: str
 
 
-# CORS configuration
+# ==========================================
+# 3. CORS configuration
+# ==========================================
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3005"],
+    allow_origins=allow_origins,
     allow_credentials=True,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type", "X-Request-ID"],
 )
 
 
-# Create or retrieve a session ID
+# ==========================================
+# 4. Session management
+# ==========================================
+
 def get_session_id(
     request: Request,
     response: Response
@@ -58,7 +88,10 @@ def get_session_id(
     return sid
 
 
-# Root endpoint
+# ==========================================
+# 5. Root endpoint
+# ==========================================
+
 @app.get("/")
 def root():
     return {
@@ -66,7 +99,10 @@ def root():
     }
 
 
-# Convert symptom status into a readable label
+# ==========================================
+# 6. Symptom label conversion
+# ==========================================
+
 def symptom_label(status):
 
     if status == "present":
@@ -82,7 +118,10 @@ def symptom_label(status):
         return "Unknown"
 
 
-# Analyze symptoms
+# ==========================================
+# 7. Analyze symptoms
+# ==========================================
+
 @app.post("/api/analyze")
 def analyze(
     req: AnalyzeRequest,
@@ -125,7 +164,10 @@ def analyze(
     return record
 
 
-# Retrieve history for the current session
+# ==========================================
+# 8. Retrieve analysis history
+# ==========================================
+
 @app.get("/api/history")
 def history(
     request: Request,
