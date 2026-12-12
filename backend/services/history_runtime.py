@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 
 from config import ConfigError, HistorySettings, history_enabled, history_settings
 from repositories.history_db import HistoryDatabaseError, connect, open_database
-from repositories.history_repository import HistoryRepository
+from services.history_lifecycle import LifecycleError, purge
 from services.rate_limit import SlidingWindowLimiter
 from services.session_service import SecretKeyMissing, resolve_secret
 
@@ -46,16 +46,14 @@ class HistoryRuntime:
         return connect(self.settings.db_path, must_exist=True)
 
     def purge_once(self) -> None:
-        """Delete expired data from the live database. Logs counts only; never raises (the loop keeps going)."""
+        """Delete expired data from the live database and remove old backups (design section 7.7).
+        Logs counts only; never raises (the loop keeps going)."""
         try:
-            connection = self.connect()
-            try:
-                counts = HistoryRepository(connection).purge_expired(self.clock())
-            finally:
-                connection.close()
-            logger.info("stage=history_purge status=ok sessions=%d records=%d tombstones=%d",
-                        counts.sessions, counts.records, counts.tombstones)
-        except (sqlite3.Error, HistoryDatabaseError, OSError) as error:
+            result = purge(self.settings, self.clock())
+            counts = result.counts
+            logger.info("stage=history_purge status=ok sessions=%d records=%d tombstones=%d backups_removed=%d",
+                        counts.sessions, counts.records, counts.tombstones, len(result.pruned))
+        except (LifecycleError, sqlite3.Error, HistoryDatabaseError, OSError) as error:
             logger.error("stage=history_purge status=failed error=%s", type(error).__name__)
 
 

@@ -186,6 +186,7 @@ export default function GermDetective() {
                 )}
                 {canOfferSave(view) && (
                     <HistorySave t={t} save={history.save} retentionDays={history.retentionDays}
+                        deletionDays={history.deletionDays}
                         hasText={Boolean(analysedRequest.current?.message)}
                         onToggleText={() => historyDispatch({ type: "TOGGLE_SAVE_TEXT", key: newKey() })}
                         onSave={() => historyActions.save(buildSaveRequest({ analysis: analysedRequest.current, result,

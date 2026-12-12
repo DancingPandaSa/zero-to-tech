@@ -8,6 +8,7 @@ Empty and missing usually mean the same thing (the default). The one exception i
 local development default, empty means "no cross-origin callers" (same-origin production).
 """
 
+import math
 import os
 import re
 from collections.abc import Mapping
@@ -28,6 +29,7 @@ DATABASE_SUFFIXES = frozenset({".db", ".sqlite", ".sqlite3"})
 _ORIGIN_PATTERN = re.compile(r"^https?://[a-z0-9.-]+(:[0-9]{1,5})?$")
 SAMESITE_VALUES = ("lax", "strict", "none")
 MIN_SECRET_LENGTH = 32
+MINUTES_PER_DAY = 1440
 
 
 class ConfigError(ValueError):
@@ -56,6 +58,12 @@ class HistorySettings:
     saves_per_hour: int = 30
     new_sessions_per_hour: int = 10
     rate_limit_max_keys: int = 10_000          # tracked client addresses per limiter (memory bound)
+
+    @property
+    def deletion_days(self) -> int:
+        """Longest time until a deleted or expired analysis has left all storage the service controls: the next
+        purge (PURGE_INTERVAL_MINUTES, at most one day) plus backup retention (design sections 7.5 and 7.7)."""
+        return self.backup_retention_days + math.ceil(self.purge_interval_minutes / MINUTES_PER_DAY)
 
 
 def _flag(env: Mapping[str, str], name: str, default: bool) -> bool:
@@ -157,12 +165,17 @@ def history_settings(env: Mapping[str, str] | None = None) -> HistorySettings:
     release = (env.get("GERM_LAB_RELEASE") or "").strip() or None
     if release is not None and not _RELEASE_PATTERN.match(release):
         raise ConfigError("GERM_LAB_RELEASE must be 1-64 letters, digits, '.', '_' or '-'.")
+    session_ttl_days = _integer(env, "SESSION_TTL_DAYS", 30, 1, 365)
+    retention_days = _integer(env, "HISTORY_RETENTION_DAYS", 30, 1, 365)
+    if session_ttl_days < retention_days:
+        # The cookie is renewed with Max-Age = SESSION_TTL_DAYS; a shorter one would lose records before they expire.
+        raise ConfigError("SESSION_TTL_DAYS must be at least HISTORY_RETENTION_DAYS.")
     return HistorySettings(
         enabled=history_enabled(env),
         db_path=_database_path(env),
         backup_dir=_path(env, "GERM_LAB_BACKUP_DIR", BACKEND_DIR / "var" / "backups"),
-        session_ttl_days=_integer(env, "SESSION_TTL_DAYS", 30, 1, 365),
-        retention_days=_integer(env, "HISTORY_RETENTION_DAYS", 30, 1, 365),
+        session_ttl_days=session_ttl_days,
+        retention_days=retention_days,
         backup_retention_days=_integer(env, "BACKUP_RETENTION_DAYS", 7, 1, 7),   # approved maximum: 7 days
         purge_interval_minutes=_integer(env, "PURGE_INTERVAL_MINUTES", 60, 1, 1440),
         max_records_per_session=_integer(env, "HISTORY_MAX_RECORDS_PER_SESSION", 100, 1, 1000),
