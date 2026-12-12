@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useReducer, useRef, useState } from "react";
+import { createUuidV4 } from "../lib/uuid.js";
 import { analyzeSymptoms, clearHistory, deleteHistoryRecord, getCovidpredResearch, getHistoryRecord, getHistorySession,
     getPreventionInformation, getTestInformation, listHistory, saveAnalysis } from "../lib/api.js";
 import { buildRequest, canInvestigate, correctedAnswer, initialState, reducer } from "./germ-detective/state.js";
@@ -39,7 +40,7 @@ function useKnowledge(loader) {
     return state;
 }
 
-const newKey = () => crypto.randomUUID();
+const newKey = () => createUuidV4();
 
 // Focus targets after history actions (confirmations, deletions, opening a record). One Germ Detective per page.
 const FOCUS_IDS = { heading: "gd-history-heading", toggle: "gd-history-toggle", confirm: "gd-history-confirm",

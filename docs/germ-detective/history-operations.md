@@ -3,9 +3,15 @@
 How to run the saved analysis history with the pages, the API and the database together, and how to back it up,
 restore it and check it. Design and reasons: [`history-design.md`](history-design.md) (sections 7.5–7.8 and 8).
 
-**Status: rehearsed locally only (Phase 6, 2026-12-12). Not production-ready.** Nothing is deployed and no hosting
-provider is chosen. Before any public use, resolve the blockers in `history-design.md` section 10.3, including restore
-after loss of the live database and review of storing health text.
+**Status: History Phases 1–6 completed locally; Phase 6 approved (2026-12-12). Not production-ready.**
+The Apache exercise in sections 9–10 is a local History rehearsal. Separately, the user reports an Alibaba Cloud
+Ubuntu/Nginx HTTP deployment with History disabled, successful static navigation/build and an API response.
+HTTPS, process persistence, complete cloud browser integration and production security acceptance remain unverified.
+Do not replace Nginx with Apache or enable History as part of the UUID fix. See the
+[cloud comparison/manual guide](../deployment/cloud-deployment-guide.md) and
+[planning-only security roadmap](../deployment/post-phase-6-security-roadmap.md). Resolve section 10.3 of the design
+before public History use, including deletion/revocation-safe database-loss recovery and health-text privacy.
+The production settings and mutation/restore exercises below are conditional future instructions, not current cloud settings.
 
 ---
 

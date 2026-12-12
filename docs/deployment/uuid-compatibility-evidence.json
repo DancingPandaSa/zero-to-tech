@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Taipei",
+  "status": "locally_verified_not_deployed",
+  "source_commit": "ea88b369fd61f5404784b42dbe610f3e8712c6e2",
+  "authorization": "Targeted UUID source/test fix explicitly approved; remaining security work planning only.",
+  "reported_history_phase_6_baseline": {
+    "backend_pass": 725,
+    "frontend_pass": 105,
+    "browser_proxy_pass": 7,
+    "browser_proxy_total": 7,
+    "scope": "Historical local Apache History rehearsal, not rerun as History mutations."
+  },
+  "actual_runs": [
+    {
+      "command": "../.venv/bin/python -m pytest -q",
+      "cwd": "backend",
+      "stage": "baseline",
+      "exit": 0,
+      "passed": 725,
+      "warnings": 1,
+      "seconds": 40.33,
+      "log_sha256": "69d3a6d7e1d6bb0f09d8a226b7c1878ff4de8f7fd060eb637219442521c35f25"
+    },
+    {
+      "command": "npm test",
+      "cwd": "frontend",
+      "stage": "baseline",
+      "exit": 0,
+      "passed": 105,
+      "skipped": 0,
+      "log_sha256": "9bece349d55d8848bc7b180c6622bf078e1b11622ecdf508a73e10866fb4a712"
+    },
+    {
+      "command": "node --test tests/uuid.test.js",
+      "cwd": "frontend",
+      "stage": "pre_fix_first_five_regressions",
+      "exit": 1,
+      "passed": 0,
+      "failed": 5,
+      "log_sha256": "0ee62f939e4716cbce9ea251ac2ecc7ecfdfbaaa59773d1aefe670d5d65af05a"
+    },
+    {
+      "command": "npm test",
+      "cwd": "frontend",
+      "stage": "after_fix",
+      "exit": 0,
+      "passed": 114,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "log_sha256": "8ad77cccfcb28207e3258c40ba502acaa6be5fe4e50ca69bfa3b8e055b055e90"
+    },
+    {
+      "command": "../.venv/bin/python -m pytest -q",
+      "cwd": "backend",
+      "stage": "after_fix",
+      "exit": 0,
+      "passed": 725,
+      "warnings": 1,
+      "seconds": 45.55,
+      "warning": "Existing FastAPI telemetry OpenTelemetry deprecation",
+      "log_sha256": "b68b4e84d614d283d5bbd15afa602744d1936b4ee73d0c3c3c611c6a663a665a"
+    },
+    {
+      "command": "NEXT_PUBLIC_API_URL=http://NON_LOOPBACK_TEST_HOST:3023 npm run build",
+      "cwd": "frontend",
+      "exit": 0,
+      "origin_redacted": true,
+      "log_sha256": "1c6387ff361c223d8766ed4a6490e5e6eb374535486707c23c7693dc9a8e6758"
+    },
+    {
+      "command": "NEXT_PUBLIC_API_URL=http://localhost:3023 npm run build",
+      "cwd": "frontend",
+      "exit": 0,
+      "log_sha256": "0b12455b51faae2c134a2ce660dd64816603d69f53ae5dea3e0e808cdee9171b"
+    }
+  ],
+  "browser": {
+    "engine": "Desktop Brave/Chromium, native browser UI",
+    "export": "Actual Next.js production static export",
+    "proxy": "Temporary local same-origin static/API proxy; backend loopback 8029; History disabled",
+    "runs": [
+      {
+        "origin": "http://NON_LOOPBACK_TEST_HOST:3023",
+        "passed": 23,
+        "total": 23,
+        "secure_context": false,
+        "randomUUID": "undefined",
+        "getRandomValues": "function",
+        "direct_instrumented_api_responses": 15,
+        "evidence_sha256": "8e11ec1e4ff34136aa8aa59c4a0c631eff8296d93f3e3a373fa6d98a203a9336"
+      },
+      {
+        "origin": "http://localhost:3023",
+        "passed": 23,
+        "total": 23,
+        "secure_context": true,
+        "randomUUID": "function",
+        "getRandomValues": "function",
+        "direct_instrumented_api_responses": 15,
+        "evidence_sha256": "42951ce2ed17c01d2fc6319d027735acc8318b648b28bc46decdfc0ca214ab9a"
+      }
+    ],
+    "reusable_server_localhost_rerun": {
+      "passed": 23,
+      "total": 23,
+      "evidence_sha256": "6ea089bae0712c8cd824ddd048f2c82148cbdec1602a0f9060fcc410b9124861"
+    },
+    "before_fix": {
+      "origin": "non_loopback_http",
+      "symptom_watch": "Original crypto.randomUUID runtime failure",
+      "research_lab": "Original crypto.randomUUID runtime failure; Request ID unavailable",
+      "fetch_stage": "Request identifier generation precedes fetch",
+      "sanitized_evidence_sha256": {
+        "browser-before-context.txt": "18236af08b55e9e8bc20cc5767f482bbf452400056f1329323b6bc1cebdec070",
+        "browser-before-surveillance.txt": "077adf921e4f3422ce24ba3c80d232117a422e27f22e9d359ab8fc18fd7383a0",
+        "browser-before-research.txt": "c913066c4a67c6e3bc2f3ddbdfa3f2c38b512ee7610cd3deeec20baa2fed8286"
+      }
+    },
+    "original_paired_run_proxy_log": {
+      "requests": 64,
+      "statuses": {
+        "200": 62,
+        "422": 2
+      },
+      "all_request_ids_valid": true,
+      "paths": [
+        "/api/history/session",
+        "/api/knowledge/prevention",
+        "/api/knowledge/tests",
+        "/api/research/covidpred",
+        "/api/research/lab/anomaly",
+        "/api/research/lab/baseline",
+        "/api/research/lab/catalog",
+        "/api/research/lab/explorer",
+        "/api/research/lab/time-machine",
+        "/api/surveillance/outcomes",
+        "/api/surveillance/summary",
+        "/api/surveillance/symptoms",
+        "/api/surveillance/trends",
+        "/api/symptoms/analyze"
+      ],
+      "sha256": "41a422bd57b60764185b9e14f6afa4c31e81e912cbd28bc2fb9f52d78b444a21",
+      "note": "Two 422s intentionally exercise the existing error contract. Separate from rerun traffic."
+    },
+    "console_check": "Temporary exported HTML captures uncaught errors, unhandled rejections and console.error; no captured errors in checked page sequences.",
+    "https": {
+      "status": "pending",
+      "reason": "No trusted local certificate exists; user instructed no installation, trust change or warning bypass."
+    },
+    "cloud": {
+      "status": "pending_user_deployment",
+      "remote_actions_performed": false
+    },
+    "physical_mobile_testing": false,
+    "accessibility_compliance_audit": false
+  },
+  "integrity": {
+    "baseline_captured_files": 671,
+    "changed_existing_files": [
+      "frontend/components/GermDetective.jsx",
+      "frontend/lib/api.js",
+      "docs/germ-detective/history-operations.md",
+      "docs/germ-detective/history-design.md",
+      "README.MD"
+    ],
+    "all_other_captured_originals_match": true,
+    "groups": {
+      "backend/": {
+        "captured_files": 182,
+        "unchanged": true
+      },
+      "backend/data/": {
+        "captured_files": 9,
+        "unchanged": true
+      },
+      "backend/research/": {
+        "captured_files": 43,
+        "unchanged": true
+      },
+      "backend/services/nlp/": {
+        "captured_files": 5,
+        "unchanged": true
+      },
+      "backend/tests/fixtures/": {
+        "captured_files": 8,
+        "unchanged": true
+      },
+      "frontend/data/": {
+        "captured_files": 4,
+        "unchanged": true
+      },
+      "docs/surveillance/": {
+        "captured_files": 216,
+        "unchanged": true
+      }
+    },
+    "unchanged_hashes": {
+      "backend/services/symptom_extractor.py": "371df74805e82b04620362c859c0d2adccb8c36724f1a4d0a06d6c3985270b1e",
+      "backend/services/analysis_service.py": "37e516f0676343c0fb2c4e89989cedaf26f40c37f0f515fa0f5442932d010673",
+      "backend/tests/fixtures/blind_v2/MANIFEST.json": "b42ba4b8f93caa589e3e3013e23d471567860ebdcb0c9a911d26f14adbbf3a7f"
+    },
+    "captured_practice_files_unchanged": true,
+    "backend_source_or_config_changes": false,
+    "dependencies_or_lockfile_changes": false,
+    "frozen_v4_manifest_checks": [
+      {
+        "file": "backend/services/symptom_extractor.py",
+        "expected": "371df74805e82b04620362c859c0d2adccb8c36724f1a4d0a06d6c3985270b1e",
+        "actual": "371df74805e82b04620362c859c0d2adccb8c36724f1a4d0a06d6c3985270b1e",
+        "match": true
+      },
+      {
+        "file": "backend/services/symptom_lexicon.py",
+        "expected": "66eb1d8d1909fedda863319c00f87c46efef78d71c76cf9ce0ef74e3b4a71216",
+        "actual": "66eb1d8d1909fedda863319c00f87c46efef78d71c76cf9ce0ef74e3b4a71216",
+        "match": true
+      },
+      {
+        "file": "backend/services/nlp/__init__.py",
+        "expected": "ee443de66e8c1eccd692bbcef5d22f8e4db10c9a9c5b1351d9a01b7cc6342166",
+        "actual": "ee443de66e8c1eccd692bbcef5d22f8e4db10c9a9c5b1351d9a01b7cc6342166",
+        "match": true
+      },
+      {
+        "file": "backend/services/nlp/text.py",
+        "expected": "1c4a47f97fd853cf1d389805ef2a8eda44ea62870f6f86b67f3dc6a3a8336f5e",
+        "actual": "1c4a47f97fd853cf1d389805ef2a8eda44ea62870f6f86b67f3dc6a3a8336f5e",
+        "match": true
+      },
+      {
+        "file": "backend/services/nlp/status.py",
+        "expected": "7a0696a0c9e60d88f50f3e2f156fc14b7c9673d32feaef0903528076cddeea03",
+        "actual": "7a0696a0c9e60d88f50f3e2f156fc14b7c9673d32feaef0903528076cddeea03",
+        "match": true
+      },
+      {
+        "file": "backend/services/nlp/context.py",
+        "expected": "dce64422c83df511ad6aa16e06ea883f95823f46ae9665e5ed37401f3edbb5c8",
+        "actual": "dce64422c83df511ad6aa16e06ea883f95823f46ae9665e5ed37401f3edbb5c8",
+        "match": true
+      },
+      {
+        "file": "backend/services/nlp/measurements.py",
+        "expected": "8cedd3c95f54f411f43d5b0c5cef455374550ecee268af8a58a889481b42f7d9",
+        "actual": "8cedd3c95f54f411f43d5b0c5cef455374550ecee268af8a58a889481b42f7d9",
+        "match": true
+      }
+    ]
+  },
+  "restrictions": {
+    "history_enabled": false,
+    "history_security_changes": false,
+    "dataset_changes": false,
+    "research_changes": false,
+    "nginx_changes": false,
+    "remote_changes": false,
+    "commit": false,
+    "push": false,
+    "deploy": false
+  },
+  "limitations": [
+    "Single desktop browser family",
+    "LAN origin on same machine, not a public Internet cloud test",
+    "HTTPS and full production security acceptance pending",
+    "No new History browser mutation exercise",
+    "Local Python 3.14 test environment does not independently verify target Python 3.12 installation",
+    "Build output must be rebuilt for intended cloud origin"
+  ],
+  "raw_logs": "Temporary local files under /tmp/post6*; not published. Digests support comparison while files remain available."
+}

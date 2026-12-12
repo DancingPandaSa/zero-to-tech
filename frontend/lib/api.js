@@ -1,4 +1,4 @@
-
+import { createUuidV4 } from "./uuid.js";
 // Base URL of the FastAPI backend (from .env.local).
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -15,7 +15,11 @@ export class ApiError extends Error {
 }
 
 function newRequestId() {
-    return crypto.randomUUID().replaceAll("-", "");
+    try {
+        return createUuidV4().replaceAll("-", "");
+    } catch {
+        throw new ApiError("This browser cannot securely generate a request identifier.", { code: "CRYPTO_UNAVAILABLE" });
+    }
 }
 
 // Shared by every endpoint: base URL, JSON, X-Request-ID and error handling.

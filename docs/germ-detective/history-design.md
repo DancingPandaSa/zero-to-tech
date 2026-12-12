@@ -1,9 +1,9 @@
 # Germ Detective Analysis History: design (Phase 0)
 
-Status: **Phases 0 and 1 approved with conditions; Phase 2 conditionally accepted (2026-12-12). Phases 3 and 3.1
-approved and merged. Phase 4 (frontend) implemented, waiting for approval.** Phases 5–6 have not started. History is
-off unless `HISTORY_ENABLED=true`; with it off, the Germ Detective page is unchanged. Nothing is deployed. Not
-production-ready (section 10.3).
+Status: **History Phases 1–6 completed for the local prototype and rehearsal; Phase 6 approved by the user (2026-12-12).**
+This is separate from the earlier visual-design Phase 6. History remains disabled on the user-reported Alibaba Cloud
+Nginx HTTP deployment. Local completion is not public-production security acceptance; section 10.3 remains open.
+See the [deployment comparison](../deployment/cloud-deployment-guide.md) and [security proposal](../deployment/post-phase-6-security-roadmap.md).
 Date: 2026-12-12. Scope: the official Germ Lab application (`frontend/`, `backend/`).
 The practice files (`backend/practice*.py`, `practice_storage.py`, `practice_history.db`) are references only and stay unchanged.
 
@@ -36,7 +36,7 @@ Related documents: [architecture-v4.md](architecture-v4.md) (current request flo
 | Original text | Optional in version 1. It needs a **separate, unchecked** checkbox. Without it, no typed text is stored anywhere. |
 | Structured results | Stored without any `evidence` field (the matched words from the user's text), and without demographic or contact context. |
 | Clear history | Deletes the session and all its records, revokes the session and clears the cookie. |
-| Deployment layout | **Same origin** for version 1 (one address serves the pages and `/api`). The design keeps same-site subdomains (`app.` and `api.`) possible later. No hosting provider is chosen and nothing is deployed in this project phase. |
+| Deployment layout | **Same origin** for version 1 (one address serves the pages and `/api`). The design keeps same-site subdomains (`app.` and `api.`) possible later. At the original design stage no provider was chosen. Current cloud rehearsal: Alibaba Cloud/Nginx, History disabled (see status above). |
 | Retention | 30-day session lifetime and 30-day record retention, both configurable through environment variables. |
 | `.gitignore` | Approved in principle: database, WAL, SHM, journal and backup files, at every configurable location. The change is made in Phase 1, not now. |
 | Frontend | An in-page History section, with **View history** next to **Analyse symptoms**, in the Scientific Minimalism style. |
@@ -661,8 +661,10 @@ Why this is enough:
 
 ### 7.8 Access control for the database and backups
 
-* File mode `0600` and directory mode `0700`, owned by the app's user. The app checks the mode at start-up and logs a
-  warning if it is wider.
+* Required access policy: file mode `0600` and private directory mode `0700`, owned by the app's user.
+  Current implementation reapplies the database file mode and creates missing directories privately; it does **not**
+  validate existing parent-directory permissions at startup. Automated validation is proposed in the
+  [security roadmap](../deployment/post-phase-6-security-roadmap.md), not an implemented control.
 * The database lives **outside** anything served over HTTP: never under `frontend/out/` or a static folder. In the
   same-origin layout the proxy serves only `out/`.
 * There are no admin endpoints and no database download route. The only way in is the six history endpoints, each tied
@@ -789,7 +791,7 @@ completed analyses can be saved." The backend rule is unchanged.
 
 ## 8. Deployment architecture
 
-No provider is chosen and nothing is deployed in this project phase. This section describes what any host must provide.
+This section originally described provider-independent requirements before deployment. The current user-reported Alibaba Cloud/Nginx HTTP rehearsal keeps History disabled; these requirements are not claims of verified cloud controls.
 
 ### 8.1 Same origin (version 1)
 
@@ -1018,7 +1020,7 @@ positions, and with history disabled the page is identical.
   * other pages' computed styles are unchanged.
 * **Acceptance:** the above pass; no change to the analysis interface beyond the new button and panel.
 
-### Phase 5: lifecycle and privacy hardening (implemented 2026-12-12, waiting for approval)
+### Phase 5: lifecycle and privacy hardening (completed locally 2026-12-12)
 
 *Result:* `services/history_lifecycle.py` (backup, pruning by name time, restore with tombstone replay and time purge,
 purge) and three scripts: `backup_history_db`, `restore_history_db` (dry run unless `--apply`; `--live-db-lost`),
@@ -1045,7 +1047,7 @@ rule, and the deletion notice in the Save panel and the History section. Tests: 
   * `python -m scripts.restore_history_db <file>` on a copy
   * `PRAGMA integrity_check;`
 
-### Phase 6: deployment rehearsal (rehearsed locally 2026-12-12, waiting for approval)
+### Phase 6: deployment rehearsal (completed locally and approved 2026-12-12)
 
 *Result:* [`history-operations.md`](history-operations.md) is the runbook: what runs, what any reverse proxy must do,
 production variables, first start, routine backups and purges, checks, backup and restore, troubleshooting, and the
